@@ -1,0 +1,127 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Art en Excel · Turismo</title>
+<style>
+:root{--a:#0f8a8a;--r:#e6527a;--n:#f5a623;--g:#f4f8f8;--k:#1F2A5A}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Arial,sans-serif;color:#222;background:var(--g)}
+header{background:linear-gradient(120deg,var(--a),#5ac8c8);color:#fff;padding:18px 16px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:14px}
+.bar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:3px solid var(--a);padding:8px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.pb{flex:1;min-width:120px;height:14px;background:#d9e8e8;border-radius:8px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--r);transition:.4s}
+main{max-width:940px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 5px #0002}
+h2{margin:0 0 6px;color:var(--a);font-size:20px}h2 em{font-style:normal;background:var(--r);color:#fff;border-radius:20px;padding:2px 10px;font-size:13px;margin-left:6px}
+.tip{background:#fff4e5;border-left:5px solid var(--n);padding:8px 12px;border-radius:6px;margin:8px 0}.ok{background:#e9f7ef;border-left:5px solid #2e8b57;padding:8px 12px;border-radius:6px;margin:8px 0}
+button{cursor:pointer;border:0;border-radius:8px;padding:8px 14px;font-weight:700;background:var(--a);color:#fff;font-size:15px}button.s{background:var(--n)}button.r{background:#888}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+table.g{border-collapse:collapse;user-select:none;touch-action:none;background:#fff}
+table.g th{background:#e3eeee;font-size:11px;color:#456;font-weight:700;min-width:26px;height:22px;padding:0;border:1px solid #cdd}
+table.g td{width:26px;height:26px;border:1px solid #d5dede;padding:0;cursor:cell;position:relative}
+table.g td.sel{outline:2px solid #217346;outline-offset:-2px;box-shadow:inset 0 0 0 100px #21734622}
+table.g td.bad{outline:3px solid red;outline-offset:-3px}table.g td.hint{outline:3px dashed var(--r);outline-offset:-3px}
+table.big td{width:30px;height:30px}table.big th{min-width:30px}
+#t1 td{width:42px;height:34px}#t1 th{min-width:42px;font-size:13px}
+.big-msg{font-size:26px;font-weight:700;color:var(--k);margin:6px 0}.chip{display:inline-block;background:#e8f4f4;border-radius:20px;padding:2px 12px;margin:2px;font-size:14px}
+.pal{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pal b{width:36px;height:36px;border-radius:8px;border:3px solid #fff;box-shadow:0 0 0 1px #888;cursor:pointer;display:inline-block}.pal b.on{box-shadow:0 0 0 3px var(--k)}
+.sw{display:inline-block;width:16px;height:16px;border:1px solid #666;vertical-align:middle;border-radius:3px}
+table.t{border-collapse:collapse;width:100%;font-size:14px}table.t th,table.t td{border:1px solid #9bb;padding:5px 8px;text-align:left;vertical-align:top}table.t th{background:#d6ecec}
+label.ck{display:block;padding:7px 9px;margin:4px 0;background:#f7fbf7;border-radius:6px;cursor:pointer}label.ck input{margin-right:8px;transform:scale(1.3)}
+.ruta{font-weight:700;color:var(--a)}kbd{background:#222;color:#fff;border-radius:4px;padding:1px 6px;font-size:13px}
+.tgt td{width:14px;height:14px;border:1px solid #ddd;padding:0}.tgt{border-collapse:collapse}
+.toast{min-height:26px;font-weight:700;color:var(--a)}
+</style></head><body>
+<header><h1>🎨 Pixel Art en Excel: Mi maleta viajera</h1><p>Computación · Técnico en Turismo · Informática Aplicada I · Celdas, ubicación, relleno y bordes</p></header>
+<div class="bar"><span>⏰ Faltan <b id="dias">–</b> día(s)</span><div class="pb"><i id="pi"></i></div><small id="pt">0 de 4 misiones</small></div>
+<main>
+<div class="card"><h2>¿Qué vas a hacer?</h2>
+<p>Una hoja de Excel es una gran cuadrícula. Si haces cada celda cuadrada y la pintas, <b>cada celda se vuelve un píxel</b>. Primero practicas aquí (como un videojuego) y después haces tu dibujo en Excel real.</p>
+<div class="row"><div><b>Tu meta:</b><br><canvas id="meta" width="140" height="150" style="border:1px solid #ccc;border-radius:8px"></canvas></div>
+<div style="flex:1;min-width:240px"><span class="chip">1 · Ubicación</span><span class="chip">2 · Relleno</span><span class="chip">3 · Bordes</span><span class="chip">4 · Tu obra en Excel</span>
+<div class="tip"><b>Truco para empezar:</b> en Excel, la celda tiene <b>letra de columna + número de fila</b>. Ejemplo: <b>C4</b> es la columna C, fila 4. Un <b>rango</b> es un bloque: <b>B2:D3</b> va desde B2 hasta D3.</div></div></div></div>
+
+<div class="card"><h2>Misión 1 <em>Ubicación</em></h2>
+<p>Encuentra la celda o el rango que te pidan. <b>Un clic</b> selecciona una celda; <b>arrastra</b> para seleccionar un rango. Hay 10 retos: ¡no te equivoques!</p>
+<div class="big-msg" id="m1q">Pulsa Empezar</div><div class="toast" id="m1s"></div>
+<table class="g" id="t1"></table><p><button id="m1b">Empezar</button> <span id="m1p"></span></p></div>
+
+<div class="card"><h2>Misión 2 <em>Relleno</em></h2>
+<p>Pinta la maleta. <b>Elige un color</b>, luego <b>selecciona un rango</b> (clic o arrastre): se rellena como en <span class="ruta">Inicio › Color de relleno</span>. Usa <b>Borrar</b> para quitar color.</p>
+<div class="row"><div><div class="pal" id="pal"></div><div class="toast" id="m2s"></div><table class="g big" id="t2"></table>
+<p><button id="m2c">Verificar</button> <button class="s" id="m2h">Pista</button> <button class="r" id="m2r">Reiniciar</button> <button class="r" id="m2m">Ver modelo</button></p></div>
+<div style="flex:1;min-width:260px"><b>Mapa de píxeles</b> (dónde va cada color):
+<table class="t"><tr><th>Color</th><th>Rangos</th></tr><tr><td><span class="sw" style="background:#1F2A5A"></span> Azul marino</td><td>E1:E4, J1:J4, F3:I4, C4:D4, K4:L4, C5:C14, L5:L14, D14:K14, D15:E15, J15:K15</td></tr><tr><td><span class="sw" style="background:#E63B5E"></span> Rojo</td><td>D5:K5, D6:D13, F6:I7, K6:K13, F8, I8, F11:F13, I11:I13, G12:H13, E13, J13</td></tr><tr><td><span class="sw" style="background:#F5C518"></span> Amarillo</td><td>E6:E12, J6:J12</td></tr><tr><td><span class="sw" style="background:#FFFFFF"></span> Blanco</td><td>G8:H8</td></tr><tr><td><span class="sw" style="background:#2E9E6B"></span> Verde</td><td>F9:F10, I9:I10, G11:H11</td></tr><tr><td><span class="sw" style="background:#7CC4F0"></span> Azul cielo</td><td>G9:H10</td></tr></table>
+<p style="font-size:13px">El cuadro de abajo muestra el modelo cuando pulsas «Ver modelo».</p><div id="modelo"></div></div></div></div>
+
+<div class="card"><h2>Misión 3 <em>Bordes</em></h2>
+<p>En Excel los bordes se ponen en <span class="ruta">Inicio › Bordes</span>. Selecciona el rango y pulsa el botón que corresponda. Se reinicia la cuadrícula en cada reto.</p>
+<div class="big-msg" id="m3q"></div><div class="row"><table class="g big" id="t3"></table>
+<div><div id="m3b" style="display:flex;flex-direction:column;gap:6px"></div><div class="toast" id="m3s"></div><p><button id="m3c">Verificar</button> <button class="r" id="m3r">Reiniciar reto</button></p></div></div></div>
+
+<div class="card"><h2>Misión 4 <em>Tu obra en Excel</em></h2>
+<div class="tip">Ahora sí en Excel real. Entrega: <b>APELLIDOS_NOMBRE_PixelArt.xlsx</b> en AulaEscolar.</div>
+<label class="ck"><input type="checkbox" data-k="e1">1. Abrí Excel, creé un libro nuevo y lo guardé como <b>APELLIDOS_NOMBRE_PixelArt.xlsx</b></label>
+<label class="ck"><input type="checkbox" data-k="e2">2. <b>Celdas cuadradas:</b> seleccioné las columnas <b>A:N</b> › clic derecho › <i>Ancho de columna</i> = <b>3</b>; y las filas <b>1:17</b> › <i>Alto de fila</i> = <b>20</b></label>
+<label class="ck"><input type="checkbox" data-k="e3">3. <b>Ubicación:</b> escribí <kbd>A1:N15</kbd> en el <b>Cuadro de nombres</b> (arriba a la izquierda) y pulsé Enter: quedó seleccionada toda mi zona de dibujo</label>
+<label class="ck"><input type="checkbox" data-k="e4">4. <b>Relleno:</b> pinté la maleta con el mapa de la Misión 2 (usa <kbd>Ctrl</kbd> + clic para seleccionar varios rangos del mismo color)</label>
+<label class="ck"><input type="checkbox" data-k="e5">5. <b>Bordes:</b> a <b>A1:N15</b> le puse <i>Todos los bordes</i> en gris claro, y después <i>Borde exterior grueso</i> a <b>C1:L15</b></label>
+<label class="ck"><input type="checkbox" data-k="e6">6. <b>Mis datos:</b> en <b>A17</b> escribí mi nombre y en <b>A18</b> mi grupo; relleno amarillo claro a <b>A17:N18</b> y borde exterior</label>
+<label class="ck"><input type="checkbox" data-k="e7">7. Renombré la hoja como <b>Maleta</b> (clic derecho en la pestaña)</label>
+<label class="ck"><input type="checkbox" data-k="e8">8. <b>Reto extra (2 puntos):</b> en una hoja nueva llamada <b>Mi diseño</b> hice un dibujo libre (avión, palmera, brújula, sol de playa…) de al menos <b>10×10 celdas, 4 colores</b> y bordes</label>
+<label class="ck"><input type="checkbox" data-k="e9">9. Subí el archivo .xlsx a AulaEscolar</label>
+<table class="t" style="margin-top:10px"><tr><th>Se evalúa (10 puntos)</th><th>Pts</th></tr>
+<tr><td>Celdas cuadradas (ancho y alto)</td><td>1</td></tr><tr><td>Maleta en la ubicación correcta con el mapa</td><td>4</td></tr><tr><td>Bordes (cuadrícula gris + exterior grueso)</td><td>1.5</td></tr><tr><td>Mis datos con relleno y borde, hoja renombrada</td><td>1.5</td></tr><tr><td>Reto extra: Mi diseño</td><td>2</td></tr></table>
+<div class="tip"><b>Si algo sale mal:</b> <kbd>Ctrl</kbd>+<kbd>Z</kbd> deshace. Si una celda sale rectangular, revisa el ancho (3) y el alto (20). Para quitar relleno: Color de relleno › <i>Sin relleno</i>.</div></div>
+</main>
+<script>
+var A=["....K....K....", "....K....K....", "....KKKKKK....", "..KKKKKKKKKK..", "..KRRRRRRRRK..", "..KRYRRRRYRK..", "..KRYRRRRYRK..", "..KRYRWWRYRK..", "..KRYGBBGYRK..", "..KRYGBBGYRK..", "..KRYRGGRYRK..", "..KRYRRRRYRK..", "..KRRRRRRRRK..", "..KKKKKKKKKK..", "...KK....KK..."],COL={"K": "1F2A5A", "R": "E63B5E", "Y": "F5C518", "W": "FFFFFF", "G": "2E9E6B", "B": "7CC4F0"};var NR=A.length,NC=14;
+function L(i){return String.fromCharCode(65+i)}
+function addr(r,c){return L(c)+(r+1)}
+function rng(a,b,c,d){var r1=Math.min(a,c),r2=Math.max(a,c),c1=Math.min(b,d),c2=Math.max(b,d);return {r1:r1,r2:r2,c1:c1,c2:c2,txt:(r1==r2&&c1==c2)?addr(r1,c1):addr(r1,c1)+':'+addr(r2,c2)}}
+function grid(tb,rows,cols,onSel){tb.innerHTML='';var h='<tr><th></th>';for(var c=0;c<cols;c++)h+='<th>'+L(c)+'</th>';h+='</tr>';for(var r=0;r<rows;r++){h+='<tr><th>'+(r+1)+'</th>';for(var c=0;c<cols;c++)h+='<td data-r="'+r+'" data-c="'+c+'"></td>';h+='</tr>'}tb.innerHTML=h;
+ var st=null,cur=null;function cell(e){var x=document.elementFromPoint(e.clientX,e.clientY);return x&&x.tagName=='TD'&&tb.contains(x)?x:null}
+ function show(a,b){[].forEach.call(tb.querySelectorAll('td.sel'),function(t){t.classList.remove('sel')});if(!a)return;var g=rng(a[0],a[1],b[0],b[1]);for(var r=g.r1;r<=g.r2;r++)for(var c=g.c1;c<=g.c2;c++)tb.rows[r+1].cells[c+1].classList.add('sel')}
+ tb.addEventListener('pointerdown',function(e){var t=cell(e);if(!t)return;e.preventDefault();st=[+t.dataset.r,+t.dataset.c];cur=st;show(st,cur)});
+ tb.addEventListener('pointermove',function(e){if(!st)return;var t=cell(e);if(!t)return;cur=[+t.dataset.r,+t.dataset.c];show(st,cur)});
+ window.addEventListener('pointerup',function(){if(!st)return;var g=rng(st[0],st[1],cur[0],cur[1]);st=null;onSel(g);setTimeout(function(){show(null)},180)});
+ return tb}
+var done={};function mark(k){done[k]=1;var n=Object.keys(done).length;document.getElementById('pi').style.width=(n*25)+'%';document.getElementById('pt').textContent=n+' de 4 misiones'}
+/* meta */
+(function(){var c=document.getElementById('meta').getContext('2d');var s=9;for(var r=0;r<NR;r++)for(var k=0;k<NC;k++){var ch=A[r][k];if(ch!='.'){c.fillStyle='#'+COL[ch];c.fillRect(5+k*s,5+r*s,s,s)}}c.strokeStyle='#ddd';for(var r=0;r<=NR;r++){c.beginPath();c.moveTo(5,5+r*s);c.lineTo(5+NC*s,5+r*s);c.stroke()}for(var k=0;k<=NC;k++){c.beginPath();c.moveTo(5+k*s,5);c.lineTo(5+k*s,5+NR*s);c.stroke()}})();
+/* M1 */
+var t1=document.getElementById('t1'),q1=document.getElementById('m1q'),s1=document.getElementById('m1s'),rr=0,ok1=0,goal=null,play=false,t0=0;
+function newGoal(){var single=rr%2==0;var r=Math.floor(Math.random()*8),c=Math.floor(Math.random()*10);if(single){goal=rng(r,c,r,c)}else{var r2=Math.min(7,r+1+Math.floor(Math.random()*2)),c2=Math.min(9,c+1+Math.floor(Math.random()*3));goal=rng(r,c,r2,c2)}q1.textContent=(single?'Celda ':'Rango ')+goal.txt;document.getElementById('m1p').textContent='Reto '+(rr+1)+' de 10 · Aciertos: '+ok1}
+grid(t1,8,10,function(g){if(!play)return;var good=g.r1==goal.r1&&g.r2==goal.r2&&g.c1==goal.c1&&g.c2==goal.c2;if(good){ok1++;s1.textContent='✅ ¡Correcto!'}else{s1.textContent='❌ Seleccionaste '+g.txt+' y era '+goal.txt}rr++;if(rr>=10){play=false;var sec=Math.round((Date.now()-t0)/1000);q1.textContent='Terminaste: '+ok1+'/10 en '+sec+' s';if(ok1>=8){mark('m1');s1.textContent='🏆 ¡Misión 1 superada!'}else s1.textContent='Necesitas 8 aciertos. ¡Inténtalo otra vez!';document.getElementById('m1b').textContent='Repetir';document.getElementById('m1p').textContent='Aciertos: '+ok1+' de 10'}else newGoal()});
+document.getElementById('m1b').onclick=function(){rr=0;ok1=0;play=true;t0=Date.now();s1.textContent='';newGoal()};
+/* M2 */
+var t2=document.getElementById('t2'),cur2='K',fill=[];for(var r=0;r<NR;r++){fill.push([]);for(var c=0;c<NC;c++)fill[r].push('.')}
+var pal=document.getElementById('pal');var names={K:'Azul marino',R:'Rojo',Y:'Amarillo',W:'Blanco',G:'Verde',B:'Azul cielo','.':'Borrar'};
+Object.keys(names).forEach(function(k){var b=document.createElement('b');b.title=names[k];b.style.background=k=='.'?'repeating-linear-gradient(45deg,#fff,#fff 4px,#f99 4px,#f99 6px)':'#'+COL[k];if(k==cur2)b.className='on';b.onclick=function(){cur2=k;[].forEach.call(pal.children,function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('m2s').textContent='Color: '+names[k]};pal.appendChild(b)});
+function paint2(){for(var r=0;r<NR;r++)for(var c=0;c<NC;c++){var td=t2.rows[r+1].cells[c+1];td.style.background=fill[r][c]=='.'?'':'#'+COL[fill[r][c]];td.classList.remove('bad','hint')}}
+function build2(){grid(t2,NR,NC,function(g){for(var r=g.r1;r<=g.r2;r++)for(var c=g.c1;c<=g.c2;c++)fill[r][c]=cur2;paint2();document.getElementById('m2s').textContent='Relleno '+names[cur2]+' en '+g.txt})}
+build2();
+function diff(){var d=[];for(var r=0;r<NR;r++)for(var c=0;c<NC;c++)if(fill[r][c]!=A[r][c])d.push([r,c]);return d}
+document.getElementById('m2c').onclick=function(){var d=diff();paint2();var tot=NR*NC,pc=Math.round(100*(tot-d.length)/tot);if(!d.length){document.getElementById('m2s').textContent='🏆 ¡Perfecto! 100%';mark('m2')}else{d.slice(0,12).forEach(function(x){t2.rows[x[0]+1].cells[x[1]+1].classList.add('bad')});document.getElementById('m2s').textContent='Vas '+pc+'%. Te faltan '+d.length+' celdas (marcadas en rojo).'}};
+document.getElementById('m2h').onclick=function(){var d=diff();paint2();if(!d.length){document.getElementById('m2s').textContent='¡Ya está perfecto!';return}var x=d[0];t2.rows[x[0]+1].cells[x[1]+1].classList.add('hint');var ch=A[x[0]][x[1]];document.getElementById('m2s').textContent='Pista: la celda '+addr(x[0],x[1])+' va en '+(ch=='.'?'blanco/sin relleno (bórrala)':names[ch])};
+document.getElementById('m2r').onclick=function(){for(var r=0;r<NR;r++)for(var c=0;c<NC;c++)fill[r][c]='.';paint2();document.getElementById('m2s').textContent=''};
+document.getElementById('m2m').onclick=function(){var m=document.getElementById('modelo');if(m.innerHTML){m.innerHTML='';return}var h='<table class="tgt">';for(var r=0;r<NR;r++){h+='<tr>';for(var c=0;c<NC;c++){h+='<td style="background:'+(A[r][c]=='.'?'#fff':'#'+COL[A[r][c]])+'"></td>'}h+='</tr>'}m.innerHTML=h+'</table>'};
+/* M3 */
+var t3=document.getElementById('t3'),E=[],task=0,sel3=null;
+var TASKS=[{q:'Reto 1: pon «Todos los bordes» al rango B2:G5',exp:function(r,c){var i=r>=1&&r<=4&&c>=1&&c<=6;return i?{t:1,r:1,b:1,l:1}:{t:0,r:0,b:0,l:0}}},
+{q:'Reto 2: pon «Borde exterior grueso» al rango B2:G5',exp:function(r,c){var i=r>=1&&r<=4&&c>=1&&c<=6;return i?{t:r==1?2:0,b:r==4?2:0,l:c==1?2:0,r:c==6?2:0}:{t:0,r:0,b:0,l:0}}},
+{q:'Reto 3: «Todos los bordes» a B2:G5 y después «Borde exterior grueso» al mismo rango',exp:function(r,c){var i=r>=1&&r<=4&&c>=1&&c<=6;return i?{t:r==1?2:1,b:r==4?2:1,l:c==1?2:1,r:c==6?2:1}:{t:0,r:0,b:0,l:0}}},
+{q:'Reto 4: pon «Borde inferior» solo al rango B2:G2',exp:function(r,c){return (r==1&&c>=1&&c<=6)?{t:0,r:0,b:1,l:0}:{t:0,r:0,b:0,l:0}}}];
+function reset3(){E=[];for(var r=0;r<6;r++){E.push([]);for(var c=0;c<8;c++)E[r].push({t:0,r:0,b:0,l:0})}draw3();document.getElementById('m3q').textContent=TASKS[task].q;document.getElementById('m3s').textContent=''}
+function setE(r,c,s,v){if(r<0||c<0||r>=6||c>=8)return;E[r][c][s]=v}
+function draw3(){for(var r=0;r<6;r++)for(var c=0;c<8;c++){var td=t3.rows[r+1].cells[c+1],e=E[r][c];function w(v){return v==2?'4px solid #222':v==1?'1px solid #222':'1px solid #e5eded'}td.style.borderTop=w(e.t);td.style.borderBottom=w(e.b);td.style.borderLeft=w(e.l);td.style.borderRight=w(e.r)}}
+grid(t3,6,8,function(g){sel3=g;document.getElementById('m3s').textContent='Rango seleccionado: '+g.txt+'. Ahora elige un borde.'});
+var BTN=[['Todos los bordes','all'],['Borde exterior','out'],['Borde exterior grueso','outk'],['Borde inferior','bot'],['Sin borde','none']];
+BTN.forEach(function(b){var x=document.createElement('button');x.textContent=b[0];x.onclick=function(){if(!sel3){document.getElementById('m3s').textContent='Primero selecciona un rango.';return}var g=sel3,k=b[1];for(var r=g.r1;r<=g.r2;r++)for(var c=g.c1;c<=g.c2;c++){var top=r==g.r1,bo=r==g.r2,le=c==g.c1,ri=c==g.c2;
+ if(k=='all'){['t','r','b','l'].forEach(function(s){E[r][c][s]=1});setE(r-1,c,'b',1);setE(r+1,c,'t',1);setE(r,c-1,'r',1);setE(r,c+1,'l',1)}
+ if(k=='none'){['t','r','b','l'].forEach(function(s){E[r][c][s]=0})}
+ if(k=='out'||k=='outk'){var v=k=='out'?1:2;if(top){E[r][c].t=v;setE(r-1,c,'b',v)}if(bo){E[r][c].b=v;setE(r+1,c,'t',v)}if(le){E[r][c].l=v;setE(r,c-1,'r',v)}if(ri){E[r][c].r=v;setE(r,c+1,'l',v)}}
+ if(k=='bot'&&bo){E[r][c].b=1;setE(r+1,c,'t',1)}}
+ draw3();document.getElementById('m3s').textContent=b[0]+' aplicado a '+g.txt};document.getElementById('m3b').appendChild(x)});
+document.getElementById('m3c').onclick=function(){var bad=0;for(var r=0;r<6;r++)for(var c=0;c<8;c++){var x=TASKS[task].exp(r,c),e=E[r][c];['t','r','b','l'].forEach(function(s){var nb=(s=='t'?(r>0?TASKS[task].exp(r-1,c).b:0):s=='b'?(r<5?TASKS[task].exp(r+1,c).t:0):s=='l'?(c>0?TASKS[task].exp(r,c-1).r:0):(c<7?TASKS[task].exp(r,c+1).l:0));var want=Math.max(x[s],nb);if(e[s]!=want)bad++})}
+ if(!bad){task++;if(task>=TASKS.length){document.getElementById('m3s').textContent='🏆 ¡Misión 3 superada!';mark('m3');task=0;setTimeout(reset3,1500)}else{document.getElementById('m3s').textContent='✅ ¡Bien! Siguiente reto';setTimeout(reset3,900)}}else document.getElementById('m3s').textContent='Aún no coincide ('+bad+' lados). Revisa el rango y el tipo de borde.'};
+document.getElementById('m3r').onclick=reset3;reset3();
+/* M4 */
+var ks=[].slice.call(document.querySelectorAll('input[data-k]'));function sv(){var o={};ks.forEach(function(c){o[c.dataset.k]=c.checked});try{localStorage.setItem('pxtur',JSON.stringify(o))}catch(e){}var all=ks.every(function(c){return c.checked});if(all)mark('m4')}
+try{var o=JSON.parse(localStorage.getItem('pxtur')||'{}');ks.forEach(function(c){c.checked=!!o[c.dataset.k]})}catch(e){}ks.forEach(function(c){c.addEventListener('change',sv)});
+var d=Math.ceil((new Date(2026,11,9,23,59)-new Date())/864e5);document.getElementById('dias').textContent=d>0?d:0;
+</script></body></html>
