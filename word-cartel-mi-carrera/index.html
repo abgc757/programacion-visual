@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica de Word: Mi cartel «Mi carrera, mi futuro»</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef2f7;color:#1d2733;line-height:1.45}
+.app{max-width:860px;margin:0 auto;padding:10px}
+.top{background:linear-gradient(135deg,#1b2a4a,#2457d6 60%,#e8a317);color:#fff;border-radius:16px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top h1{font-size:1.05em;margin:0;line-height:1.25}
+.timer{font-size:2em;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.25);border-radius:12px;padding:2px 14px}
+.pace{font-weight:700;border-radius:20px;padding:3px 12px;font-size:.9em;background:#fff;color:#1d2733}
+.pace.g{background:#d6f3e0;color:#14693a}.pace.y{background:#fff1c2;color:#7a5b00}.pace.r{background:#ffd9dd;color:#a31a2b}
+.stages{display:flex;gap:6px;margin:8px 0}
+.stg{flex:1;background:#fff;border-radius:10px;padding:6px 2px;text-align:center;font-size:.76em;border:2px solid #dfe6ef;color:#5b6b7d;cursor:pointer;font-family:inherit}
+.stg b{display:block;font-size:1.5em}.stg.act{border-color:#e8a317;background:#fff8e6;color:#1d2733}.stg.done{background:#e8f6ee;border-color:#2e8b57;color:#2e8b57}
+.bar{height:12px;background:#dfe6ef;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2457d6,#e8a317);transition:width .4s}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin-top:10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{margin:0 0 6px;color:#1b2a4a;font-size:1.25em}
+.big{font-size:1.1em;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:#f6f9fd;border:2px solid #9aa8b8;border-radius:12px;padding:6px 12px;font-weight:700;font-size:.92em}
+.ruta{background:#e8eefc;border:1px solid #b9c8ee;border-radius:6px;padding:0 6px;font-weight:700;color:#14325c;white-space:nowrap}
+.step{display:flex;gap:10px;align-items:flex-start;background:#f7f9fc;border:2px solid #e1e8f1;border-radius:12px;padding:8px 10px;margin:7px 0}
+.step.ok{background:#e8f6ee;border-color:#2e8b57}
+.step input{width:26px;height:26px;margin-top:2px;flex:none}
+.step .n{flex:none;background:#1b2a4a;color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;font-weight:700;line-height:26px}
+.step .t{flex:1}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.b{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#1b2a4a;color:#fff}
+.b.g{background:#e8a317;color:#1b2a4a}.b.l{background:#fff;color:#1b2a4a;border:2px solid #1b2a4a}.b:disabled{opacity:.4;cursor:not-allowed}
+.tip{background:#fff8e6;border:2px solid #e8a317;border-radius:12px;padding:8px 12px;margin:8px 0}
+.game{background:#f1f6ff;border:2px dashed #2457d6;border-radius:12px;padding:10px 12px;margin:8px 0}
+.game h3{margin:0 0 4px;font-size:1em;color:#14325c}
+.q{font-size:1.15em;font-weight:700;margin:6px 0;min-height:2.2em}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;border:2px solid #9aa8b8;background:#fff;cursor:pointer}
+.opts button.ok{background:#d6f3e0;border-color:#2e8b57}.opts button.no{background:#ffd9dd;border-color:#a31a2b}
+.fb{min-height:1.4em;font-weight:700}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.imgs a{display:block;text-decoration:none;color:#1d2733;text-align:center;background:#f7f9fc;border:2px solid #dfe6ef;border-radius:10px;padding:6px;font-weight:700;font-size:.9em}
+.imgs img{width:100%;height:auto;border-radius:6px;display:block}
+table{border-collapse:collapse;width:100%;font-size:.93em}td,th{border:1px solid #d9dfea;padding:6px 8px;text-align:left}th{background:#eef1f8}
+td.c{text-align:center;width:70px}td.c input{width:22px;height:22px}
+.win{display:none;background:#e8f6ee;border:3px solid #2e8b57;border-radius:14px;padding:12px;margin-top:10px;font-weight:700;text-align:center;font-size:1.1em;color:#14693a}
+.win.on{display:block}
+.lock{opacity:.5;pointer-events:none}
+kbd{background:#eee;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:.92em}
+.vis svg{width:100%;height:auto;max-width:360px;background:#fff;border:1px solid #cfd8e3;border-radius:12px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+</style></head><body><div class="app">
+<div class="top"><h1>🎯 Módulo de Informática · Semana 13<br><small>Fuentes · Cuadros de texto · Imágenes · SmartArt</small></h1><div class="timer" id="timer">50:00</div><div class="pace" id="pace">⏱ Aún no empieza</div></div>
+<div class="stages" id="stages"></div><div class="bar"><i id="bar"></i></div>
+<div id="main"></div>
+<div class="win" id="win"></div>
+<p style="text-align:center"><button class="b l" id="rst" style="font-size:.85em;padding:6px 12px">↺ Empezar de nuevo (otra persona en esta computadora)</button></p>
+</div>
+<script>
+var g=function(i){return document.getElementById(i)};
+var KEY='wcartel_s13';
+var st={ver:false,t0:0,steps:{},tbl:{},games:{}};
+try{var sv=localStorage.getItem(KEY);if(sv)st=JSON.parse(sv)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function R(t){return '<span class="ruta">'+t+'</span>'}
+var STAGES=[
+{ico:'📄',nm:'Prepara',meta:5,steps:[
+ 'Abre <b>Word</b> y elige '+R('Documento en blanco')+'.',
+ 'Guárdalo: '+R('Archivo › Guardar como')+' con el nombre <b>Cartel_APELLIDO_NOMBRE</b> (tipo <b>.docx</b>).',
+ 'Hoja: '+R('Diseño › Márgenes › Estrecho')+' (así te cabe todo).',
+ 'Descarga las <b>4 imágenes</b> de abajo (clic en cada una) y guárdalas en tu escritorio o memoria USB. <b>No necesitas internet.</b>'],
+ extra:'imgs'},
+{ico:'🔤',nm:'Fuentes',meta:15,game:'fonts',steps:[
+ 'Primer renglón: escribe <b>MI CARRERA: </b>y el nombre de tu carrera (ej. <i>MI CARRERA: TURISMO</i>). Centrado: '+R('Inicio › Centrar')+'.',
+ 'Selecciona el título › '+R('Inicio › Fuente')+': pon una fuente <b>decorativa</b> (Bauhaus 93, Algerian, Brush Script MT o Jokerman), tamaño <b>36</b>, <b>negrita</b> y un <b>color</b> (letra A con barra de color).',
+ 'Escribe 3 subtítulos, cada uno en su renglón: <b>Sobre mí</b>, <b>Mi plan</b>, <b>Mi rutina de estudio</b>. Fuente <b>sans serif</b> (Arial, Calibri o Verdana), tamaño <b>16</b>, <b>negrita</b>.',
+ 'Debajo de «Sobre mí» escribe <b>3 renglones</b> sobre ti (tu nombre, tu carrera, lo que te gusta). Fuente <b>serif</b> (Times New Roman, Georgia o Cambria), tamaño <b>12</b>, '+R('Inicio › Justificar')+'.']},
+{ico:'🖼️',nm:'Cuadros e imágenes',meta:28,game:'wrap',steps:[
+ '<b>Cuadro de texto 1:</b> '+R('Insertar › Cuadro de texto › Cuadro de texto simple')+'. Escribe «<b>¿Por qué la elegí?</b>» y 2 renglones con tu respuesta.',
+ 'Dale estilo: '+R('Formato de forma › Relleno de forma')+' (un color claro) y '+R('Contorno de forma')+' (color y grosor <b>2¼ pt</b>).',
+ '<b>Cuadro de texto 2:</b> otro cuadro con una <b>frase motivadora</b>. Elige un diseño de la galería '+R('Estilos de forma')+' y arrástralo al lado derecho de la hoja.',
+ 'Inserta imágenes: '+R('Insertar › Imágenes › Este dispositivo')+' → <b>paisaje.jpg</b> y <b>laptop.jpg</b>.',
+ 'Ajuste de texto: clic en la imagen › '+R('Formato de imagen › Ajustar texto')+'. <b>paisaje</b> → <b>Cuadrado</b>; <b>laptop</b> → <b>Estrecho</b> (o <b>Delante del texto</b>). Arrástralas a su lugar.']},
+{ico:'✂️',nm:'Edita imágenes',meta:38,steps:[
+ '<b>Recortar:</b> clic en <b>paisaje</b> › '+R('Formato de imagen › Recortar › Relación de aspecto › 1:1')+' › Enter.',
+ '<b>Estilo:</b> '+R('Formato de imagen › Estilos de imagen')+' → elige uno (marco redondeado, sombra…).',
+ '<b>Brillo y contraste:</b> '+R('Formato de imagen › Correcciones')+' → Brillo <b>+20 %</b> y Contraste <b>+20 %</b>.',
+ '<b>Color:</b> '+R('Formato de imagen › Color')+' → cambia la saturación o «Volver a colorear» (ej. Sepia).',
+ '<b>Quitar fondo:</b> clic en <b>laptop</b> › '+R('Formato de imagen › Quitar fondo')+' › <b>Mantener cambios</b>. ¡Desaparece el fondo lila!']},
+{ico:'🧩',nm:'SmartArt',meta:47,game:'smart',steps:[
+ 'Debajo de «Mi plan»: '+R('Insertar › SmartArt › Proceso › Proceso básico')+'. Escribe 3 pasos (ej. <i>Estudiar → Practicar → Titularme</i>).',
+ 'Dale vida: '+R('Diseño de SmartArt › Cambiar colores')+' y '+R('Estilos SmartArt')+'.',
+ 'Agrega un 4.º paso: selecciona la última forma › '+R('Diseño de SmartArt › Agregar forma')+'.',
+ 'Debajo de «Mi rutina de estudio»: '+R('Insertar › SmartArt › Ciclo › Ciclo básico')+' con 4 hábitos (ej. <i>Leer, Practicar, Repasar, Descansar</i>).',
+ '<b>Reto extra (sin puntos):</b> prueba un SmartArt de <b>Lista</b> o de <b>Jerarquía</b> para mostrar a tu equipo o tu familia.']},
+{ico:'📤',nm:'Entrega',meta:50,extra:'lista',steps:[
+ 'Revisa tu cartel con la <b>lista de cotejo</b> de abajo (columna <b>Yo</b>).',
+ 'Guarda: <kbd>Ctrl</kbd> + <kbd>G</kbd>. Comprueba el nombre: <b>Cartel_APELLIDO_NOMBRE.docx</b>.',
+ '<b>Revisión entre compañeros:</b> un compañero abre tu documento y llena la columna <b>Compañero</b>. Tú revisas el suyo.',
+ 'Entrega: 📚 <b>Mercadotecnia e Introducción a la Computación</b> en <b>cecum.aulaescolar.net</b> · 💾 <b>Comunicación</b> en tu <b>memoria USB</b>.']}
+];
+var LISTA=[
+['Fuentes: título decorativo, subtítulos sans serif, texto serif'],
+['Formato de texto: tamaño, negrita, color y alineación'],
+['Cuadro de texto 1 con relleno y contorno'],
+['Cuadro de texto 2 con frase y estilo de forma'],
+['Dos imágenes con ajuste de texto distinto (Cuadrado / Estrecho…)'],
+['Imagen recortada (1:1) con estilo de imagen'],
+['Brillo y contraste, o color, modificados'],
+['Fondo quitado en la imagen de la laptop'],
+['SmartArt de Proceso con 4 pasos con texto'],
+['SmartArt de Ciclo con 4 hábitos con texto']
+];
+var rsc=0;g('rst').onclick=function(){if(!rsc){rsc=1;g('rst').textContent='¿Seguro? Se borra todo. Clic otra vez';setTimeout(function(){rsc=0;g('rst').textContent='↺ Empezar de nuevo (otra persona en esta computadora)'},3000)}else{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+var cur=0,started=false,DUR=50*60;
+function stDone(i){var s=STAGES[i].steps;for(var k=0;k<s.length;k++)if(!st.steps[i+'_'+k])return false;return true}
+function nDone(){var n=0;for(var i=0;i<STAGES.length;i++)if(stDone(i))n++;return n}
+function pintaStages(){
+  g('stages').innerHTML=STAGES.map(function(s,i){return '<button class="stg'+(i===cur&&started?' act':'')+(stDone(i)?' done':'')+'" data-i="'+i+'"><b>'+(stDone(i)?'✅':s.ico)+'</b>'+s.nm+'<br><small>meta: min '+s.meta+'</small></button>'}).join('');
+  [].forEach.call(g('stages').children,function(b){b.onclick=function(){if(!started)return;cur=+b.dataset.i;pinta()}});
+  g('bar').style.width=(nDone()/STAGES.length*100)+'%'}
+/* ===== lectura ===== */
+var LQ=[
+ {q:'¿En qué programa vas a trabajar?',o:['Excel','Word','PowerPoint'],a:1},
+ {q:'¿Qué vas a crear?',o:['Un cartel «Mi carrera» con fuentes, cuadros de texto, imágenes y SmartArt','Una hoja de cálculo','Una presentación de diapositivas'],a:0},
+ {q:'¿Con qué nombre guardas tu archivo?',o:['Documento1','Cartel_APELLIDO_NOMBRE','Mi tarea'],a:1},
+ {q:'¿De dónde sacas las imágenes?',o:['De internet','De las 4 imágenes que descargo en la Etapa 1','No uso imágenes'],a:1}
+];
+var lq=0;
+function inicio(){
+  var h='<div class="card"><h2>🎯 Mi cartel «Mi carrera, mi futuro»</h2><div class="big">Hoy aprendes a combinar <b>fuentes</b>, <b>cuadros de texto</b>, <b>imágenes</b> y <b>SmartArt</b> en <b>un solo documento de Word</b>.</div>'+
+  '<div class="chips"><div class="chip">📝 Solo Word</div><div class="chip">🚫 Sin internet</div><div class="chip">🖼 4 imágenes incluidas</div><div class="chip">⏱ 50 minutos</div></div>'+
+  '<div class="vis">'+mock()+'<div style="color:#5b6b7d;font-size:.92em;margin-top:4px">Así debe quedar tu cartel (¡con tus propios textos!)</div></div>'+
+  '<div class="big" style="background:#fff8e6;border:2px solid #e8a317;border-radius:12px;padding:10px 14px">📤 <b>¿Dónde entrego?</b><br>📚 <b>Mercadotecnia e Introducción a la Computación:</b> en <b>cecum.aulaescolar.net</b>.<br>💾 <b>Comunicación:</b> en tu <b>memoria USB</b> (no en la plataforma).<br>📅 Si no terminas hoy, concluye tu entrega a más tardar el <b>lunes 7 de diciembre</b>.</div>'+
+  '<div class="game"><h3>✅ Antes de empezar: ¿leíste bien? ('+(Math.min(lq+1,LQ.length))+' de '+LQ.length+')</h3><div id="lq"></div></div>'+
+  '<div class="btns" style="justify-content:center"><button class="b g" id="go" style="font-size:1.4em" disabled>▶ Empezar</button></div></div>';
+  g('main').innerHTML=h;preg()}
+function preg(){
+  if(st.ver||lq>=LQ.length){st.ver=true;save();g('lq').innerHTML='<div class="fb" style="color:#14693a">🎉 ¡Leíste bien! Ya puedes empezar.</div>';g('go').disabled=false;g('go').onclick=empezar;return}
+  var q=LQ[lq];g('lq').innerHTML='<div class="q">'+q.q+'</div><div class="opts">'+q.o.map(function(o,i){return '<button data-i="'+i+'">'+o+'</button>'}).join('')+'</div><div class="fb" id="lfb"></div>';
+  [].forEach.call(g('lq').querySelectorAll('button'),function(b){b.onclick=function(){if(+b.dataset.i===q.a){b.classList.add('ok');g('lfb').textContent='✔ ¡Correcto!';setTimeout(function(){lq++;inicio()},600)}else{b.classList.add('no');g('lfb').textContent='✖ Vuelve a leer y prueba otra vez'}}})}
+function mock(){
+ return '<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maqueta del cartel">'+
+ '<rect x="6" y="6" width="288" height="388" fill="#fff" stroke="#9aa8b8"/>'+
+ '<text x="150" y="42" text-anchor="middle" font-family="Brush Script MT,cursive" font-size="23" font-weight="700" fill="#c0392b">MI CARRERA: ______</text>'+
+ '<text x="16" y="66" font-family="Arial" font-weight="700" font-size="11" fill="#14325c">Sobre mí</text>'+
+ '<g stroke="#999" stroke-width="2"><line x1="16" y1="76" x2="170" y2="76"/><line x1="16" y1="84" x2="170" y2="84"/><line x1="16" y1="92" x2="170" y2="92"/><line x1="16" y1="100" x2="170" y2="100"/></g>'+
+ '<rect x="182" y="54" width="100" height="62" rx="8" fill="#6cbcea" stroke="#1b2a4a" stroke-width="2"/><text x="232" y="90" text-anchor="middle" font-size="10" font-family="Arial">🖼 imagen 1</text>'+
+ '<rect x="16" y="112" width="120" height="50" fill="#fff3cd" stroke="#e8a317" stroke-width="3"/><text x="76" y="132" text-anchor="middle" font-family="Arial" font-size="9" font-weight="700">¿Por qué la elegí?</text><text x="76" y="146" text-anchor="middle" font-family="Georgia" font-size="8">cuadro de texto 1</text>'+
+ '<rect x="148" y="128" width="134" height="38" rx="10" fill="#d6f3e0" stroke="#2e8b57" stroke-width="2"/><text x="215" y="151" text-anchor="middle" font-family="Georgia" font-size="9" font-style="italic">«Frase motivadora» (cuadro 2)</text>'+
+ '<text x="16" y="188" font-family="Arial" font-weight="700" font-size="11" fill="#14325c">Mi plan</text>'+
+ '<g font-family="Arial" font-size="9" fill="#fff" text-anchor="middle"><rect x="16" y="196" width="56" height="32" rx="5" fill="#2457d6"/><text x="44" y="216">Estudiar</text><polygon points="76,206 86,212 76,218" fill="#2457d6"/><rect x="90" y="196" width="56" height="32" rx="5" fill="#2457d6"/><text x="118" y="216">Practicar</text><polygon points="150,206 160,212 150,218" fill="#2457d6"/><rect x="164" y="196" width="56" height="32" rx="5" fill="#2457d6"/><text x="192" y="216">Titularme</text><polygon points="224,206 234,212 224,218" fill="#2457d6"/><rect x="238" y="196" width="44" height="32" rx="5" fill="#2457d6"/><text x="260" y="216">Éxito</text></g>'+
+ '<text x="16" y="256" font-family="Arial" font-weight="700" font-size="11" fill="#14325c">Mi rutina de estudio</text>'+
+ '<g font-family="Arial" font-size="8" fill="#fff" text-anchor="middle"><circle cx="150" cy="316" r="46" fill="none" stroke="#e8a317" stroke-width="3" stroke-dasharray="6 4"/><rect x="128" y="262" width="44" height="22" rx="5" fill="#e8a317"/><text x="150" y="277">Leer</text><rect x="178" y="305" width="48" height="22" rx="5" fill="#e8a317"/><text x="202" y="320">Practicar</text><rect x="126" y="348" width="48" height="22" rx="5" fill="#e8a317"/><text x="150" y="363">Repasar</text><rect x="74" y="305" width="48" height="22" rx="5" fill="#e8a317"/><text x="98" y="320">Descansar</text></g>'+
+ '<rect x="232" y="290" width="52" height="50" fill="#e8e4f6"/><text x="258" y="318" text-anchor="middle" font-size="9" font-family="Arial">💻 sin fondo</text>'+
+ '</svg>'}
+/* ===== etapas ===== */
+function pinta(){
+  pintaStages();
+  var s=STAGES[cur],h='<div class="card"><h2>'+s.ico+' Etapa '+(cur+1)+' · '+s.nm+' <small style="font-weight:400;color:#5b6b7d">(meta: minuto '+s.meta+')</small></h2>';
+  if(s.game)h+='<div class="game" id="gm"></div>';
+  s.steps.forEach(function(t,k){var on=st.steps[cur+'_'+k];h+='<label class="step'+(on?' ok':'')+'"><span class="n">'+(k+1)+'</span><span class="t">'+t+'</span><input type="checkbox" data-k="'+k+'"'+(on?' checked':'')+'></label>'});
+  if(s.extra==='imgs')h+='<div class="imgs"><a href="img/paisaje.jpg" download><img src="img/paisaje.jpg" alt="paisaje">⬇ paisaje.jpg</a><a href="img/laptop.jpg" download><img src="img/laptop.jpg" alt="laptop">⬇ laptop.jpg</a><a href="img/mochila.jpg" download><img src="img/mochila.jpg" alt="mochila">⬇ mochila.jpg</a><a href="img/libros.jpg" download><img src="img/libros.jpg" alt="libros">⬇ libros.jpg</a></div><div class="btns"><a class="b g" href="imagenes_cartel.zip" download style="text-decoration:none">⬇ Descargar las 4 en un ZIP</a></div><div class="tip">Usa <b>paisaje</b> y <b>laptop</b> en el cartel. <b>mochila</b> y <b>libros</b> son para practicar más (o para tu reto extra).</div>';
+  if(s.extra==='lista')h+=lista();
+  h+='<div class="btns">'+(cur>0?'<button class="b l" id="prev">◀ Anterior</button>':'')+(cur<STAGES.length-1?'<button class="b g" id="next">Siguiente etapa ▶</button>':'')+'</div></div>';
+  g('main').innerHTML=h;
+  [].forEach.call(g('main').querySelectorAll('.step input'),function(c){c.onchange=function(){st.steps[cur+'_'+c.dataset.k]=c.checked;save();c.parentNode.classList.toggle('ok',c.checked);pintaStages();fin()}});
+  if(g('prev'))g('prev').onclick=function(){cur--;pinta();window.scrollTo(0,0)};
+  if(g('next'))g('next').onclick=function(){cur++;pinta();window.scrollTo(0,0)};
+  if(s.extra==='lista')[].forEach.call(g('main').querySelectorAll('td.c input'),function(c){c.onchange=function(){st.tbl[c.dataset.k]=c.checked;save();puntos()}});
+  if(s.game)juego(s.game);
+  puntos()}
+function lista(){
+  var h='<h3 style="margin:12px 0 4px">📋 Lista de cotejo (10 puntos)</h3><table><tr><th>Criterio (1 punto c/u)</th><th>Yo</th><th>Compañero</th></tr>';
+  LISTA.forEach(function(l,i){h+='<tr><td>'+(i+1)+'. '+l[0]+'</td><td class="c"><input type="checkbox" data-k="y'+i+'"'+(st.tbl['y'+i]?' checked':'')+'></td><td class="c"><input type="checkbox" data-k="c'+i+'"'+(st.tbl['c'+i]?' checked':'')+'></td></tr>'});
+  return h+'</table><div class="big">Mi puntaje estimado: <b id="pu">0</b>/10 · Revisión del compañero: <b id="pc">0</b>/10</div><div class="tip">⏰ <b>Entrega en tiempo:</b> sube o guarda tu archivo hoy; si te falta, concluye a más tardar el lunes 7 de diciembre.</div>'}
+function puntos(){if(!g('pu'))return;var y=0,c=0;for(var i=0;i<LISTA.length;i++){if(st.tbl['y'+i])y++;if(st.tbl['c'+i])c++}g('pu').textContent=y;g('pc').textContent=c}
+/* ===== minijuegos ===== */
+var FONTS=[['Times New Roman','Times New Roman, serif',0],['Arial','Arial, sans-serif',1],['Georgia','Georgia, serif',0],['Verdana','Verdana, sans-serif',1],['Brush Script MT','Brush Script MT, Segoe Script, cursive',2],['Calibri','Calibri, Carlito, sans-serif',1],['Cambria','Cambria, Caladea, serif',0],['Jokerman','Jokerman, Papyrus, fantasy',2]];
+var WRAP=[['La imagen va dentro del renglón, como si fuera una letra','En línea con el texto'],['El texto rodea la imagen formando un rectángulo','Cuadrado'],['El texto sigue la silueta de la imagen','Estrecho'],['La imagen queda encima del texto y lo tapa','Delante del texto']];
+var WOPTS=['En línea con el texto','Cuadrado','Estrecho','Delante del texto'];
+var SMART=[['Los pasos para hacer una receta','Proceso'],['El organigrama de la escuela (director, maestros…)','Jerarquía'],['Las estaciones del año que se repiten','Ciclo'],['Una lista de útiles escolares','Lista'],['Pasos para inscribirte a la escuela','Proceso'],['Las fases de la Luna que se repiten','Ciclo']];
+var SOPTS=['Lista','Proceso','Ciclo','Jerarquía'];
+function juego(tipo){
+  var box=g('gm'),items,opts,title;
+  if(tipo==='fonts'){title='🎮 Calentamiento: ¿serif, sans serif o decorativa?';opts=['Serif','Sans serif','Decorativa'];items=FONTS.map(function(f){return {q:'<span style="font-family:'+f[1]+';font-size:1.4em">'+f[0]+'</span>',a:f[2]}})}
+  if(tipo==='wrap'){title='🎮 Calentamiento: ¿qué ajuste de texto es?';opts=WOPTS;items=WRAP.map(function(w){return {q:w[0],a:WOPTS.indexOf(w[1])}})}
+  if(tipo==='smart'){title='🎮 Calentamiento: ¿qué tipo de SmartArt usarías?';opts=SOPTS;items=SMART.map(function(w){return {q:w[0],a:SOPTS.indexOf(w[1])}})}
+  var i=0,pts=0,errs=0;
+  function ronda(){
+    if(i>=items.length){box.innerHTML='<h3>'+title+'</h3><div class="fb" style="color:#14693a">🏆 Terminaste: '+pts+' de '+items.length+' a la primera. ¡Ahora a Word!</div><button class="b l" id="rj" style="margin-top:6px">↺ Jugar de nuevo</button>';g('rj').onclick=function(){i=0;pts=0;ronda()};return}
+    var it=items[i],fail=false;
+    box.innerHTML='<h3>'+title+' ('+(i+1)+'/'+items.length+')</h3><div class="q">'+it.q+'</div><div class="opts">'+opts.map(function(o,k){return '<button data-k="'+k+'">'+o+'</button>'}).join('')+'</div><div class="fb" id="gfb"></div>';
+    [].forEach.call(box.querySelectorAll('button'),function(b){b.onclick=function(){if(+b.dataset.k===it.a){b.classList.add('ok');if(!fail)pts++;g('gfb').textContent='✔ ¡Muy bien!';setTimeout(function(){i++;ronda()},500)}else{fail=true;b.classList.add('no');g('gfb').textContent='✖ Casi… inténtalo otra vez'}}})}
+  ronda()}
+/* ===== temporizador ===== */
+var tick=null;
+function empezar(){started=true;if(!st.t0){st.t0=Date.now();save()}g('go')&&0;arranca();pinta()}
+function arranca(){clearInterval(tick);tick=setInterval(reloj,1000);reloj()}
+function reloj(){
+  var el=Math.floor((Date.now()-st.t0)/1000),rest=DUR-el,neg=rest<0,a=Math.abs(rest);
+  g('timer').textContent=(neg?'+':'')+('0'+Math.floor(a/60)).slice(-2)+':'+('0'+a%60).slice(-2);
+  var min=el/60,exp=0;STAGES.forEach(function(s,i){if(min>=s.meta)exp=i+1});
+  if(!exp){var nx=STAGES[0].meta;exp=0}
+  var done=nDone(),p=g('pace');
+  if(done>=STAGES.length){p.className='pace g';p.textContent='🏆 ¡Terminaste!';return}
+  var behind=exp-done;
+  if(behind<=0){p.className='pace g';p.textContent='🟢 Vas bien'}else if(behind===1){p.className='pace y';p.textContent='🟡 Un poco atrasado: ¡acelera!'}else{p.className='pace r';p.textContent='🔴 Muy atrasado: pide ayuda o avanza lo básico'}}
+function fin(){
+  if(nDone()===STAGES.length){var el=Math.round((Date.now()-st.t0)/60000);var w=g('win');w.className='win on';w.innerHTML='🏆 ¡Terminaste las 6 etapas en '+el+' minuto(s)!<br><small>Revisa tu lista de cotejo y entrega tu archivo <b>Cartel_APELLIDO_NOMBRE.docx</b>.</small>';reloj()}else g('win').className='win'}
+if(st.t0&&st.ver){started=true;cur=0;for(var i=0;i<STAGES.length;i++)if(!stDone(i)){cur=i;break}arranca();pinta();fin()}else{pintaStages();inicio()}
+</script></body></html>
