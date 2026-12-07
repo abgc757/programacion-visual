@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller 3.2: Base de datos de Edu-Share</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#1b2a4a;--gold:#e8a317;--bg:#f4f6fb;--line:#d9dfea;--ok:#157347;--bad:#b42318;--mut:#5b6678}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1f2937}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+.w{max-width:1100px;margin:auto}
+header .tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;border-radius:99px;padding:2px 12px;font-size:.8rem}
+header h1{margin:6px 0 4px;font-size:1.5rem}header p{margin:0;color:#cdd6ea}
+.top{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.pill{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 12px;font-size:.9rem}
+.bar{flex:1;min-width:200px}.bar .t{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+main{max-width:1100px;margin:auto;padding:12px 16px 40px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.st{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;font:inherit;font-weight:600;color:#1f2937}
+.st small{display:block;font-weight:400;color:var(--mut);font-size:.72rem}
+.st.on{border-color:var(--navy);background:var(--navy);color:#fff}.st.on small{color:#cdd6ea}.st.done:not(.on){border-color:var(--ok)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h2{margin:0 0 2px;font-size:1.2rem;color:var(--navy)}.meta{margin:0 0 8px;color:var(--mut)}
+ul.chk{list-style:none;padding:0;margin:8px 0}ul.chk li{padding:6px 10px;border-radius:8px;margin:4px 0;background:#f1f4fa;display:flex;gap:8px}ul.chk li.ok{background:#e4f5ea;color:#0f5132}ul.chk li b{width:1.3em;text-align:center}
+button.b{font:inherit;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:#1f2937}
+button.b.pri{background:var(--gold);border-color:var(--gold);color:var(--navy)}button.b.nv{background:var(--navy);border-color:var(--navy);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+input[type=text],textarea,select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}
+textarea{min-height:70px}
+label.f{display:block;font-size:.85rem;color:var(--mut);margin:8px 0 2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.attrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.at{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:#fafbfe}
+.at.ok{border-color:#2e8b57;background:#eaf7ef}.at.no{border-color:#e08a8a;background:#fdeeee}
+.at b{font-family:ui-monospace,Consolas,monospace}.at small{display:block;color:var(--mut);font-size:.78rem;margin-bottom:3px}
+table.t{border-collapse:collapse;font-size:.9rem;margin:6px 0}table.t td,table.t th{border:1px solid #c9d3df;padding:4px 10px;text-align:left}table.t th{background:#e9edf3}table.t th.k{background:#ffe8a3}
+.ex{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fafbfe}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{font:inherit;padding:7px 12px;border-radius:10px;border:2px solid #9aa8b8;background:#fff;cursor:pointer;text-align:left}.opts button.ok{background:#d6f3e0;border-color:#2e8b57}.opts button.no{background:#ffd9dd;border-color:#a31a2b}
+.q{font-weight:700;margin:8px 0 4px}.fb{min-height:1.3em;font-weight:700}
+.rel{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fafbfe}.rel.ok{border-color:#2e8b57;background:#eaf7ef}
+.rel .sels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}@media(max-width:600px){.rel .sels{grid-template-columns:1fr}}
+pre{background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:10px;overflow:auto;font-size:.8rem;line-height:1.45;max-height:340px;white-space:pre-wrap}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}.toast.on{opacity:1}
+.win{display:none;background:#e4f5ea;border:2px solid var(--ok);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600;color:#0f5132}.win.on{display:block}
+svg text{font-family:Arial,sans-serif}
+</style></head><body>
+<header><div class="w"><span class="tag">Análisis y Diseño de Sistemas · BT_COMP_5 · Unidad 3 · punto 3.2</span>
+<h1>🗄️ Taller: diseño de la base de datos de Edu-Share</h1>
+<p>De las clases a las tablas: entidades, relaciones, cardinalidad, llaves y normalización hasta 3FN</p>
+<div class="top"><div class="pill" id="cd">⏳ …</div><div class="bar"><div class="t"><i id="pb"></i></div><small id="pt">0 de 4 partes</small></div><div class="pill">⭐ Estimado criterio 3.2: <b id="sc">0.0</b>/10</div></div></div></header>
+<main>
+<div class="card"><div class="grid2"><div><label class="f" for="nom">Apellidos y nombre</label><input type="text" id="nom" placeholder="GÓMEZ CONTRERAS ABRAHAM" autocomplete="off"></div><div><label class="f" for="eq">Integrantes del equipo</label><input type="text" id="eq" placeholder="Nombres del equipo" autocomplete="off"></div></div></div>
+<div class="steps" id="steps"></div><div class="card" id="mis"></div><div class="win" id="win">🏆 ¡Punto 3.2 completo! Copia el texto a tu documento <b>Diseno_EduShare_Apellido</b>.</div>
+<div id="work"></div>
+<p style="text-align:center"><button class="b" id="rst" style="font-size:.85rem">↺ Empezar de nuevo (otra persona en esta computadora)</button></p>
+</main><div class="toast" id="toast"></div>
+<script>
+var g=function(i){return document.getElementById(i)};
+var KEY='ads_db_s14';
+var ENT={E:'ESTUDIANTE',C:'CATEGORIA',A:'ARTICULO',S:'SOLICITUD',N:'No va en la BD'};
+var PKOK={E:'id_estudiante',C:'id_categoria',A:'id_articulo',S:'id_solicitud'};
+var ATTRS=[['id_articulo','A','Número único de cada artículo'],['nombre_articulo','A','Cómo se llama el artículo (ej. Libro de Álgebra)'],['estado','A','Nuevo, Buen estado o Usado'],['tipo','A','Donación o Intercambio'],['situacion','A','Disponible, Reservado o Entregado'],['descripcion','A','Texto que describe el artículo'],['a_cambio','A','Qué pide a cambio (solo en intercambios)'],['fecha_publicacion','A','Día en que se publicó el artículo'],
+['id_estudiante','E','Número único de cada estudiante'],['nombre_estudiante','E','Nombre del estudiante'],['contacto','E','Correo o teléfono del estudiante'],
+['id_categoria','C','Número único de cada categoría'],['nombre_categoria','C','Libros, Uniformes, Útiles…'],
+['id_solicitud','S','Número único de cada solicitud'],['fecha_solicitud','S','Día en que alguien dijo «me interesa»'],['estatus','S','Pendiente, Aceptada o Rechazada'],
+['categoria','N','Texto «Libros» repetido en cada artículo'],['contacto_publicador','N','Correo del que publica, repetido en cada artículo'],['solicitantes','N','Lista «Luis, Marta» dentro de una sola celda'],['siguiente_id','N','Contador interno del programa (ventana)'],['ruta','N','Ruta del archivo articulos.json']];
+var REL=[{k:'r1',txt:'Un <b>ESTUDIANTE</b> publica varios <b>ARTÍCULOS</b>; cada artículo lo publica un solo estudiante.',card:'1:N',tabla:'ARTICULO',fk:'id_publicador',a:'E',b:'A'},
+{k:'r2',txt:'Una <b>CATEGORÍA</b> agrupa varios <b>ARTÍCULOS</b>; cada artículo tiene una sola categoría.',card:'1:N',tabla:'ARTICULO',fk:'id_categoria',a:'C',b:'A'},
+{k:'r3',txt:'Un <b>ARTÍCULO</b> recibe varias <b>SOLICITUDES</b>; cada solicitud es de un solo artículo.',card:'1:N',tabla:'SOLICITUD',fk:'id_articulo',a:'A',b:'S'},
+{k:'r4',txt:'Un <b>ESTUDIANTE</b> hace varias <b>SOLICITUDES</b>; cada solicitud la hace un solo estudiante.',card:'1:N',tabla:'SOLICITUD',fk:'id_solicitante',a:'E',b:'S'}];
+var FKS=['id_publicador','id_categoria','id_articulo','id_solicitante','id_estudiante','id_solicitud'];
+var FKREF={id_publicador:'ESTUDIANTE(id_estudiante)',id_solicitante:'ESTUDIANTE(id_estudiante)',id_categoria:'CATEGORIA(id_categoria)',id_articulo:'ARTICULO(id_articulo)'};
+var EX=[
+ {id:'e1',t:'1FN · cada celda, un solo valor',cols:['id_articulo','nombre','categoria','solicitantes'],rows:[['1','Libro de Álgebra','Libros','Luis, Marta'],['2','Atlas','Libros','—'],['3','Uniforme M','Uniformes','Ana, Luis, Pedro']],
+  q:[{q:'¿Qué columna rompe la <b>1FN</b>?',o:['id_articulo','nombre','categoria','solicitantes'],a:3},{q:'¿Cómo se corrige?',o:['Separar en una tabla SOLICITUD con una fila por cada solicitud','Escribir los nombres en otra columna','Borrar la columna solicitantes'],a:0}]},
+ {id:'e2',t:'2FN · todo depende de la llave completa',key:[0,1],cols:['id_articulo','id_solicitante','nombre_articulo','nombre_solicitante','fecha_solicitud'],rows:[['1','10','Libro de Álgebra','Luis','2026-12-01'],['1','11','Libro de Álgebra','Marta','2026-12-02'],['2','10','Atlas','Luis','2026-12-03']],
+  q:[{q:'La llave es <b>(id_articulo + id_solicitante)</b>. ¿Qué columnas dependen solo de una parte de la llave?',o:['nombre_articulo y nombre_solicitante','fecha_solicitud','ninguna'],a:0},{q:'¿Cómo se corrige?',o:['Mover nombre_articulo a ARTICULO y nombre_solicitante a ESTUDIANTE','Agregar más columnas','Quitar la llave'],a:0}]},
+ {id:'e3',t:'3FN · nada depende de una columna que no es llave',cols:['id_articulo','nombre','id_categoria','descripcion_categoria'],rows:[['1','Libro de Álgebra','1','Material de lectura'],['2','Atlas','1','Material de lectura'],['3','Uniforme M','2','Ropa escolar']],
+  q:[{q:'<b>descripcion_categoria</b> depende realmente de…',o:['id_articulo','id_categoria (que no es la llave de esta tabla)','nombre'],a:1},{q:'¿Qué tabla creas?',o:['CATEGORIA(id_categoria, nombre, descripcion)','ESTUDIANTE(id_estudiante, contacto)','Ninguna: se queda igual'],a:0}]}];
+var JSONF=[['id','ARTICULO.id_articulo'],['nombre','ARTICULO.nombre_articulo'],['categoria','CATEGORIA.nombre_categoria'],['estado','ARTICULO.estado'],['tipo','ARTICULO.tipo'],['situacion','ARTICULO.situacion'],['contacto','ESTUDIANTE.contacto'],['a_cambio','ARTICULO.a_cambio'],['descripcion','ARTICULO.descripcion'],['fecha','ARTICULO.fecha_publicacion']];
+var JOPTS=['—','ARTICULO.id_articulo','ARTICULO.nombre_articulo','ARTICULO.estado','ARTICULO.tipo','ARTICULO.situacion','ARTICULO.a_cambio','ARTICULO.descripcion','ARTICULO.fecha_publicacion','CATEGORIA.nombre_categoria','ESTUDIANTE.contacto','ESTUDIANTE.nombre_estudiante','SOLICITUD.estatus'];
+var st={nom:'',eq:'',map:{},pk:{},rel:{},nm:'',p3:{},jm:{},tabs:'',bit:{a:'',b:'',c:''},flags:{},ver:false};
+try{var sv=localStorage.getItem(KEY);if(sv)st=Object.assign(st,JSON.parse(sv))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function toast(m){var t=g('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2400)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nOk(){return ATTRS.filter(function(a){return st.map[a[0]]===a[1]}).length}
+/* ===== misiones ===== */
+var P=[
+{ico:'🧱',t:'Parte 1',d:'mié 9 dic',nm:'Entidades y atributos',pts:3,meta:'A partir del diagrama de clases de Edu-Share y de articulos.json, decide a qué tabla (entidad) pertenece cada atributo y cuál es su llave primaria.',
+ checks:[['Asignaste los 21 atributos (ninguno «sin asignar»)',function(){return ATTRS.every(function(a){return !!st.map[a[0]]})}],
+  ['Todos los atributos están en su entidad correcta',function(){return nOk()===ATTRS.length}],
+  ['Elegiste una llave primaria para cada entidad',function(){return ['E','C','A','S'].every(function(k){return !!st.pk[k]})}],
+  ['Las 4 llaves primarias son correctas (una columna id_… propia de cada tabla)',function(){return ['E','C','A','S'].every(function(k){return st.pk[k]===PKOK[k]})}]]},
+{ico:'🔗',t:'Parte 2',d:'jue 10 dic',nm:'Relaciones y cardinalidad',pts:3,meta:'Define cómo se relacionan las tablas: cardinalidad (1:1, 1:N, N:M) y en qué tabla va la llave foránea. Tu diagrama entidad-relación se dibuja solo.',
+ checks:[['Relación «publica» (ESTUDIANTE → ARTICULO) correcta',function(){return relOk('r1')}],['Relación «tiene» (CATEGORIA → ARTICULO) correcta',function(){return relOk('r2')}],['Relación «recibe» (ARTICULO → SOLICITUD) correcta',function(){return relOk('r3')}],['Relación «hace» (ESTUDIANTE → SOLICITUD) correcta',function(){return relOk('r4')}],['Identificaste la relación N:M y su tabla intermedia',function(){return st.nm==='ok'}]]},
+{ico:'🧹',t:'Parte 3',d:'vie 11 dic',nm:'Normalización 1FN–3FN',pts:3,meta:'Detecta y corrige los problemas de cada tabla plana y comprueba que tu diseño sea congruente con articulos.json.',
+ checks:[['1FN: identificaste y corregiste el problema',function(){return st.p3.e1==='ok'}],['2FN: identificaste y corregiste el problema',function(){return st.p3.e2==='ok'}],['3FN: identificaste y corregiste el problema',function(){return st.p3.e3==='ok'}],['Cada campo de articulos.json está ligado a su tabla.columna (10 de 10)',function(){return JSONF.every(function(f){return st.jm[f[0]]===f[1]})}]]},
+{ico:'📄',t:'Documento',d:'entrega',nm:'Integración',pts:1,meta:'Escribe tu bitácora y genera el texto del punto 3.2 para integrarlo a tu documento Diseno_EduShare_Apellido.',
+ checks:[['Anotaste los integrantes y tu nombre',function(){return st.nom.trim().length>=5&&st.eq.trim().length>=5}],['Bitácora del equipo con las 3 respuestas (10+ letras cada una)',function(){return ['a','b','c'].every(function(k){return (st.bit[k]||'').trim().length>=10})}],['Copiaste o descargaste el texto del punto 3.2',function(){return !!st.flags.out}]]}];
+function relOk(k){var r=REL.filter(function(x){return x.k===k})[0],s=st.rel[k]||{};return s.card===r.card&&s.tabla===r.tabla&&s.fk===r.fk}
+var cur=0;
+function res(i){return P[i].checks.map(function(c){var ok=false;try{ok=!!c[1]()}catch(e){}return ok})}
+function done(i){return res(i).every(Boolean)}
+function puntaje(){var s=0,n=0;P.forEach(function(m,i){var r=res(i),k=r.filter(Boolean).length;s+=m.pts*k/r.length;if(k===r.length)n++});return {s:Math.round(s*10)/10,n:n}}
+function resumen(){var p=puntaje();g('sc').textContent=p.s.toFixed(1);g('pb').style.width=(p.n/P.length*100)+'%';g('pt').textContent=p.n+' de '+P.length+' partes';g('win').classList.toggle('on',p.n===P.length)}
+function pintaSteps(){g('steps').innerHTML=P.map(function(m,i){return '<button class="st'+(i===cur?' on':'')+(done(i)?' done':'')+'" data-i="'+i+'">'+m.ico+' '+m.t+(done(i)?' ✅':'')+'<small>'+m.nm+' · '+m.d+'</small></button>'}).join('');[].forEach.call(g('steps').children,function(b){b.onclick=function(){cur=+b.dataset.i;try{location.hash='p'+(cur+1)}catch(e){}todo()}})}
+function pintaMision(){var m=P[cur],r=res(cur);g('mis').innerHTML='<h2>'+m.ico+' '+m.t+' · '+m.nm+' <small style="font-weight:400;color:#5b6678">('+m.pts+(m.pts>1?' puntos':' punto')+')</small></h2><p class="meta">'+m.meta+'</p><ul class="chk">'+m.checks.map(function(c,i){return '<li class="'+(r[i]?'ok':'')+'"><b>'+(r[i]?'✔':'○')+'</b><span>'+c[0]+'</span></li>'}).join('')+'</ul>'}
+function live(){var r=res(cur);[].forEach.call(g('mis').querySelectorAll('ul.chk li'),function(l,i){l.className=r[i]?'ok':'';l.firstChild.textContent=r[i]?'✔':'○'});pintaSteps();resumen()}
+function todo(){pintaSteps();pintaMision();pintaWork();resumen()}
+/* ===== trabajo ===== */
+function pintaWork(){var h='',w=g('work');
+ if(cur===0){
+  h='<div class="card"><b>Edu-Share guarda esto hoy en articulos.json y en las clases del diagrama.</b> Reparte cada atributo en su tabla. <span style="color:#5b6678">Pista: lo que se repite en cada fila o va en una lista dentro de una celda no debe quedarse como columna.</span><div class="attrs" style="margin-top:8px" id="at">'+ATTRS.map(function(a,i){var v=st.map[a[0]]||'',cl=st.ver&&v?(v===a[1]?' ok':' no'):'';return '<div class="at'+cl+'"><b>'+a[0]+'</b><small>'+a[2]+'</small><select data-a="'+a[0]+'"><option value="">— elige tabla —</option>'+['E','C','A','S','N'].map(function(k){return '<option value="'+k+'"'+(v===k?' selected':'')+'>'+ENT[k]+'</option>'}).join('')+'</select></div>'}).join('')+'</div><div class="btns"><button class="b nv" id="ver">✔ Verificar mis respuestas</button><span id="vr" style="align-self:center;font-weight:700"></span></div></div>'+
+  '<div class="card"><h2>🔑 Llaves primarias</h2><p class="meta">Elige la llave primaria (PK) de cada tabla entre los atributos que le asignaste.</p><div class="grid2">'+['E','C','A','S'].map(function(k){var o=ATTRS.filter(function(a){return st.map[a[0]]===k});return '<div><label class="f">PK de '+ENT[k]+'</label><select data-pk="'+k+'"><option value="">—</option>'+o.map(function(a){return '<option'+(st.pk[k]===a[0]?' selected':'')+'>'+a[0]+'</option>'}).join('')+'</select></div>'}).join('')+'</div></div>';
+ }else if(cur===1){
+  h='<div class="card"><h2>📐 Tus relaciones</h2><p class="meta">Para cada frase elige la cardinalidad, la tabla que guarda la llave foránea (FK) y el nombre de esa FK.</p>'+REL.map(function(r){var s=st.rel[r.k]||{},ok=relOk(r.k);return '<div class="rel'+(ok?' ok':'')+'"><div>'+r.txt+'</div><div class="sels"><div><label class="f">Cardinalidad</label><select data-r="'+r.k+'" data-f="card">'+['—','1:1','1:N','N:M'].map(function(o){return '<option'+(s.card===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div><div><label class="f">La FK va en la tabla…</label><select data-r="'+r.k+'" data-f="tabla">'+['—','ESTUDIANTE','CATEGORIA','ARTICULO','SOLICITUD'].map(function(o){return '<option'+(s.tabla===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div><div><label class="f">Nombre de la FK</label><select data-r="'+r.k+'" data-f="fk">'+['—'].concat(FKS).map(function(o){return '<option'+(s.fk===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div></div></div>'}).join('')+'</div>'+
+  '<div class="card"><h2>🤔 ¿Y la relación N:M?</h2><div class="q">Entre ESTUDIANTE y ARTÍCULO: un estudiante puede solicitar muchos artículos y un artículo puede ser solicitado por muchos estudiantes. ¿Qué cardinalidad es y cómo se resuelve?</div><div class="opts" id="nmq">'+['1:N · se pone una FK en ARTICULO','N:M · se resuelve con una tabla intermedia (SOLICITUD)','1:1 · se unen en una sola tabla'].map(function(o,i){return '<button data-i="'+i+'" class="'+(st.nm==='ok'&&i===1?'ok':'')+'">'+o+'</button>'}).join('')+'</div><div class="fb" id="nmf">'+(st.nm==='ok'?'✔ ¡Exacto! SOLICITUD guarda id_articulo e id_solicitante.':'')+'</div></div>'+
+  '<div class="card"><h2>🗺️ Diagrama entidad-relación (se dibuja con tus respuestas)</h2>'+erSVG()+'<div class="btns"><button class="b" id="dsvg">⬇ Descargar el diagrama (.svg)</button></div></div>'+
+  '<div class="card"><h2>🗣️ Reunión diaria (stand-up) · 5 minutos</h2><p class="meta">Respondan en equipo y anota tu bitácora en la pestaña «Documento».</p><ul><li>¿Qué hicimos ayer?</li><li>¿Qué haremos hoy?</li><li>¿Qué nos bloquea?</li></ul></div>';
+ }else if(cur===2){
+  h=EX.map(function(e){var ok=st.p3[e.id]==='ok';return '<div class="ex"><b>'+e.t+'</b> '+(ok?'✅':'')+tabla(e)+'<div id="q_'+e.id+'"></div></div>'}).join('')+
+  '<div class="card"><h2>🔁 Congruencia con articulos.json</h2><p class="meta">Cada campo del archivo debe tener su lugar en una tabla. Elige la tabla.columna de cada uno (en tu diseño final hay 4 tablas).</p><div class="attrs">'+JSONF.map(function(f){var v=st.jm[f[0]]||'',cl=v?(v===f[1]?' ok':' no'):'';return '<div class="at'+cl+'"><b>'+f[0]+'</b><select data-j="'+f[0]+'">'+JOPTS.map(function(o){return '<option'+(v===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>'}).join('')+'</div></div>'+
+  '<div class="card"><h2>🎤 Presentación breve de cada equipo</h2><p class="meta">Prepara 1 minuto: muestra tu diagrama E-R, explica una relación 1:N y qué problema de normalización corregiste.</p></div>';
+ }else{
+  h='<div class="card"><h2>📓 Bitácora del equipo</h2><label class="f">¿Qué hicimos? (entidades, relaciones, normalización)</label><textarea data-b="a">'+esc(st.bit.a)+'</textarea><label class="f">¿Qué dudas o problemas tuvimos y cómo los resolvimos?</label><textarea data-b="b">'+esc(st.bit.b)+'</textarea><label class="f">¿Qué sigue para el documento Diseno_EduShare_Apellido?</label><textarea data-b="c">'+esc(st.bit.c)+'</textarea></div>'+
+  '<div class="card"><h2>📋 Texto del punto 3.2 para tu documento</h2><p class="meta">Se genera con tus respuestas (incluye el SQL). Revisa que no falte nada.</p><pre id="out"></pre><div class="btns"><button class="b pri" id="cp">📋 Copiar</button><button class="b nv" id="dl">⬇ Descargar (.md)</button></div></div>';
+ }
+ w.innerHTML=h;ligar()}
+function tabla(e){var h='<table class="t"><tr>'+e.cols.map(function(c,i){return '<th'+(e.key&&e.key.indexOf(i)>=0?' class="k"':'')+'>'+c+'</th>'}).join('')+'</tr>'+e.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>';return e.key?h+'<small style="color:#5b6678">Columnas amarillas = llave compuesta</small>':h}
+function quizEx(e){var box=g('q_'+e.id);if(!box)return;var n=st.p3[e.id]==='ok'?e.q.length:0;
+  function r(){if(n>=e.q.length){st.p3[e.id]='ok';save();box.innerHTML='<div class="fb" style="color:#14693a">✔ ¡Corregido! Quedó en esta forma normal.</div>';live();return}
+    var q=e.q[n],fail=false;box.innerHTML='<div class="q">'+q.q+'</div><div class="opts">'+q.o.map(function(o,k){return '<button data-k="'+k+'">'+o+'</button>'}).join('')+'</div><div class="fb" id="f_'+e.id+'"></div>';
+    [].forEach.call(box.querySelectorAll('button'),function(b){b.onclick=function(){if(+b.dataset.k===q.a){b.classList.add('ok');setTimeout(function(){n++;r()},500)}else{b.classList.add('no');g('f_'+e.id).textContent='✖ Casi… piensa de qué depende cada columna'}}})}
+  r()}
+/* ===== ER ===== */
+function erSVG(){
+  var W=640,H=340,pos={E:[14,14],C:[14,196],A:[250,90],S:[470,14]},bw=150;
+  function cols(k){var c=ATTRS.filter(function(a){return st.map[a[0]]===k}).map(function(a){return {n:a[0],pk:st.pk[k]===a[0]}});
+    REL.forEach(function(r){var s=st.rel[r.k]||{};if(s.tabla&&s.tabla!=='—'&&ENT[k]===s.tabla&&s.fk&&s.fk!=='—')c.push({n:s.fk,fk:true})});return c}
+  var o='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama entidad-relación" style="width:100%;max-width:'+W+'px;background:#fff;border:1px solid #d9dfea;border-radius:12px" id="er">';
+  var box={};
+  ['E','C','A','S'].forEach(function(k){var c=cols(k),x=pos[k][0],y=pos[k][1],h=26+Math.max(c.length,1)*15+6;box[k]={x:x,y:y,w:bw,h:h}});
+  function ctr(k){var b=box[k];return {x:b.x+b.w/2,y:b.y+b.h/2}}
+  function side(k,t){var a=box[k],b=box[t],ca=ctr(k),cb=ctr(t);var dx=cb.x-ca.x,dy=cb.y-ca.y;var tt=Math.min(dx?(a.w/2)/Math.abs(dx):1e9,dy?(a.h/2)/Math.abs(dy):1e9);return {x:ca.x+dx*tt,y:ca.y+dy*tt}}
+  REL.forEach(function(r){var s=st.rel[r.k]||{},c=(s.card&&s.card!=='—')?s.card:'?',p=c.split(':'),A=side(r.a,r.b),B=side(r.b,r.a);
+    o+='<line x1="'+A.x.toFixed(1)+'" y1="'+A.y.toFixed(1)+'" x2="'+B.x.toFixed(1)+'" y2="'+B.y.toFixed(1)+'" stroke="#44546a" stroke-width="2"/>';
+    o+='<text x="'+(A.x+(B.x-A.x)*.18).toFixed(1)+'" y="'+(A.y+(B.y-A.y)*.18-4).toFixed(1)+'" font-size="13" font-weight="700" fill="#b42318">'+(p[0]||'?')+'</text><text x="'+(A.x+(B.x-A.x)*.82).toFixed(1)+'" y="'+(A.y+(B.y-A.y)*.82-4).toFixed(1)+'" font-size="13" font-weight="700" fill="#b42318">'+(p[1]||'?')+'</text>'});
+  ['E','C','A','S'].forEach(function(k){var b=box[k],c=cols(k);o+='<rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="6" fill="#fff" stroke="#1b2a4a" stroke-width="2"/><rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="22" rx="6" fill="#1b2a4a"/><text x="'+(b.x+b.w/2)+'" y="'+(b.y+15)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+ENT[k]+'</text>';
+    c.forEach(function(x,i){o+='<text x="'+(b.x+8)+'" y="'+(b.y+38+i*15)+'" font-size="10.5" fill="'+(x.fk?'#7a3e00':'#1f2937')+'" font-weight="'+(x.pk?700:400)+'">'+(x.pk?'🔑 ':x.fk?'FK ':'')+esc(x.n)+'</text>'});
+    if(!c.length)o+='<text x="'+(b.x+8)+'" y="'+(b.y+38)+'" font-size="10" fill="#94a3b8">(sin atributos aún)</text>'});
+  return o+'</svg>'}
+/* ===== texto salida ===== */
+function salida(){
+  var L=[];L.push('# 3.2 Diseño de la base de datos de Edu-Share','');L.push('Alumno(a): '+(st.nom||'(escribe tu nombre)')+'  ·  Equipo: '+(st.eq||'(integrantes)'),'');
+  L.push('## Entidades, atributos y llaves');
+  ['E','C','A','S'].forEach(function(k){var a=ATTRS.filter(function(x){return st.map[x[0]]===k}).map(function(x){return (st.pk[k]===x[0]?'**'+x[0]+'** (PK)':x[0])});L.push('- **'+ENT[k]+'**: '+(a.join(', ')||'(sin atributos)'))});
+  var nv=ATTRS.filter(function(x){return st.map[x[0]]==='N'}).map(function(x){return x[0]});L.push('- No van en la BD: '+(nv.join(', ')||'—'),'');
+  L.push('## Relaciones y cardinalidad');REL.forEach(function(r){var s=st.rel[r.k]||{};L.push('- '+ENT[r.a]+' → '+ENT[r.b]+': '+(s.card||'?')+', FK '+(s.fk||'?')+' en '+(s.tabla||'?'))});L.push('- ESTUDIANTE ↔ ARTICULO es N:M y se resuelve con la tabla intermedia SOLICITUD.','');
+  L.push('## Normalización','- 1FN: la lista «solicitantes» se separó en la tabla SOLICITUD (una fila por solicitud).','- 2FN: nombre_articulo y nombre_solicitante se movieron a ARTICULO y ESTUDIANTE.','- 3FN: descripcion_categoria se movió a CATEGORIA.','');
+  L.push('## SQL','```sql');
+  ['C','E','A','S'].forEach(function(k){var cs=ATTRS.filter(function(x){return st.map[x[0]]===k}).map(function(x){var t=/^id_/.test(x[0])?'INTEGER':'TEXT';return '  '+x[0]+' '+t+(st.pk[k]===x[0]?' PRIMARY KEY':'')});
+    REL.forEach(function(r){var s=st.rel[r.k]||{};if(s.tabla===ENT[k]&&s.fk&&s.fk!=='—'&&FKREF[s.fk])cs.push('  '+s.fk+' INTEGER REFERENCES '+FKREF[s.fk])});
+    L.push('CREATE TABLE '+ENT[k].toLowerCase()+' (');L.push(cs.join(',\n')||'  -- sin atributos');L.push(');','')});
+  L.push('```','','## Bitácora del equipo','- Qué hicimos: '+(st.bit.a||'…'),'- Dudas y solución: '+(st.bit.b||'…'),'- Lo que sigue: '+(st.bit.c||'…'));
+  return L.join('\n')}
+/* ===== enlaces ===== */
+function ligar(){
+ var q=function(s){return [].slice.call(g('work').querySelectorAll(s))};
+ if(cur===0){
+  q('select[data-a]').forEach(function(s){s.onchange=function(){st.map[s.dataset.a]=s.value;if(st.pk[s.value]&&false){}['E','C','A','S'].forEach(function(k){if(st.pk[k]&&st.map[st.pk[k]]!==k)st.pk[k]=''});save();st.ver=false;pintaWork();live()}});
+  q('select[data-pk]').forEach(function(s){s.onchange=function(){st.pk[s.dataset.pk]=s.value;save();live()}});
+  g('ver').onclick=function(){st.ver=true;pintaWork();var n=nOk();g('vr').textContent=n+' de '+ATTRS.length+' en su lugar'+(n===ATTRS.length?' 🎉':'')}
+ }else if(cur===1){
+  q('select[data-r]').forEach(function(s){s.onchange=function(){var k=s.dataset.r;st.rel[k]=st.rel[k]||{};st.rel[k][s.dataset.f]=s.value;save();pintaWork();live()}});
+  q('#nmq button').forEach(function(b){b.onclick=function(){if(+b.dataset.i===1){st.nm='ok';save();pintaWork();live()}else{b.classList.add('no');g('nmf').textContent='✖ Piensa: ¿cuántas solicitudes puede tener un artículo y cuántas puede hacer un estudiante?'}}});
+  g('dsvg').onclick=function(){var s='<?xml version="1.0" encoding="UTF-8"?>'+g('er').outerHTML.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));a.download='ER_EduShare_'+((st.nom||'ALUMNO').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Z0-9]+/g,'_'))+'.svg';document.body.appendChild(a);a.click();a.remove();toast('Descargando el diagrama')}
+ }else if(cur===2){
+  EX.forEach(quizEx);
+  q('select[data-j]').forEach(function(s){s.onchange=function(){st.jm[s.dataset.j]=s.value;save();pintaWork();live()}})
+ }else{
+  g('out').textContent=salida();
+  q('textarea[data-b]').forEach(function(t){t.oninput=function(){st.bit[t.dataset.b]=t.value;save();g('out').textContent=salida();live()}});
+  g('cp').onclick=function(){var t=salida(),f=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Texto copiado')}catch(e){toast('Selecciona y copia manualmente')}a.remove()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Texto copiado')},f);else f();st.flags.out=true;save();live()};
+  g('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([salida()],{type:'text/markdown;charset=utf-8'}));a.download='Seccion_3_2_EduShare_'+((st.nom||'ALUMNO').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Z0-9]+/g,'_'))+'.md';document.body.appendChild(a);a.click();a.remove();st.flags.out=true;save();live();toast('Descargando')}}}
+/* ===== arranque ===== */
+g('nom').value=st.nom||'';g('eq').value=st.eq||'';
+g('nom').oninput=function(e){st.nom=e.target.value;save();live()};g('eq').oninput=function(e){st.eq=e.target.value;save();live()};
+var rs=0;g('rst').onclick=function(){if(!rs){rs=1;g('rst').textContent='¿Seguro? Se borra todo. Clic otra vez';setTimeout(function(){rs=0;g('rst').textContent='↺ Empezar de nuevo (otra persona en esta computadora)'},3000)}else{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+var DUE=new Date(2026,11,11,23,59,0),ms=DUE-new Date();g('cd').textContent=ms<=0?'⏰ Ya pasó la fecha del 11 dic 2026':'⏳ Faltan '+Math.ceil(ms/864e5)+' día(s) · punto 3.2 completo: viernes 11 dic 2026';
+var h=(location.hash||'').match(/p([1-4])/);if(h)cur=+h[1]-1;
+todo();
+</script></body></html>
