@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica de Word: Tríptico «Aprende mejor»</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef2f7;color:#1d2733;line-height:1.45}
+.app{max-width:860px;margin:0 auto;padding:10px}
+.top{background:linear-gradient(135deg,#1b2a4a,#2457d6 60%,#e8a317);color:#fff;border-radius:16px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top h1{font-size:1.05em;margin:0;line-height:1.25}
+.timer{font-size:2em;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.25);border-radius:12px;padding:2px 14px}
+.pace{font-weight:700;border-radius:20px;padding:3px 12px;font-size:.9em;background:#fff;color:#1d2733}
+.pace.g{background:#d6f3e0;color:#14693a}.pace.y{background:#fff1c2;color:#7a5b00}.pace.r{background:#ffd9dd;color:#a31a2b}
+.stages{display:flex;gap:6px;margin:8px 0}
+.stg{flex:1;background:#fff;border-radius:10px;padding:6px 2px;text-align:center;font-size:.76em;border:2px solid #dfe6ef;color:#5b6b7d;cursor:pointer;font-family:inherit}
+.stg b{display:block;font-size:1.5em}.stg.act{border-color:#e8a317;background:#fff8e6;color:#1d2733}.stg.done{background:#e8f6ee;border-color:#2e8b57;color:#2e8b57}
+.bar{height:12px;background:#dfe6ef;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2457d6,#e8a317);transition:width .4s}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin-top:10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{margin:0 0 6px;color:#1b2a4a;font-size:1.25em}
+.big{font-size:1.1em;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:#f6f9fd;border:2px solid #9aa8b8;border-radius:12px;padding:6px 12px;font-weight:700;font-size:.92em}
+.ruta{background:#e8eefc;border:1px solid #b9c8ee;border-radius:6px;padding:0 6px;font-weight:700;color:#14325c;white-space:nowrap}
+.step{display:flex;gap:10px;align-items:flex-start;background:#f7f9fc;border:2px solid #e1e8f1;border-radius:12px;padding:8px 10px;margin:7px 0}
+.step.ok{background:#e8f6ee;border-color:#2e8b57}
+.step input{width:26px;height:26px;margin-top:2px;flex:none}
+.step .n{flex:none;background:#1b2a4a;color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;font-weight:700;line-height:26px}
+.step .t{flex:1}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.b{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#1b2a4a;color:#fff}
+.b.g{background:#e8a317;color:#1b2a4a}.b.l{background:#fff;color:#1b2a4a;border:2px solid #1b2a4a}.b:disabled{opacity:.4;cursor:not-allowed}
+.tip{background:#fff8e6;border:2px solid #e8a317;border-radius:12px;padding:8px 12px;margin:8px 0}
+.game{background:#f1f6ff;border:2px dashed #2457d6;border-radius:12px;padding:10px 12px;margin:8px 0}
+.game h3{margin:0 0 4px;font-size:1em;color:#14325c}
+.q{font-size:1.15em;font-weight:700;margin:6px 0;min-height:2.2em}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;border:2px solid #9aa8b8;background:#fff;cursor:pointer}
+.opts button.ok{background:#d6f3e0;border-color:#2e8b57}.opts button.no{background:#ffd9dd;border-color:#a31a2b}
+.fb{min-height:1.4em;font-weight:700}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.imgs a{display:block;text-decoration:none;color:#1d2733;text-align:center;background:#f7f9fc;border:2px solid #dfe6ef;border-radius:10px;padding:6px;font-weight:700;font-size:.9em}
+.imgs img{width:100%;height:auto;border-radius:6px;display:block}
+table{border-collapse:collapse;width:100%;font-size:.93em}td,th{border:1px solid #d9dfea;padding:6px 8px;text-align:left}th{background:#eef1f8}
+td.c{text-align:center;width:70px}td.c input{width:22px;height:22px}
+.win{display:none;background:#e8f6ee;border:3px solid #2e8b57;border-radius:14px;padding:12px;margin-top:10px;font-weight:700;text-align:center;font-size:1.1em;color:#14693a}
+.win.on{display:block}
+.lock{opacity:.5;pointer-events:none}
+kbd{background:#eee;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:inherit;font-size:.92em}
+.vis svg{width:100%;height:auto;max-width:360px;background:#fff;border:1px solid #cfd8e3;border-radius:12px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+</style></head><body><div class="app">
+<div class="top"><h1>📰 Módulo de Informática · Semana 14<br><small>Tríptico: columnas · fuentes · imágenes · SmartArt</small></h1><div class="timer" id="timer">100:00</div><div class="pace" id="pace">⏱ Aún no empieza</div></div>
+<div class="stages" id="stages"></div><div class="bar"><i id="bar"></i></div>
+<div id="main"></div>
+<div class="win" id="win"></div>
+<p style="text-align:center"><button class="b l" id="rst" style="font-size:.85em;padding:6px 12px">↺ Empezar de nuevo (otra persona en esta computadora)</button></p>
+</div>
+<script>
+var g=function(i){return document.getElementById(i)};
+var KEY='wtrip_s14';
+var st={ver:false,t0:0,steps:{},tbl:{},games:{}};
+try{var sv=localStorage.getItem(KEY);if(sv)st=JSON.parse(sv)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function R(t){return '<span class="ruta">'+t+'</span>'}
+var STAGES=[
+{ico:'📄',nm:'Prepara',meta:8,steps:[
+ 'Abre <b>Word</b> › '+R('Documento en blanco')+'. Guárdalo como <b>Triptico_APELLIDO_NOMBRE</b> (tipo <b>.docx</b>).',
+ 'Hoja horizontal: '+R('Diseño › Orientación › Horizontal')+'.',
+ 'Márgenes: '+R('Diseño › Márgenes › Estrecho')+'.',
+ 'Tres columnas: '+R('Disposición › Columnas › Tres')+' <small>(en algunas versiones: Diseño › Columnas)</small>.',
+ 'Descarga las <b>4 imágenes</b> de abajo y guárdalas en tu escritorio o USB. <b>No necesitas internet.</b>'],extra:'imgs'},
+{ico:'📐',nm:'Las 6 caras',meta:20,game:'caras',steps:[
+ 'Dobla una hoja en <b>tres partes</b> (como carta). Escribe con lápiz <b>1</b> a <b>6</b> en las caras según el cuadro de abajo y ubica dónde queda cada una.',
+ 'En Word escribe en la <b>hoja 1</b> (cara exterior) tres títulos, uno por columna, en este orden: <b>Solapa</b> · <b>Contraportada</b> · <b>Portada</b>.',
+ 'Entre cada título inserta un <b>salto de columna</b>: '+R('Disposición › Saltos › Columna')+' (así cada título queda en su propia columna).',
+ 'Al final de la hoja 1: '+R('Insertar › Salto de página')+'. En la <b>hoja 2</b> (interior) escribe tres títulos con saltos de columna: <b>Introducción</b> · <b>Desarrollo</b> · <b>Conclusión</b>.'],extra:'caras'},
+{ico:'🅰️',nm:'Cara exterior',meta:40,game:'fonts',steps:[
+ '<b>Portada</b> (tercera columna de la hoja 1): título <b>«Aprende mejor»</b> con fuente <b>decorativa</b> (Bauhaus 93, Algerian, Jokerman…), tamaño <b>32</b>, color y centrado. Debajo un subtítulo: «Hábitos de estudio para tu bachillerato».',
+ 'Inserta <b>libros.jpg</b> ('+R('Insertar › Imágenes › Este dispositivo')+'). Ajuste: '+R('Formato de imagen › Ajustar texto › Superior e inferior')+'. Aplica un '+R('Estilo de imagen')+' (marco o sombra).',
+ '<b>Solapa</b> (primera columna): subtítulo «¿Para quién es?» en <b>sans serif</b> (Arial/Calibri, 16, negrita) y 3 renglones de texto en <b>serif</b> (Times New Roman/Georgia, 12, justificado).',
+ '<b>Contraportada</b> (columna del centro): '+R('Insertar › Cuadro de texto › Cuadro de texto simple')+' con una frase motivadora. Dale '+R('Relleno de forma')+' y '+R('Contorno de forma')+'. Agrega <b>mochila.jpg</b> y recórtala en '+R('Recortar › Relación de aspecto › 1:1')+'.']},
+{ico:'🅱️',nm:'Cara interior',meta:70,game:'smart',steps:[
+ '<b>Introducción</b> (columna izquierda de la hoja 2): subtítulo en sans serif, 4 renglones en serif y la imagen <b>paisaje.jpg</b> con '+R('Formato de imagen › Correcciones')+' (brillo y contraste +20 %).',
+ '<b>Desarrollo</b> (columna del centro): subtítulo y un <b>SmartArt de Ciclo</b>: '+R('Insertar › SmartArt › Ciclo › Ciclo básico')+' con 4 hábitos (<i>Leer, Practicar, Repasar, Descansar</i>). Cambia colores en '+R('Diseño de SmartArt › Cambiar colores')+'.',
+ '<b>Conclusión</b> (columna derecha): subtítulo «Mis 3 reglas de oro» y un <b>cuadro de texto</b> con tus 3 reglas (relleno y contorno).',
+ 'Inserta <b>laptop.jpg</b> y quítale el fondo: '+R('Formato de imagen › Quitar fondo › Mantener cambios')+'. Ponla en la conclusión con ajuste <b>Estrecho</b>.']},
+{ico:'🔍',nm:'Revisa el orden',meta:85,steps:[
+ 'Revisa que <b>cada parte esté en su columna</b>: sin textos que salten a la columna siguiente (usa '+R('Vista › Varias páginas')+' para ver las 2 hojas).',
+ 'Imprime solo si tu profesor lo pide: '+R('Archivo › Imprimir')+' › <b>Imprimir en ambas caras › Voltear páginas en el borde corto</b>. La hoja 1 y la hoja 2 quedan espalda con espalda.',
+ 'Dobla tu hoja impresa (o una de prueba): ¿la <b>portada</b> queda al frente y la <b>solapa</b> hacia adentro? Si no, cambia el orden de las columnas de la hoja 1.',
+ 'Guarda: <kbd>Ctrl</kbd> + <kbd>G</kbd>. Comprueba el nombre <b>Triptico_APELLIDO_NOMBRE.docx</b>.']},
+{ico:'📤',nm:'Entrega',meta:100,extra:'lista',steps:[
+ 'Revisa tu tríptico con la <b>lista de cotejo</b> de abajo (columna <b>Yo</b>).',
+ '<b>Revisión entre compañeros:</b> un compañero abre tu documento y llena la columna <b>Compañero</b>. Tú revisas el suyo.',
+ 'Entrega: 📚 <b>Mercadotecnia e Introducción a la Computación</b> en <b>cecum.aulaescolar.net</b> · 💾 <b>Comunicación</b> en tu <b>memoria USB</b>.']}
+];
+var LISTA=[
+['Hoja horizontal con márgenes estrechos',1],
+['Tres columnas bien configuradas',1.5],
+['Saltos de columna y de página correctos (cada parte en su columna)',1],
+['Orden correcto de las 6 caras (solapa · contraportada · portada / introducción · desarrollo · conclusión)',2],
+['Imágenes editadas (recorte, estilo, brillo o quitar fondo)',1],
+['Cuadro de texto con relleno y contorno',1],
+['Fuentes: título decorativo, subtítulos sans serif y texto serif',1],
+['SmartArt de Ciclo con 4 hábitos con texto',1],
+['Entrega en tiempo con el nombre correcto (Triptico_APELLIDO_NOMBRE.docx)',0.5]
+];
+var rsc=0;g('rst').onclick=function(){if(!rsc){rsc=1;g('rst').textContent='¿Seguro? Se borra todo. Clic otra vez';setTimeout(function(){rsc=0;g('rst').textContent='↺ Empezar de nuevo (otra persona en esta computadora)'},3000)}else{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+var cur=0,started=false,DUR=100*60;
+function stDone(i){var s=STAGES[i].steps;for(var k=0;k<s.length;k++)if(!st.steps[i+'_'+k])return false;return true}
+function nDone(){var n=0;for(var i=0;i<STAGES.length;i++)if(stDone(i))n++;return n}
+function pintaStages(){
+  g('stages').innerHTML=STAGES.map(function(s,i){return '<button class="stg'+(i===cur&&started?' act':'')+(stDone(i)?' done':'')+'" data-i="'+i+'"><b>'+(stDone(i)?'✅':s.ico)+'</b>'+s.nm+'<br><small>meta: min '+s.meta+'</small></button>'}).join('');
+  [].forEach.call(g('stages').children,function(b){b.onclick=function(){if(!started)return;cur=+b.dataset.i;pinta()}});
+  g('bar').style.width=(nDone()/STAGES.length*100)+'%'}
+/* ===== lectura ===== */
+var LQ=[
+ {q:'¿Qué vas a crear?',o:['Un cartel','Un tríptico de 6 caras en Word','Una hoja de cálculo'],a:1},
+ {q:'¿Cómo se configura la hoja?',o:['Vertical con 1 columna','Horizontal, márgenes estrechos y 3 columnas','Cuadrada'],a:1},
+ {q:'En la hoja 1 (cara exterior), ¿qué va en la columna de la derecha?',o:['La portada','La solapa','El desarrollo'],a:0},
+ {q:'¿Con qué nombre guardas el archivo?',o:['Documento1','Triptico_APELLIDO_NOMBRE','Mi trabajo'],a:1}
+];
+var lq=0;
+function inicio(){
+  var h='<div class="card"><h2>📰 Mi tríptico «Aprende mejor»</h2><div class="big">Hoy juntas todo lo aprendido: <b>columnas</b>, <b>fuentes</b>, <b>cuadros de texto</b>, <b>imágenes editadas</b> y <b>SmartArt</b> en un <b>tríptico de 6 caras</b>, con cada parte en el <b>orden correcto</b>.</div>'+
+  '<div class="chips"><div class="chip">📝 Solo Word</div><div class="chip">🚫 Sin internet</div><div class="chip">🖼 4 imágenes incluidas</div><div class="chip">⏱ 100 minutos (2 sesiones)</div></div>'+
+  '<div class="vis">'+mock()+'<div style="color:#5b6b7d;font-size:.92em;margin-top:4px">Así queda tu tríptico: hoja 1 (exterior) y hoja 2 (interior)</div></div>'+
+  '<div class="big" style="background:#fff8e6;border:2px solid #e8a317;border-radius:12px;padding:10px 14px">📤 <b>¿Dónde entrego?</b><br>📚 <b>Mercadotecnia e Introducción a la Computación:</b> en <b>cecum.aulaescolar.net</b>.<br>💾 <b>Comunicación:</b> en tu <b>memoria USB</b> (no en la plataforma).<br>📅 Si no terminas hoy, concluye tu entrega a más tardar el <b>lunes 14 de diciembre</b>.</div>'+
+  '<div class="game"><h3>✅ Antes de empezar: ¿leíste bien? ('+(Math.min(lq+1,LQ.length))+' de '+LQ.length+')</h3><div id="lq"></div></div>'+
+  '<div class="btns" style="justify-content:center"><button class="b g" id="go" style="font-size:1.4em" disabled>▶ Empezar</button></div></div>';
+  g('main').innerHTML=h;preg()}
+function preg(){
+  if(st.ver||lq>=LQ.length){st.ver=true;save();g('lq').innerHTML='<div class="fb" style="color:#14693a">🎉 ¡Leíste bien! Ya puedes empezar.</div>';g('go').disabled=false;g('go').onclick=empezar;return}
+  var q=LQ[lq];g('lq').innerHTML='<div class="q">'+q.q+'</div><div class="opts">'+q.o.map(function(o,i){return '<button data-i="'+i+'">'+o+'</button>'}).join('')+'</div><div class="fb" id="lfb"></div>';
+  [].forEach.call(g('lq').querySelectorAll('button'),function(b){b.onclick=function(){if(+b.dataset.i===q.a){b.classList.add('ok');g('lfb').textContent='✔ ¡Correcto!';setTimeout(function(){lq++;inicio()},600)}else{b.classList.add('no');g('lfb').textContent='✖ Vuelve a leer y prueba otra vez'}}})}
+function mock(){
+ var p=function(x,y,w,h,t,c,sub){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="#1b2a4a" stroke-width="1.5"/><text x="'+(x+w/2)+'" y="'+(y+16)+'" text-anchor="middle" font-family="Arial" font-weight="700" font-size="10" fill="#14325c">'+t+'</text><text x="'+(x+w/2)+'" y="'+(y+h-8)+'" text-anchor="middle" font-family="Arial" font-size="8" fill="#334">'+sub+'</text>'};
+ return '<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maqueta del tríptico" style="max-width:640px">'+
+ '<text x="10" y="14" font-family="Arial" font-weight="700" font-size="11" fill="#1b2a4a">HOJA 1 · cara exterior</text>'+
+ p(10,20,100,92,'Solapa','#dfe9fb','1.ª columna')+p(110,20,100,92,'Contraportada','#d6f3e0','cuadro de texto + imagen')+p(210,20,100,92,'PORTADA','#fff3cd','título decorativo + imagen')+
+ '<text x="330" y="14" font-family="Arial" font-weight="700" font-size="11" fill="#1b2a4a">HOJA 2 · cara interior</text>'+
+ p(330,20,100,92,'Introducción','#dfe9fb','texto + imagen')+p(430,20,100,92,'Desarrollo','#fde9c9','SmartArt de Ciclo')+p(530,20,100,92,'Conclusión','#d6f3e0','cuadro de texto + imagen')+
+ '<g font-family="Arial" font-size="9" fill="#14325c"><text x="10" y="140" font-weight="700">Imprime «ambas caras, voltear en el borde corto»:</text><text x="10" y="156">hoja 1 y hoja 2 quedan espalda con espalda; al doblar, la portada queda al frente</text></g>'+
+ '<g stroke="#e8a317" stroke-width="2" stroke-dasharray="5 4" fill="none"><line x1="110" y1="170" x2="110" y2="240"/><line x1="210" y1="170" x2="210" y2="240"/></g><rect x="10" y="170" width="300" height="70" fill="none" stroke="#9aa8b8"/>'+
+ '<text x="60" y="210" font-size="9" font-family="Arial" text-anchor="middle">solapa se dobla</text><text x="160" y="210" font-size="9" font-family="Arial" text-anchor="middle">hacia adentro</text><text x="260" y="210" font-size="9" font-family="Arial" text-anchor="middle">PORTADA al frente</text></svg>'}
+/* ===== etapas ===== */
+function pinta(){
+  pintaStages();
+  var s=STAGES[cur],h='<div class="card"><h2>'+s.ico+' Etapa '+(cur+1)+' · '+s.nm+' <small style="font-weight:400;color:#5b6b7d">(meta: minuto '+s.meta+')</small></h2>';
+  if(s.game)h+='<div class="game" id="gm"></div>';
+  s.steps.forEach(function(t,k){var on=st.steps[cur+'_'+k];h+='<label class="step'+(on?' ok':'')+'"><span class="n">'+(k+1)+'</span><span class="t">'+t+'</span><input type="checkbox" data-k="'+k+'"'+(on?' checked':'')+'></label>'});
+  if(s.extra==='imgs')h+='<div class="imgs"><a href="img/paisaje.jpg" download><img src="img/paisaje.jpg" alt="paisaje">⬇ paisaje.jpg</a><a href="img/laptop.jpg" download><img src="img/laptop.jpg" alt="laptop">⬇ laptop.jpg</a><a href="img/mochila.jpg" download><img src="img/mochila.jpg" alt="mochila">⬇ mochila.jpg</a><a href="img/libros.jpg" download><img src="img/libros.jpg" alt="libros">⬇ libros.jpg</a></div><div class="btns"><a class="b g" href="imagenes_triptico.zip" download style="text-decoration:none">⬇ Descargar las 4 en un ZIP</a></div><div class="tip">Las <b>4 imágenes</b> se usan en el tríptico: <b>libros</b> (portada), <b>mochila</b> (contraportada), <b>paisaje</b> (introducción) y <b>laptop</b> (conclusión).</div>';
+  if(s.extra==='lista')h+=lista();
+  if(s.extra==='caras')h+='<div class="tip"><b>Así se ve en Word y al doblar:</b><br>📄 <b>Hoja 1 (exterior), de izquierda a derecha:</b> Solapa · Contraportada · <b>Portada</b><br>📄 <b>Hoja 2 (interior), de izquierda a derecha:</b> Introducción · Desarrollo · Conclusión</div>';
+  h+='<div class="btns">'+(cur>0?'<button class="b l" id="prev">◀ Anterior</button>':'')+(cur<STAGES.length-1?'<button class="b g" id="next">Siguiente etapa ▶</button>':'')+'</div></div>';
+  g('main').innerHTML=h;
+  [].forEach.call(g('main').querySelectorAll('.step input'),function(c){c.onchange=function(){st.steps[cur+'_'+c.dataset.k]=c.checked;save();c.parentNode.classList.toggle('ok',c.checked);pintaStages();fin()}});
+  if(g('prev'))g('prev').onclick=function(){cur--;pinta();window.scrollTo(0,0)};
+  if(g('next'))g('next').onclick=function(){cur++;pinta();window.scrollTo(0,0)};
+  if(s.extra==='lista')[].forEach.call(g('main').querySelectorAll('td.c input'),function(c){c.onchange=function(){st.tbl[c.dataset.k]=c.checked;save();puntos()}});
+  if(s.game)juego(s.game);
+  puntos()}
+function lista(){
+  var h='<h3 style="margin:12px 0 4px">📋 Lista de cotejo (10 puntos)</h3><table><tr><th>Criterio</th><th>Pts</th><th>Yo</th><th>Compañero</th></tr>';
+  LISTA.forEach(function(l,i){h+='<tr><td>'+(i+1)+'. '+l[0]+'</td><td class="c" style="width:50px">'+l[1]+'</td><td class="c"><input type="checkbox" data-k="y'+i+'"'+(st.tbl['y'+i]?' checked':'')+'></td><td class="c"><input type="checkbox" data-k="c'+i+'"'+(st.tbl['c'+i]?' checked':'')+'></td></tr>'});
+  return h+'</table><div class="big">Mi puntaje estimado: <b id="pu">0</b>/10 · Revisión del compañero: <b id="pc">0</b>/10</div><div class="tip">⏰ <b>Entrega en tiempo:</b> si te falta, concluye a más tardar el lunes 14 de diciembre.</div>'}
+function puntos(){if(!g('pu'))return;var y=0,c=0;for(var i=0;i<LISTA.length;i++){if(st.tbl['y'+i])y+=LISTA[i][1];if(st.tbl['c'+i])c+=LISTA[i][1]}g('pu').textContent=y;g('pc').textContent=c}
+/* ===== minijuegos ===== */
+var FONTS=[['Times New Roman','Times New Roman, serif',0],['Arial','Arial, sans-serif',1],['Georgia','Georgia, serif',0],['Verdana','Verdana, sans-serif',1],['Brush Script MT','Brush Script MT, Segoe Script, cursive',2],['Calibri','Calibri, Carlito, sans-serif',1],['Cambria','Cambria, Caladea, serif',0],['Jokerman','Jokerman, Papyrus, fantasy',2]];
+var WRAP=[['La imagen va dentro del renglón, como si fuera una letra','En línea con el texto'],['El texto rodea la imagen formando un rectángulo','Cuadrado'],['El texto sigue la silueta de la imagen','Estrecho'],['La imagen queda encima del texto y lo tapa','Delante del texto']];
+var WOPTS=['En línea con el texto','Cuadrado','Estrecho','Delante del texto'];
+var SMART=[['Los pasos para hacer una receta','Proceso'],['El organigrama de la escuela (director, maestros…)','Jerarquía'],['Las estaciones del año que se repiten','Ciclo'],['Una lista de útiles escolares','Lista'],['Pasos para inscribirte a la escuela','Proceso'],['Las fases de la Luna que se repiten','Ciclo']];
+var SOPTS=['Lista','Proceso','Ciclo','Jerarquía'];
+function juego(tipo){
+  var box=g('gm'),items,opts,title;
+  if(tipo==='fonts'){title='🎮 Calentamiento: ¿serif, sans serif o decorativa?';opts=['Serif','Sans serif','Decorativa'];items=FONTS.map(function(f){return {q:'<span style="font-family:'+f[1]+';font-size:1.4em">'+f[0]+'</span>',a:f[2]}})}
+  if(tipo==='wrap'){title='🎮 Calentamiento: ¿qué ajuste de texto es?';opts=WOPTS;items=WRAP.map(function(w){return {q:w[0],a:WOPTS.indexOf(w[1])}})}
+  if(tipo==='smart'){title='🎮 Calentamiento: ¿qué tipo de SmartArt usarías?';opts=SOPTS;items=SMART.map(function(w){return {q:w[0],a:SOPTS.indexOf(w[1])}})}
+  if(tipo==='caras'){title='🎮 Calentamiento: ¿en qué cara va cada parte?';opts=['Hoja 1 · izquierda','Hoja 1 · centro','Hoja 1 · derecha','Hoja 2 · izquierda','Hoja 2 · centro','Hoja 2 · derecha'];items=[['La <b>portada</b> (lo primero que se ve al frente)',2],['La <b>contraportada</b> (contacto y frase final)',1],['La <b>solapa</b> (se dobla hacia adentro)',0],['La <b>introducción</b> (lo primero que lees al abrir)',3],['El <b>desarrollo</b> con el SmartArt',4],['La <b>conclusión</b> y las 3 reglas de oro',5]].map(function(x){return {q:x[0],a:x[1]}})}
+  var i=0,pts=0,errs=0;
+  function ronda(){
+    if(i>=items.length){box.innerHTML='<h3>'+title+'</h3><div class="fb" style="color:#14693a">🏆 Terminaste: '+pts+' de '+items.length+' a la primera. ¡Ahora a Word!</div><button class="b l" id="rj" style="margin-top:6px">↺ Jugar de nuevo</button>';g('rj').onclick=function(){i=0;pts=0;ronda()};return}
+    var it=items[i],fail=false;
+    box.innerHTML='<h3>'+title+' ('+(i+1)+'/'+items.length+')</h3><div class="q">'+it.q+'</div><div class="opts">'+opts.map(function(o,k){return '<button data-k="'+k+'">'+o+'</button>'}).join('')+'</div><div class="fb" id="gfb"></div>';
+    [].forEach.call(box.querySelectorAll('button'),function(b){b.onclick=function(){if(+b.dataset.k===it.a){b.classList.add('ok');if(!fail)pts++;g('gfb').textContent='✔ ¡Muy bien!';setTimeout(function(){i++;ronda()},500)}else{fail=true;b.classList.add('no');g('gfb').textContent='✖ Casi… inténtalo otra vez'}}})}
+  ronda()}
+/* ===== temporizador ===== */
+var tick=null;
+function empezar(){started=true;if(!st.t0){st.t0=Date.now();save()}g('go')&&0;arranca();pinta()}
+function arranca(){clearInterval(tick);tick=setInterval(reloj,1000);reloj()}
+function reloj(){
+  var el=Math.floor((Date.now()-st.t0)/1000),rest=DUR-el,neg=rest<0,a=Math.abs(rest);
+  g('timer').textContent=(neg?'+':'')+(Math.floor(a/60)<10?'0':'')+Math.floor(a/60)+':'+('0'+a%60).slice(-2);
+  var min=el/60,exp=0;STAGES.forEach(function(s,i){if(min>=s.meta)exp=i+1});
+  if(!exp){var nx=STAGES[0].meta;exp=0}
+  var done=nDone(),p=g('pace');
+  if(done>=STAGES.length){p.className='pace g';p.textContent='🏆 ¡Terminaste!';return}
+  var behind=exp-done;
+  if(behind<=0){p.className='pace g';p.textContent='🟢 Vas bien'}else if(behind===1){p.className='pace y';p.textContent='🟡 Un poco atrasado: ¡acelera!'}else{p.className='pace r';p.textContent='🔴 Muy atrasado: pide ayuda o avanza lo básico'}}
+function fin(){
+  if(nDone()===STAGES.length){var el=Math.round((Date.now()-st.t0)/60000);var w=g('win');w.className='win on';w.innerHTML='🏆 ¡Terminaste las 6 etapas en '+el+' minuto(s)!<br><small>Revisa tu lista de cotejo y entrega tu archivo <b>Triptico_APELLIDO_NOMBRE.docx</b>.</small>';reloj()}else g('win').className='win'}
+if(st.t0&&st.ver){started=true;cur=0;for(var i=0;i<STAGES.length;i++)if(!stDone(i)){cur=i;break}arranca();pinta();fin()}else{pintaStages();inicio()}
+</script></body></html>
