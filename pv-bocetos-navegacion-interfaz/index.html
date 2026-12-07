@@ -59,7 +59,7 @@ svg text{font-family:Arial,sans-serif}
 <script>
 var g=function(i){return document.getElementById(i)};
 var KEY='pv_bocetos_s14';
-var DUE=new Date(2026,11,10,23,59,0);
+var DUE=new Date(2026,11,11,23,59,0);
 var COMPS={'Encabezado':'h','Menú':'m','Título':'t','Texto':'p','Imagen':'x','Formulario':'fm','Botón':'b','Tarjetas':'c','Tabla':'tb','Lista':'ls','Buscador':'bu','Pie de página':'pie'};
 var SUG=['Registro','Catálogo','Detalle','Perfil','Configuración','Ayuda','Buscar','Mis datos'];
 var st={nom:'',proy:'',screens:[{id:1,name:'Login',purpose:'Entrar a la aplicación con correo y contraseña',comps:['Título','Formulario','Botón'],links:[2]},{id:2,name:'Pantalla principal',purpose:'Mostrar las opciones principales del proyecto',comps:['Encabezado','Menú','Tarjetas','Pie de página'],links:[1]}],next:3,pal:{prim:'#1b4fd8',osc:'#14325c',fondo:'#f4f6fb',texto:'#1f2937',login:''},fT:'Georgia',fX:'Arial',flags:{}};
@@ -195,6 +195,6 @@ function descargar(){
 g('nom').value=st.nom||'';g('proy').value=st.proy||'';
 g('nom').oninput=function(e){st.nom=e.target.value;save()};g('proy').oninput=function(e){st.proy=e.target.value;save();if(cur===3)pintaWork();liveChecks()};
 var rs=0;g('rst').onclick=function(){if(!rs){rs=1;g('rst').textContent='¿Seguro? Se borra todo. Clic otra vez';setTimeout(function(){rs=0;g('rst').textContent='↺ Empezar de nuevo (otra persona en esta computadora)'},3000)}else{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
-var ms=DUE-new Date();g('cd').textContent=ms<=0?'⏰ La fecha de entrega ya pasó (10 dic 2026)':'⏳ Faltan '+Math.ceil(ms/864e5)+' día(s) · entrega: jueves 10 dic 2026';
+var ms=DUE-new Date();g('cd').textContent=ms<=0?'⏰ La fecha de entrega ya pasó (11 dic 2026)':'⏳ Faltan '+Math.ceil(ms/864e5)+' día(s) · entrega: viernes 11 dic 2026';
 todo();
 </script></body></html>
