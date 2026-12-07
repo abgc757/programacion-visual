@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica: Maqueta la pantalla principal de tu aplicación</title>
+<style>
+:root{--navy:#1b2a4a;--gold:#e8a317;--bg:#f4f6fb;--card:#fff;--ink:#1f2937;--mut:#5b6678;--line:#d9dfea;--ok:#157347;--bad:#c62828;--blue:#2457d6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:20px 16px 16px}
+.w{max-width:1180px;margin:auto}
+header .tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;border-radius:99px;padding:2px 12px;font-size:.8rem}
+header h1{margin:6px 0 4px;font-size:1.6rem}
+header p{margin:0;color:#cdd6ea}
+.top{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.pill{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 12px;font-size:.9rem}
+.bar{flex:1;min-width:200px}
+.bar .t{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.bar small{color:#cdd6ea}
+main{max-width:1180px;margin:auto;padding:14px 16px 40px}
+.alumna{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.alumna label{font-size:.85rem;color:var(--mut);display:block}
+.alumna input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;min-width:260px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.st{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px;cursor:pointer;font:inherit;font-weight:600;color:var(--ink);display:flex;gap:6px;align-items:center}
+.st.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.st.done:not(.on){border-color:var(--ok)}
+.st .ck{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mis h2{margin:0 0 2px;font-size:1.25rem;color:var(--navy)}
+.mis .meta{margin:0 0 8px;color:var(--mut)}
+.mis ul.chk{list-style:none;padding:0;margin:8px 0}
+.mis ul.chk li{padding:6px 10px;border-radius:8px;margin:4px 0;background:#f1f4fa;display:flex;gap:8px}
+.mis ul.chk li.ok{background:#e4f5ea;color:#0f5132}
+.mis ul.chk li b{width:1.3em;text-align:center}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button.b{font:inherit;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+button.b.pri{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+button.b.nv{background:var(--navy);border-color:var(--navy);color:#fff}
+button.b:hover{filter:brightness(.96)}
+.hint{display:none;margin-top:10px;background:#fff8e6;border:1px solid #f1d48a;border-radius:10px;padding:10px 12px}
+.hint.on{display:block}
+.hint ul{margin:4px 0 8px;padding-left:20px}
+pre{background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:10px;overflow:auto;font-size:.82rem;line-height:1.45;max-height:260px;margin:6px 0}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:900px){.work{grid-template-columns:1fr}}
+.pane h3{margin:0 0 6px;font-size:1rem;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+textarea#ed{width:100%;height:560px;font:13px/1.5 ui-monospace,Consolas,"Courier New",monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:#0f172a;color:#e2e8f0;resize:vertical;tab-size:2;white-space:pre}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:.85rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stage{background:#e7ebf5;border:1px solid var(--line);border-radius:10px;height:560px;overflow:auto;display:flex;justify-content:center;padding:8px}
+.stage iframe{border:0;background:#fff;height:100%;border-radius:6px;width:100%;transition:width .25s}
+.off{position:fixed;left:-10000px;top:0;border:0;pointer-events:none}
+.entrega ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:#eef1f8}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9;max-width:90vw}
+.toast.on{opacity:1}
+.win{display:none;background:#e4f5ea;border:2px solid var(--ok);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600;color:#0f5132}
+.win.on{display:block}
+</style></head><body>
+<header><div class="w">
+<span class="tag">Programación Visual · BT_COMP_5</span>
+<h1>🖥️ Maqueta la pantalla principal de tu aplicación web</h1>
+<p>Proyecto de fin de semestre · pantalla principal: encabezado, menú, tarjetas y pie de página (HTML + CSS responsivo)</p>
+<div class="top">
+<div class="pill" id="cd">⏳ …</div>
+<div class="bar"><div class="t"><i id="pb"></i></div><small id="pt">0 de 6 misiones</small></div>
+<div class="pill">⭐ Calificación estimada: <b id="sc">0.0</b>/10</div>
+</div></div></header>
+<main>
+<div class="alumna">
+<div><label for="nom">Apellidos y nombre</label><input id="nom" placeholder="GÓMEZ CONTRERAS ABRAHAM" autocomplete="off"></div>
+<div><label for="proy">Nombre de tu proyecto (de fin de semestre)</label><input id="proy" placeholder="Ej. Edu-Share" autocomplete="off"></div>
+</div>
+<div class="steps" id="steps"></div>
+<div class="card mis" id="mis"></div>
+<div class="win" id="win">🏆 ¡Completaste todas las misiones! Descarga tu archivo y súbelo a AulaEscolar.</div>
+<div class="work">
+<div class="pane"><h3>✍️ Tu código <span class="btns" style="margin:0"><button class="b" id="bcopy">📋 Copiar</button><button class="b" id="breset">↺ Reiniciar</button></span></h3>
+<textarea id="ed" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></div>
+<div class="pane"><h3>👀 Vista previa <span class="tabs" id="tabs">
+<button data-v="pc" class="on">💻 PC</button><button data-v="tab">📱 Tablet</button><button data-v="cel">📱 Celular</button><button data-v="mod">🎯 Modelo</button></span></h3>
+<div class="stage"><iframe id="pv" title="Vista previa" sandbox="allow-scripts allow-same-origin"></iframe></div></div>
+</div>
+<div class="card entrega" style="margin-top:16px">
+<h2 style="margin-top:0;color:var(--navy)">📦 Entrega</h2>
+<ol><li>Escribe tu nombre arriba y el nombre de tu proyecto (el mismo de tu login).</li>
+<li>Pulsa <b>Descargar mi principal.html</b>. Se guarda como <code>APELLIDOS_NOMBRE_Principal.html</code>.</li>
+<li>Ábrelo con doble clic en tu navegador y comprueba que funciona.</li>
+<li>Sube a AulaEscolar este archivo y la foto o archivo de tus bocetos (si no los subiste ya). Guárdalo en la misma carpeta que tu <code>login.html</code>: el enlace «Salir» lo regresará al login.</li></ol>
+<div class="btns"><button class="b pri" id="bdl">⬇ Descargar mi principal.html</button></div>
+<h3>Rúbrica (10 puntos)</h3>
+<table><tr><th>Misión</th><th>Puntos</th></tr>
+<tr><td>1 · Estructura HTML</td><td>2</td></tr><tr><td>2 · Paleta y tipografía</td><td>1.5</td></tr><tr><td>3 · Encabezado y menú</td><td>2</td></tr><tr><td>4 · Tarjetas y contenido</td><td>2</td></tr><tr><td>5 · Celular (responsivo)</td><td>1.5</td></tr><tr><td>6 · Tu proyecto</td><td>1</td></tr></table>
+<p style="color:var(--mut);font-size:.9rem">La calificación de la pantalla es una estimación automática; el profesor revisa tu archivo.</p>
+</div>
+</main>
+<iframe class="off" id="tA" aria-hidden="true" tabindex="-1" sandbox="allow-scripts allow-same-origin" style="width:1000px;height:700px"></iframe>
+<iframe class="off" id="tM" aria-hidden="true" tabindex="-1" sandbox="allow-scripts allow-same-origin" style="width:360px;height:640px"></iframe>
+<div class="toast" id="toast"></div>
+<script>
+const DATA={"starter": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Mi proyecto · Inicio<\/title>\n  <style>\n    /* MISIÓN 2 ▸ paleta de colores y tipografía (variables CSS) */\n\n    /* MISIÓN 3 ▸ encabezado y menú de navegación */\n\n    /* MISIÓN 4 ▸ tarjetas de contenido y pie de página */\n\n    /* MISIÓN 5 ▸ adaptación a celular (media query) */\n  <\/style>\n<\/head>\n<body>\n  <!-- MISIÓN 1 ▸ aquí van el header (logo y menú), el main (título y tarjetas) y el footer -->\n<\/body>\n<\/html>\n", "snip": {"1": "<header>\n  <div class=\"logo\">♻️ Edu-Share<\/div>\n  <nav>\n    <a href=\"#\" class=\"activo\">Inicio<\/a>\n    <a href=\"#\">Catálogo<\/a>\n    <a href=\"#\">Publicar<\/a>\n    <a href=\"#\">Mis solicitudes<\/a>\n    <!-- MISIÓN 6 ▸ aquí el enlace para salir (regresa al login) -->\n  <\/nav>\n<\/header>\n<main>\n  <h1>Hola, bienvenida/o<\/h1>\n  <p class=\"sub\">Esto es lo que puedes hacer hoy<\/p>\n  <section class=\"tarjetas\">\n    <article class=\"tarjeta\">\n      <h2>📚 Catálogo<\/h2>\n      <p>Mira los artículos que otros compañeros comparten.<\/p>\n      <a class=\"btn\" href=\"#\">Ver catálogo<\/a>\n    <\/article>\n    <article class=\"tarjeta\">\n      <h2>➕ Publicar<\/h2>\n      <p>Dona o intercambia algo que ya no uses.<\/p>\n      <a class=\"btn\" href=\"#\">Publicar<\/a>\n    <\/article>\n    <article class=\"tarjeta\">\n      <h2>🤝 Solicitudes<\/h2>\n      <p>Revisa quién está interesado en tus artículos.<\/p>\n      <a class=\"btn\" href=\"#\">Ver solicitudes<\/a>\n    <\/article>\n  <\/section>\n<\/main>\n<footer>© 2026 Edu-Share · Proyecto de Programación Visual<\/footer>", "2": "* { box-sizing: border-box; }\n:root {\n  --primario: #1b4fd8;\n  --oscuro: #14325c;\n  --fondo: #f4f6fb;\n  --texto: #1f2937;\n  --acento: #e8a317;\n}\nbody {\n  margin: 0;\n  font-family: system-ui, \"Segoe UI\", Arial, sans-serif;\n  background: var(--fondo);\n  color: var(--texto);\n}\nh1, h2 { color: var(--oscuro); }", "3": "header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  padding: 12px 24px;\n  background: var(--primario);\n  color: #fff;\n}\n.logo { font-size: 1.4rem; font-weight: 700; }\nnav { display: flex; gap: 6px; flex-wrap: wrap; }\nnav a { color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; }\nnav a:hover { background: rgba(255, 255, 255, .2); }\nnav a.activo { background: #fff; color: var(--primario); font-weight: 700; }", "4": "main { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }\n.sub { margin-top: 0; color: #64748b; }\n.tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }\n.tarjeta {\n  background: #fff;\n  padding: 20px;\n  border-radius: 14px;\n  box-shadow: 0 4px 14px rgba(0, 0, 0, .1);\n}\n.btn {\n  display: inline-block;\n  margin-top: 8px;\n  padding: 10px 16px;\n  border-radius: 8px;\n  background: var(--primario);\n  color: #fff;\n  text-decoration: none;\n}\nfooter { text-align: center; padding: 16px; color: #64748b; }", "5": "@media (max-width: 700px) {\n  header { flex-direction: column; align-items: flex-start; padding: 12px 16px; }\n  .tarjetas { grid-template-columns: 1fr; }\n}", "6": "<a href=\"login.html\">Salir<\/a>"}};
+const g=i=>document.getElementById(i);
+const SNIP=DATA.snip,STARTER=DATA.starter;
+const DUE=new Date(2026,11,4,23,59,0);
+function store(k,v){try{if(v===undefined)return localStorage.getItem('pm_'+k);localStorage.setItem('pm_'+k,v)}catch(e){return null}}
+function toast(m){const t=g('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+/* ===== utilidades de prueba ===== */
+const cssOf=c=>[...c.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g,'');
+const rgbm=c=>(c||'').match(/[\d.]+/g);
+function lum(c){const m=rgbm(c);if(!m||m.length<3)return null;if(m.length>3&&+m[3]===0)return null;const a=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+function cardOf(d,w){const f=d.querySelector('form');if(!f)return null;let e=f;while(e&&e!==d.body&&e!==d.documentElement){const s=w.getComputedStyle(e).boxShadow;if(s&&s!=='none')return e;e=e.parentElement}return f}
+const sbtn=d=>d.querySelector('form button[type=submit],form input[type=submit],form button:not([type])');
+const px=v=>parseFloat(v)||0;
+function submit(d,w,f){const ev=new w.Event('submit',{cancelable:true,bubbles:true});f.dispatchEvent(ev);return ev.defaultPrevented}
+function setv(el,v){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}
+/* ===== misiones ===== */
+const M=[
+{ico:'🧱',t:'Estructura',pts:2,meta:'Escribe el esqueleto de la pantalla principal: encabezado con menú, contenido con tarjetas y pie de página.',
+ learn:['<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> y <code>&lt;footer&gt;</code> son etiquetas semánticas: dicen para qué sirve cada zona.','Las tarjetas son <code>&lt;article class="tarjeta"&gt;</code> con un título (<code>h2</code>), un párrafo y un botón o enlace.','Usa los nombres de las pantallas que bocetaste en tu proyecto para el menú.'],
+ checks:[
+ ['Hay un <code>&lt;header&gt;</code> con el nombre o logo de tu proyecto',c=>{const h=c.d.querySelector('header');return !!h&&h.innerText.trim().length>2}],
+ ['Hay un menú <code>&lt;nav&gt;</code> con al menos 3 enlaces <code>&lt;a href&gt;</code>',c=>c.d.querySelectorAll('nav a[href]').length>=3],
+ ['El <code>&lt;main&gt;</code> tiene un título <code>&lt;h1&gt;</code>',c=>!!c.d.querySelector('main h1')],
+ ['Hay al menos 3 tarjetas dentro de <code>&lt;main&gt;</code> (<code>article</code> o <code>.tarjeta</code>)',c=>c.d.querySelectorAll('main article, main .tarjeta, main .card').length>=3],
+ ['Cada tarjeta tiene título, párrafo y enlace o botón',c=>{const k=[...c.d.querySelectorAll('main article, main .tarjeta, main .card')].slice(0,3);return k.length>=3&&k.every(x=>x.querySelector('h2,h3')&&x.querySelector('p')&&x.querySelector('a,button'))}],
+ ['Hay un <code>&lt;footer&gt;</code> con texto',c=>{const f=c.d.querySelector('footer');return !!f&&f.innerText.trim().length>3}]
+ ]},
+{ico:'🎨',t:'Paleta y tipografía',pts:1.5,meta:'Define la paleta y la fuente de tu proyecto con variables CSS. ¡Copia los colores de tu login para que sean congruentes!',
+ learn:['Las <b>variables</b> (<code>--primario</code>) van dentro de <code>:root { … }</code> y se usan con <code>var(--primario)</code>.','Copia el bloque <code>:root</code> de tu <code>login.html</code>: así tu aplicación se ve como una sola.','<code>font-family</code> define la tipografía; <code>box-sizing: border-box</code> evita que las cajas se desborden.'],
+ checks:[
+ ['Defines al menos 4 variables CSS (<code>--nombre</code>)',c=>(c.css.match(/--[\w-]+\s*:/g)||[]).length>=4],
+ ['Usas <code>var(--…)</code> al menos 3 veces',c=>(c.css.match(/var\(\s*--/g)||[]).length>=3],
+ ['Defines tu tipografía con <code>font-family</code>',c=>/font-family\s*:/.test(c.css)&&!/^"?times/i.test(c.w.getComputedStyle(c.d.body).fontFamily)],
+ ['El texto contrasta con el fondo (≥ 4.5 : 1)',c=>{const s=c.w.getComputedStyle(c.d.body);const a=lum(s.color);let z=lum(s.backgroundColor);if(z===null)z=1;if(a===null)return false;const hi=Math.max(a,z),lo=Math.min(a,z);return (hi+.05)/(lo+.05)>=4.5}],
+ ['Los títulos usan un color de tu paleta (distinto al del texto)',c=>{const h=c.d.querySelector('h1,h2');return !!h&&c.w.getComputedStyle(h).color!==c.w.getComputedStyle(c.d.body).color}],
+ ['Usas <code>box-sizing: border-box</code>',c=>{const m=c.d.querySelector('main');return !!m&&c.w.getComputedStyle(m).boxSizing==='border-box'}]
+ ]},
+{ico:'🧭',t:'Encabezado y menú',pts:2,meta:'Dale vida a la navegación: encabezado de color, menú en una fila, efecto al pasar el mouse y página activa.',
+ learn:['<code>display:flex</code> + <code>justify-content:space-between</code> separa el logo (izquierda) del menú (derecha).','<code>text-decoration:none</code> quita el subrayado; <code>padding</code> da área de clic.','<code>a.activo</code> marca en qué pantalla estás: el usuario nunca debe perderse.'],
+ checks:[
+ ['El encabezado usa <code>display:flex</code> y <code>justify-content: space-between</code>',c=>{const h=c.d.querySelector('header');if(!h)return false;const s=c.w.getComputedStyle(h);return s.display==='flex'&&/space-between/.test(s.justifyContent)}],
+ ['El encabezado tiene un color de fondo distinto al de la página',c=>{const h=c.d.querySelector('header');if(!h)return false;const a=c.w.getComputedStyle(h).backgroundColor,b=c.w.getComputedStyle(c.d.body).backgroundColor;return lum(a)!==null&&a!==b}],
+ ['Los enlaces del menú están en una sola fila (PC)',c=>{const a=[...c.d.querySelectorAll('nav a')];if(a.length<3)return false;const t=a.map(x=>x.getBoundingClientRect().top);return Math.max.apply(null,t)-Math.min.apply(null,t)<8}],
+ ['Los enlaces no están subrayados y tienen relleno (≥ 8 px)',c=>{const a=c.d.querySelector('nav a');if(!a)return false;const s=c.w.getComputedStyle(a);return /none/.test(s.textDecorationLine)&&px(s.paddingLeft)>=8}],
+ ['Defines un efecto <code>:hover</code> para el menú',c=>/:hover/.test(c.css)],
+ ['La página activa se ve distinta (<code>class="activo"</code> o <code>aria-current</code>)',c=>{const a=c.d.querySelector('nav a.activo, nav a.active, nav a[aria-current]'),o=[...c.d.querySelectorAll('nav a')].find(x=>x!==a);if(!a||!o)return false;const s=c.w.getComputedStyle(a),t=c.w.getComputedStyle(o);return s.backgroundColor!==t.backgroundColor||s.fontWeight!==t.fontWeight||s.color!==t.color}]
+ ]},
+{ico:'🗂️',t:'Tarjetas y contenido',pts:2,meta:'Acomoda el contenido en tarjetas con CSS Grid: tres columnas, separación, esquinas redondeadas y sombra.',
+ learn:['<code>display:grid; grid-template-columns:repeat(3,1fr); gap:16px</code> crea 3 columnas iguales con separación.','<code>max-width</code> + <code>margin:0 auto</code> centran y limitan el ancho del contenido.','Un botón (<code>.btn</code>) con color de la paleta invita a hacer clic.'],
+ checks:[
+ ['Las tarjetas están dentro de un contenedor con <code>grid</code> o <code>flex</code>',c=>{const k=c.d.querySelector('main article, main .tarjeta, main .card');if(!k||!k.parentElement)return false;return /grid|flex/.test(c.w.getComputedStyle(k.parentElement).display)}],
+ ['En PC las 3 primeras tarjetas están en una misma fila',c=>{const k=[...c.d.querySelectorAll('main article, main .tarjeta, main .card')].slice(0,3);if(k.length<3)return false;const t=k.map(x=>x.getBoundingClientRect().top),l=k.map(x=>x.getBoundingClientRect().left);return Math.max.apply(null,t)-Math.min.apply(null,t)<6&&l[0]<l[1]&&l[1]<l[2]}],
+ ['Hay separación (≥ 8 px) entre las tarjetas',c=>{const k=c.d.querySelectorAll('main article, main .tarjeta, main .card');if(k.length<2)return false;return k[1].getBoundingClientRect().left-k[0].getBoundingClientRect().right>=8}],
+ ['Las tarjetas tienen esquinas redondeadas, sombra y relleno',c=>{const k=c.d.querySelector('main article, main .tarjeta, main .card');if(!k)return false;const s=c.w.getComputedStyle(k);return px(s.borderTopLeftRadius)>0&&s.boxShadow!=='none'&&px(s.paddingLeft)>=12}],
+ ['Los botones o enlaces de las tarjetas tienen color de fondo y relleno',c=>{const a=c.d.querySelector('main article a, main .tarjeta a, main .card a, main article button');if(!a)return false;const s=c.w.getComputedStyle(a);return lum(s.backgroundColor)!==null&&px(s.paddingLeft)>=6}],
+ ['El contenido está centrado con un ancho máximo (≤ 1100 px)',c=>{const m=c.d.querySelector('main');if(!m)return false;const r=m.getBoundingClientRect();return r.width<=1100&&Math.abs(r.left-(c.w.innerWidth-r.right))<14}]
+ ]},
+{ico:'📱',t:'Celular',pts:1.5,meta:'Haz tu pantalla responsiva: en celular las tarjetas se apilan y el menú se acomoda.',
+ learn:['<code>@media (max-width:700px) { … }</code> cambia el diseño solo en pantallas angostas.','En celular, <code>grid-template-columns:1fr</code> deja <b>una</b> tarjeta por fila.','Usa el botón <b>📱 Celular</b> de la vista previa para comprobarlo.'],
+ checks:[
+ ['Tu CSS contiene una media query <code>@media</code>',c=>/@media/.test(c.css)],
+ ['En celular (360 px) no hay desplazamiento horizontal',c=>c.m.d.documentElement.scrollWidth<=361],
+ ['En celular las tarjetas se apilan (una debajo de otra)',c=>{const k=c.m.d.querySelectorAll('main article, main .tarjeta, main .card');if(k.length<2)return false;return k[1].getBoundingClientRect().top>k[0].getBoundingClientRect().bottom-2}],
+ ['En celular el menú cabe en pantalla',c=>{const a=[...c.m.d.querySelectorAll('nav a')];return a.length>=3&&a.every(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=361})}],
+ ['En celular las tarjetas usan al menos el 85 % del ancho',c=>{const k=c.m.d.querySelector('main article, main .tarjeta, main .card');if(!k)return false;const r=k.getBoundingClientRect().width;return r>=306&&r<=360}],
+ ['En celular el texto mide 14 px o más',c=>px(c.m.w.getComputedStyle(c.m.d.body).fontSize)>=14]
+ ]},
+{ico:'🏷️',t:'Tu proyecto',pts:1,meta:'Conviértela en la pantalla principal de TU aplicación y conéctala con tu login.',
+ learn:['Escribe el nombre de tu proyecto arriba: debe estar en el <code>&lt;title&gt;</code> y en el encabezado.','Agrega un enlace <b>Salir</b> que regrese al login: <code>&lt;a href="login.html"&gt;Salir&lt;/a&gt;</code>.','Cambia el color principal del ejemplo por el de tu login/proyecto.'],
+ checks:[
+ ['El nombre de tu proyecto aparece en el <code>&lt;title&gt;</code> y en el <code>&lt;header&gt;</code>',c=>{const n=(c.nombre||'').trim().toLowerCase();const h=c.d.querySelector('header');return n.length>=3&&!!h&&c.d.title.toLowerCase().includes(n)&&h.innerText.toLowerCase().includes(n)}],
+ ['El encabezado tiene logo: emoji, imagen o SVG',c=>{const h=c.d.querySelector('header');return !!h&&(!!h.querySelector('img[src],svg')||/\p{Extended_Pictographic}/u.test(h.innerText))}],
+ ['Cambiaste el color principal del ejemplo por uno propio',c=>{const h=c.d.querySelector('header');if(!h)return false;const bg=c.w.getComputedStyle(h).backgroundColor.replace(/\s/g,'');return lum(bg)!==null&&bg!=='rgb(27,79,216)'}],
+ ['El menú tiene un enlace para salir que regresa al login',c=>[...c.d.querySelectorAll('nav a')].some(a=>/login/i.test(a.getAttribute('href')||'')||/salir|cerrar sesi/i.test(a.textContent))],
+ ['El texto del encabezado contrasta con su fondo (≥ 4.5 : 1)',c=>{const h=c.d.querySelector('header');if(!h)return false;const s=c.w.getComputedStyle(h);const a=lum(s.color),z=lum(s.backgroundColor);if(a===null||z===null)return false;const hi=Math.max(a,z),lo=Math.min(a,z);return (hi+.05)/(lo+.05)>=4.5}]
+ ]}
+];
+/* ===== estado e interfaz ===== */
+let cur=0,results=M.map(m=>m.checks.map(()=>false)),runId=0;
+const ed=g('ed');
+ed.value=store('code')||STARTER;
+g('nom').value=store('nom')||'';g('proy').value=store('proy')||'';
+function insertar(n){
+  const re=new RegExp('^([ \\t]*)(?:/\\*|<!--|//)\\s*MISIÓN '+n+' ▸[^\\n]*$','m');
+  const m=ed.value.match(re);
+  if(!m){toast('No encuentro el marcador de la misión '+n+'. Usa «Copiar ejemplo» y pégalo donde corresponda.');return false}
+  const ind=m[1],sn=SNIP[n].split('\n').map(l=>l?ind+l:l).join('\n');
+  ed.value=ed.value.replace(re,()=>sn);onEdit();return true}
+function pintarSteps(){
+  g('steps').innerHTML=M.map((m,i)=>{const ok=results[i].every(Boolean);return '<button class="st'+(i===cur?' on':'')+(ok?' done':'')+'" data-i="'+i+'">'+m.ico+' '+(i+1)+'. '+m.t+' <span class="ck">'+(ok?'✅':'')+'</span></button>'}).join('');
+  g('steps').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;pintarSteps();pintarMision()})}
+function pintarMision(){
+  const m=M[cur],r=results[cur];
+  g('mis').innerHTML='<h2>'+m.ico+' Misión '+(cur+1)+' · '+m.t+' <small style="color:var(--mut);font-weight:400">('+m.pts+(m.pts>1?' puntos':' punto')+')</small></h2><p class="meta">'+m.meta+'</p>'+
+  '<ul class="chk">'+m.checks.map((c,i)=>'<li class="'+(r[i]?'ok':'')+'"><b>'+(r[i]?'✔':'○')+'</b><span>'+c[0]+'</span></li>').join('')+'</ul>'+
+  '<div class="btns"><button class="b" id="bh">💡 Pista</button><button class="b nv" id="bi">⤵ Insertar ejemplo</button>'+(cur<5?'<button class="b pri" id="bn">Siguiente misión ▶</button>':'')+'</div>'+
+  '<div class="hint" id="hint"><b>Lo que necesitas saber</b><ul>'+m.learn.map(x=>'<li>'+x+'</li>').join('')+'</ul><b>Ejemplo</b><pre id="hp"></pre><button class="b" id="bc2">📋 Copiar ejemplo</button></div>';
+  g('hp').textContent=SNIP[cur+1];
+  g('bh').onclick=()=>g('hint').classList.toggle('on');
+  g('bi').onclick=()=>{if(insertar(cur+1))toast('Ejemplo insertado. Léelo, entiéndelo y cámbialo a tu estilo.')};
+  g('bc2').onclick=()=>copiar(SNIP[cur+1],'Ejemplo copiado');
+  if(g('bn'))g('bn').onclick=()=>{cur++;pintarSteps();pintarMision();window.scrollTo({top:0,behavior:'smooth'})}}
+function copiar(t,msg){
+  const f=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Selecciona y copia manualmente')}a.remove()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast(msg),f);else f()}
+function puntaje(){let s=0,n=0;M.forEach((m,i)=>{const ok=results[i].filter(Boolean).length;s+=m.pts*ok/m.checks.length;if(ok===m.checks.length)n++});return {s:Math.round(s*10)/10,n}}
+function pintarResumen(){const p=puntaje();g('sc').textContent=p.s.toFixed(1);g('pb').style.width=(p.n/6*100)+'%';g('pt').textContent=p.n+' de 6 misiones';g('win').classList.toggle('on',p.n===6)}
+function cargar(fr,html){return new Promise(res=>{const t=setTimeout(res,2500);fr.onload=()=>{clearTimeout(t);res()};fr.srcdoc=html})}
+async function evaluar(){
+  const id=++runId,code=ed.value;
+  const A=g('tA'),Mo=g('tM');
+  await Promise.all([cargar(A,code),cargar(Mo,code)]);
+  if(id!==runId)return;
+  const c={d:A.contentDocument,w:A.contentWindow,m:{d:Mo.contentDocument,w:Mo.contentWindow},css:cssOf(code),code,nombre:g('proy').value,r:{p1:false,p2:false,p3:false}};
+  let hash='';
+  const hayForm=!!c.d.querySelector('header,nav,main,footer');
+  M.forEach((m,i)=>m.checks.forEach((k,j)=>{let v=false;try{v=hayForm&&!!k[1](c)}catch(e){v=false}results[i][j]=v}));
+  pintarSteps();pintarMision();pintarResumen()}
+function actualizarVista(){
+  const mod=g('tabs').querySelector('.on').dataset.v==='mod';
+  g('pv').srcdoc=mod?modelo():ed.value}
+function modelo(){let s=STARTER;for(let n=1;n<=6;n++){const re=new RegExp('^([ \\t]*)(?:/\\*|<!--|//)\\s*MISIÓN '+n+' ▸[^\\n]*$','m');const m=s.match(re);if(m){const ind=m[1];s=s.replace(re,()=>SNIP[n].split('\n').map(l=>l?ind+l:l).join('\n'))}}return s}
+let tm=null;
+function onEdit(){store('code',ed.value);actualizarVista();clearTimeout(tm);tm=setTimeout(evaluar,450)}
+ed.addEventListener('input',onEdit);
+ed.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ed.selectionStart,f=ed.selectionEnd;ed.setRangeText('  ',s,f,'end');onEdit()}});
+g('nom').oninput=e=>store('nom',e.target.value);
+g('proy').oninput=e=>{store('proy',e.target.value);clearTimeout(tm);tm=setTimeout(evaluar,300)};
+g('bcopy').onclick=()=>copiar(ed.value,'Código copiado');
+let rs=0;g('breset').onclick=()=>{if(!rs){rs=1;g('breset').textContent='¿Seguro? Clic otra vez';setTimeout(()=>{rs=0;g('breset').textContent='↺ Reiniciar'},3000)}else{rs=0;ed.value=STARTER;g('breset').textContent='↺ Reiniciar';onEdit()}};
+g('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{g('tabs').querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=b.dataset.v;g('pv').style.width=v==='cel'?'375px':v==='tab'?'768px':'100%';actualizarVista()});
+g('bdl').onclick=()=>{
+  const nom=g('nom').value.trim()||'ALUMNA',proy=g('proy').value.trim(),p=puntaje();
+  const sello='<!-- Práctica Pantalla principal · Programación Visual BT_COMP_5 · '+nom+' · Proyecto: '+(proy||'(sin nombre)')+' · Misiones '+p.n+'/6 · Autoevaluación '+p.s.toFixed(1)+'/10 · '+new Date().toLocaleString('es-MX')+' -->\n';
+  let code=ed.value;code=/<!DOCTYPE[^>]*>\s*/i.test(code)?code.replace(/(<!DOCTYPE[^>]*>\s*)/i,'$1'+sello):sello+code;
+  const fn=nom.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'')+'_Principal.html';
+  const blob=new Blob([code],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();toast('Descargando '+fn)};
+function cuenta(){const ms=DUE-new Date(),d=Math.ceil(ms/864e5);g('cd').textContent=ms<=0?'⏰ La fecha de entrega ya pasó (4 dic 2026)':'⏳ Faltan '+d+' día(s) · entrega: viernes 4 dic 2026'}
+cuenta();
+pintarSteps();pintarMision();actualizarVista();evaluar();
+</script></body></html>
