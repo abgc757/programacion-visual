@@ -1,0 +1,193 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica: Algoritmo genético</title>
+<style>
+*{box-sizing:border-box}:root{--navy:#1b2a4a;--gold:#e8a317;--bg:#f4f6fb;--line:#d9dfea;--ok:#157347;--bad:#b42318;--mut:#5b6678}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1f2937}
+header{background:var(--navy);color:#fff;padding:16px}.w{max-width:1000px;margin:auto}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;border-radius:99px;padding:2px 12px;font-size:.78rem}
+h1{margin:6px 0 2px;font-size:1.45rem}header p{margin:0;color:#cdd6ea}
+.top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}.pill{background:rgba(255,255,255,.12);border-radius:10px;padding:5px 12px;font-size:.9rem}
+.bar{flex:1;min-width:180px}.bar .t{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+main{max-width:1000px;margin:auto;padding:12px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.card h2{margin:0 0 2px;font-size:1.15rem;color:var(--navy)}.card h3{margin:10px 0 2px;font-size:1rem;color:var(--navy)}
+.meta{margin:0 0 8px;color:var(--mut)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.st{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;font:inherit;font-weight:600;color:#1f2937;text-align:left}.st small{display:block;font-weight:400;color:var(--mut);font-size:.72rem}.st.on{border-color:var(--navy);background:var(--navy);color:#fff}.st.on small{color:#cdd6ea}.st.done:not(.on){border-color:var(--ok)}
+ul.chk{list-style:none;padding:0;margin:8px 0}ul.chk li{padding:5px 10px;border-radius:8px;margin:3px 0;background:#f1f4fa;display:flex;gap:8px}ul.chk li.ok{background:#e4f5ea;color:#0f5132}ul.chk li b{width:1.3em;text-align:center}
+button.b{font:inherit;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:#1f2937}button.b.pri{background:var(--gold);border-color:var(--gold);color:var(--navy)}button.b.nv{background:var(--navy);border-color:var(--navy);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+input[type=text],textarea,select,input[type=number]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}textarea{min-height:80px}
+label.f{display:block;font-size:.88rem;color:var(--mut);margin:8px 0 2px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.it{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fafbfe}.it.ok{border-color:#2e8b57;background:#eaf7ef}.it.no{border-color:#e08a8a;background:#fdeeee}.it .q{font-weight:600}.it .mk{float:right;font-weight:700}
+.it input[type=text],.it input[type=number]{max-width:260px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.opts button{font:inherit;padding:6px 12px;border-radius:10px;border:2px solid #9aa8b8;background:#fff;cursor:pointer;text-align:left}.opts button.sel{background:#dbe7ff;border-color:#3b66c4}
+pre{background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:10px;overflow:auto;font-size:.82rem;line-height:1.5;white-space:pre-wrap}pre.cd label{display:block;cursor:pointer}pre.cd label:hover{background:#1e293b}
+code{background:#eef2ff;padding:1px 5px;border-radius:5px}.note{border-left:5px solid #2563eb;background:#eff6ff;padding:8px 12px;border-radius:8px;margin:10px 0}.warn{border-left-color:var(--gold);background:#fffbeb}
+.win{display:none;background:#e4f5ea;border:2px solid var(--ok);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600;color:#0f5132}.win.on{display:block}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}.toast.on{opacity:1}
+canvas{width:100%;max-width:640px;background:#fff;border:1px solid var(--line);border-radius:10px;display:block}
+table.t{border-collapse:collapse;font-size:.88rem;margin:6px 0}table.t td,table.t th{border:1px solid #c9d3df;padding:3px 9px}table.t th{background:#e9edf3}
+#doc{display:none}
+</style></head><body>
+<header><div class="w"><span class="tag">Métodos y Técnicas de Optimización · Metaheurísticas</span><h1>Práctica: Algoritmo genético</h1><p>Del concepto al código en Python: selección, cruce, mutación y elitismo</p>
+<div class="top"><div class="pill" id="cd"></div><div class="bar"><div class="t"><i id="pb"></i></div><small id="pt"></small></div><div class="pill">⭐ Puntaje estimado: <b id="sc">0.0</b>/10</div></div></div></header>
+<main>
+<div class="card"><b>Esta práctica es personal:</b> tus datos se generan con tu nombre y matrícula, por eso <b>nadie tiene el mismo problema que tú</b> y tus resultados solo coinciden si tu código sigue exactamente el algoritmo. Puedes usar cualquier ayuda (incluida IA) para programar, pero al final tendrás que <b>explicar con tus propias palabras</b> lo que tu código hace.
+<div class="grid2"><div><label class="f" for="nom">Apellidos y nombre</label><input type="text" id="nom" placeholder="GÓMEZ CONTRERAS ABRAHAM" autocomplete="off"></div><div><label class="f" for="mat">Matrícula (o número de lista)</label><input type="text" id="mat" placeholder="Ej. 2024123" autocomplete="off"></div></div>
+<div id="seedmsg" class="meta"></div></div>
+<div id="app" style="display:none"><div class="steps" id="steps"></div><div class="card" id="mis"></div><div class="win" id="win">🏆 ¡Práctica completa! Descarga tu reporte y entrégalo en la plataforma junto con tu archivo .py.</div><div id="work"></div>
+<p style="text-align:center"><button class="b" id="rst" style="font-size:.85rem">↺ Empezar de nuevo (otra persona en esta computadora)</button></p></div>
+<div class="card" id="doc"><h2>🔎 Panel del docente</h2><p class="meta">Escribe el nombre y matrícula de un alumno para ver los valores correctos y su código de verificación.</p><div id="docout"></div></div>
+</main><div class="toast" id="toast"></div>
+<script>
+var g=function(i){return document.getElementById(i)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function LCG(s){this.s=s>>>0}
+LCG.prototype.random=function(){this.s=(Math.imul(this.s,1664525)+1013904223)>>>0;return this.s/4294967296};
+LCG.prototype.randint=function(n){return Math.floor(this.random()*n)};
+function norm(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function mkSeed(n,m){var s=norm(n)+'|'+norm(m),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return 10000+(h%90000)}
+function codeOf(t){var h=5381;for(var i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36).toUpperCase()}
+function toast(m){var t=g('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2400)}
+/* ===== algoritmo genético: motor de referencia (mochila 0/1, 16 objetos) ===== */
+function gaInst(seed){var r=new LCG(seed),w=[],v=[],i,s=0;for(i=0;i<16;i++){w.push(5+r.randint(36));v.push(10+r.randint(91));s+=w[i]}return {w:w,v:v,cap:Math.floor(s*0.4)}}
+function gaFit(I,ch){var W=0,V=0;for(var i=0;i<ch.length;i++)if(ch[i]){W+=I.w[i];V+=I.v[i]}return W<=I.cap?V:0}
+function gaOpt(I){var n=I.w.length,dp=new Array(I.cap+1).fill(0);for(var i=0;i<n;i++)for(var c=I.cap;c>=I.w[i];c--)dp[c]=Math.max(dp[c],dp[c-I.w[i]]+I.v[i]);return dp[I.cap]}
+function gaRun(seed,P,pc,pm,G){var I=gaInst(seed),n=16,r=new LCG(seed+1),pop=[],p,g2,i;
+ for(p=0;p<P;p++){var ch=[];for(i=0;i<n;i++)ch.push(r.random()<0.5?1:0);pop.push(ch)}
+ function bestIdx(fit){var b=0;for(var q=1;q<fit.length;q++)if(fit[q]>fit[b])b=q;return b}
+ var fit=pop.map(function(c){return gaFit(I,c)}),hist=[fit[bestIdx(fit)]];
+ for(g2=0;g2<G;g2++){fit=pop.map(function(c){return gaFit(I,c)});var nw=[pop[bestIdx(fit)].slice()];
+  function tourn(){var a=r.randint(P),b=r.randint(P);return fit[a]>=fit[b]?pop[a]:pop[b]}
+  function mut(c){for(var k=0;k<n;k++)if(r.random()<pm)c[k]=1-c[k]}
+  while(nw.length<P){var p1=tourn(),p2=tourn(),c1,c2;
+   if(r.random()<pc){var cut=1+r.randint(n-1);c1=p1.slice(0,cut).concat(p2.slice(cut));c2=p2.slice(0,cut).concat(p1.slice(cut))}else{c1=p1.slice();c2=p2.slice()}
+   mut(c1);mut(c2);nw.push(c1);if(nw.length<P)nw.push(c2)}
+  pop=nw;fit=pop.map(function(c){return gaFit(I,c)});hist.push(fit[bestIdx(fit)])}
+ fit=pop.map(function(c){return gaFit(I,c)});var bi=bestIdx(fit);
+ return {hist:hist,best:fit[bi],chrom:pop[bi].join('')}}
+function gaParams(seed){var r=new LCG(seed+9),n=8,a='',b='';for(var i=0;i<n;i++){a+=r.randint(2);b+=r.randint(2)}return {a:a,b:b,cut:2+r.randint(4),P:[20,30,40,50][r.randint(4)],pm:[0.01,0.02,0.05,0.1][r.randint(4)],G:[50,80,100,200][r.randint(4)]}}
+/* ===== simulador de selección/cruce/mutación (OneMax visual) ===== */
+var GS={pop:[],gen:0,pms:{},streak:0};
+function gsInit(P,L){GS.pop=[];for(var i=0;i<P;i++){var c=[];for(var k=0;k<L;k++)c.push(Math.random()<0.5?1:0);GS.pop.push(c)}GS.gen=0}
+function gsFit(c){return c.reduce(function(a,b){return a+b},0)}
+function gsStep(pm,pc){var P=GS.pop.length,L=GS.pop[0].length,fit=GS.pop.map(gsFit),nw=[],bi=0;fit.forEach(function(f,i){if(f>fit[bi])bi=i});nw.push(GS.pop[bi].slice());
+ function t(){var a=Math.floor(Math.random()*P),b=Math.floor(Math.random()*P);return fit[a]>=fit[b]?GS.pop[a]:GS.pop[b]}
+ while(nw.length<P){var p1=t(),p2=t(),c1,c2;if(Math.random()<pc){var cut=1+Math.floor(Math.random()*(L-1));c1=p1.slice(0,cut).concat(p2.slice(cut));c2=p2.slice(0,cut).concat(p1.slice(cut))}else{c1=p1.slice();c2=p2.slice()}
+  [c1,c2].forEach(function(c){for(var k=0;k<L;k++)if(Math.random()<pm)c[k]=1-c[k]});nw.push(c1);if(nw.length<P)nw.push(c2)}
+ GS.pop=nw;GS.gen++}
+function gsDraw(){var el=g('pobl');if(!el)return;var fit=GS.pop.map(gsFit),m=Math.max.apply(null,fit),avg=fit.reduce(function(a,b){return a+b},0)/fit.length;
+ el.innerHTML=GS.pop.map(function(c,i){return '<div style="font-family:monospace;letter-spacing:2px;white-space:nowrap;'+(fit[i]===m?'background:#fff3c4;':'')+'">'+c.map(function(b){return '<span style="color:'+(b?'#157347':'#9aa8b8')+'">'+b+'</span>'}).join('')+' <small style="color:#5b6678">'+fit[i]+'</small></div>'}).join('');
+ g('gsinfo').innerHTML='Generación <b>'+GS.gen+'</b> · mejor aptitud <b>'+m+'</b>/'+GS.pop[0].length+' · promedio <b>'+avg.toFixed(1)+'</b>'}
+function gsGo(n){var pm=+g('gM').value,pc=+g('gC').value;for(var i=0;i<n;i++){gsStep(pm,pc);if(Math.max.apply(null,GS.pop.map(gsFit))===GS.pop[0].length)break}gsDraw();
+ var b=Math.max.apply(null,GS.pop.map(gsFit)),full=b===GS.pop[0].length;var cat=pm===0?'cero':pm<=0.1?'medio':pm>=0.3?'alto':'otro';
+ if(full&&GS.gen<=30){st.fl['ok_'+cat]=1}
+ if(!full&&GS.gen>=40){st.fl['fail_'+cat]=1}
+ if(st.fl.ok_medio&&st.fl.fail_cero){st.v.simG=1}
+ save();marks()}
+/* ===== código con errores ===== */
+var BUG=['def torneo(poblacion, aptitudes):','    a = randrange(len(poblacion))','    b = randrange(len(poblacion))','    return poblacion[a] if aptitudes[a] < aptitudes[b] else poblacion[b]','','def mutar(cromosoma, pm):','    for i in range(len(cromosoma)):','        if random() > pm:','            cromosoma[i] = 1 - cromosoma[i]','    return cromosoma','','def aptitud(c):','    return sum(v[i] for i in range(len(c)) if c[i])'];
+function tpl(seed){var I=gaInst(seed);return '# Práctica: Algoritmo genético (problema de la mochila, 16 objetos)\n# Alumno: '+st.nom.trim()+'  |  Matrícula: '+st.mat.trim()+'\n# Semilla personal: '+seed+'\n\nclass LCG:                      # generador de números aleatorios (NO lo cambies)\n    def __init__(self, semilla):\n        self.s = semilla % 2**32\n    def random(self):\n        self.s = (1664525 * self.s + 1013904223) % 2**32\n        return self.s / 2**32\n    def randint(self, n):       # entero en 0..n-1\n        return int(self.random() * n)\n\nSEMILLA = '+seed+'\nPESOS    = '+JSON.stringify(I.w)+'\nVALORES  = '+JSON.stringify(I.v)+'\nCAPACIDAD = '+I.cap+'\nN = 16\n\ndef aptitud(cromosoma):\n    # TODO: suma de valores si el peso total <= CAPACIDAD; si se pasa, la aptitud es 0\n    pass\n\ndef genetico(P, pc, pm, G):\n    rng = LCG(SEMILLA + 1)\n    # TODO: implementa EXACTAMENTE el algoritmo descrito en la práctica\n    #       (mismo orden de llamadas a rng.random / rng.randint).\n    historial = [0] * (G + 1)       # mejor aptitud en la generación 0, 1, ..., G\n    mejor_cromosoma = "0" * N        # cadena de 0 y 1 del mejor individuo final\n    return historial, mejor_cromosoma\n\nif __name__ == "__main__":\n    for nombre, (P, pc, pm, G) in {"corrida1": (20, 0.8, 0.02, 0), "corrida2": (20, 0.8, 0.02, 40),\n                                    "A": (20, 0.8, 0.0, 40), "B": (20, 0.8, 0.3, 40), "C": (6, 0.8, 0.02, 40)}.items():\n        h, mej = genetico(P, pc, pm, G)\n        print(nombre, "gen0=%d" % h[0], "gen10=%d" % h[min(10, G)], "gen20=%d" % h[min(20, G)], "final=%d" % h[G], mej)\n'}
+/* ===== definición ===== */
+var T={title:'Algoritmo genético: del concepto al código',due:'viernes 18 dic 2026 (ajustable)',
+ex:function(seed){var P=gaParams(seed),I=gaInst(seed),opt=gaOpt(I),r1=gaRun(seed,20,0.8,0.02,0),r2=gaRun(seed,20,0.8,0.02,40),A=gaRun(seed,20,0.8,0,40),B=gaRun(seed,20,0.8,0.3,40),Cc=gaRun(seed,6,0.8,0.02,40);
+ var bs=[['A',A.best],['B',B.best],['C',Cc.best]].sort(function(a,b){return b[1]-a[1]});var win=['A','B','C'].indexOf(bs[0][0]);
+ var cutC=function(a,b,k){return a.slice(0,k)+b.slice(k)};
+ var E={simG:{k:'fn',fn:function(v){return +v===1}},
+  nc:{k:'num',exp:Math.pow(2,16),tol:0},
+  frac:{k:'num',exp:100*P.P*P.G/Math.pow(2,16),tol:0.5},
+  mutE:{k:'num',exp:P.P*16*P.pm,tol:0.05},
+  keep:{k:'num',exp:Math.pow(1-P.pm,16),tol:0.005},
+  ch1:{k:'str',exp:cutC(P.a,P.b,P.cut)},ch2:{k:'str',exp:cutC(P.b,P.a,P.cut)},
+  m1:{k:'mcq',exp:2},m2:{k:'mcq',exp:1},
+  bug:{k:'set',exp:[4,8,13]},b1:{k:'mcq',exp:0},b2:{k:'mcq',exp:2},b3:{k:'mcq',exp:1},
+  g0:{k:'num',exp:r1.hist[0],tol:0},
+  r2a:{k:'num',exp:r2.hist[10],tol:0},r2b:{k:'num',exp:r2.hist[20],tol:0},r2c:{k:'num',exp:r2.hist[40],tol:0},r2s:{k:'str',exp:r2.chrom},
+  cA:{k:'num',exp:A.best,tol:0},cB:{k:'num',exp:B.best,tol:0},cC:{k:'num',exp:Cc.best,tol:0},cW:{k:'mcq',exp:win},cWhy:{k:'mcq',exp:1},
+  lib:{k:'fn',fn:function(v){var s=String(v).replace(/[^01]/g,'');if(s.length!==16)return false;return gaFit(I,s.split('').map(Number))>=Math.floor(opt*0.97)}},
+  d1:{k:'txt',min:60,q:'D1. En tu corrida de 40 generaciones la mejor aptitud fue '+r2.hist[0]+' al inicio (gen 0), '+r2.hist[10]+' en la gen 10 y '+r2.hist[40]+' al final. Explica qué mecanismos (selección, cruce, mutación, elitismo) provocaron esa mejora y por qué se hace más lenta.'},
+  d2:{k:'txt',min:60,q:'D2. Sin mutación (A) obtuviste '+A.best+', con mutación muy alta (B) '+B.best+' y con población pequeña (C) '+Cc.best+'. ¿Qué esperabas antes de correrlas? Explica el papel de la mutación y el del tamaño de la población.'},
+  d3:{k:'txt',min:60,q:'D3. Copia el pedazo de TU código que hace el cruce de un punto y explica con un ejemplo de 6 bits cómo se forman los dos hijos. ¿Por qué el elitismo evita perder la mejor solución?'}};
+ E.P=P;E.I=I;E.opt=opt;E.A=A;E.B=B;E.Cc=Cc;return E},
+parts:[
+{ico:'🧬',t:'Parte 1',nm:'Laboratorio',pts:1.5,items:['simG','nc','m1'],meta:'Mira evolucionar una población y descubre qué hace cada parámetro.',
+ html:function(){return '<div class="card"><b>Simulador:</b> cada fila es un individuo (16 bits). La aptitud es la cantidad de unos. El amarillo es el mejor. <b>Misión:</b> (1) con mutación <b>0</b> deja correr 40+ generaciones hasta ver que se estanca sin llegar a 16, y (2) con una mutación entre 0.01 y 0.1 logra llegar a 16 en menos de 30 generaciones.<div id="pobl" style="margin:8px 0;max-height:240px;overflow:auto;background:#fff;border:1px solid #d9dfea;border-radius:10px;padding:8px"></div><div id="gsinfo" class="meta"></div><div class="grid2"><div><label class="f">Tasa de mutación pm: <b id="vM">0.02</b></label><input type="range" id="gM" min="0" max="0.5" step="0.01" value="0.02"></div><div><label class="f">Prob. de cruce pc: <b id="vC">0.8</b></label><input type="range" id="gC" min="0" max="1" step="0.1" value="0.8"></div></div><div class="btns"><button class="b" id="g1">+1 generación</button><button class="b pri" id="g10">+10 generaciones</button><button class="b" id="gr">↺ Nueva población</button></div><div id="gmis" class="meta"></div></div>'+
+  C.num('nc','El cromosoma de tu mochila tiene 16 bits. ¿Cuántas soluciones distintas existen en total? (2^16)','número')+
+  C.mcq('m1','¿Para qué sirve la mutación?',['Para ordenar la población','Para acelerar el cruce','Para reintroducir diversidad y evitar que toda la población se quede igual (atorada)'])},
+ bind:function(){var a=g('gM'),b=g('gC');a.oninput=function(){g('vM').textContent=a.value};b.oninput=function(){g('vC').textContent=b.value};if(!GS.pop.length)gsInit(12,16);gsDraw();g('g1').onclick=function(){gsGo(1)};g('g10').onclick=function(){gsGo(10)};g('gr').onclick=function(){gsInit(12,16);gsDraw()};
+  var u=function(){g('gmis').innerHTML='Sin mutación y estancado: '+(st.fl.fail_cero?'✔':'○')+' · Mutación media que llega a 16 en ≤30 gen: '+(st.fl.ok_medio?'✔':'○')};var o=g('g10').onclick;g('g10').onclick=function(){o();u()};var o1=g('g1').onclick;g('g1').onclick=function(){o1();u()};u()}},
+{ico:'🧮',t:'Parte 2',nm:'Cálculos con tus números',pts:1.5,items:['ch1','ch2','mutE','keep','frac','m2'],meta:'Haz a mano los cruces y las probabilidades con tus datos.',
+ html:function(){var P=EX.P;return '<div class="card"><b>Cruce de un punto.</b> Padre 1 = <code>'+P.a+'</code> · Padre 2 = <code>'+P.b+'</code> · punto de corte = <b>'+P.cut+'</b> (los primeros '+P.cut+' genes vienen del primer padre en el hijo 1).</div>'+
+  C.str('ch1','Hijo 1 (8 bits)','01010101')+C.str('ch2','Hijo 2 (8 bits)','10101010')+
+  C.num('mutE','Con población <b>P = '+P.P+'</b>, 16 genes por individuo y tasa de mutación <b>pm = '+P.pm+'</b>, ¿cuántos genes se espera mutar por generación? (P·16·pm)','genes')+
+  C.num('keep','Con esa pm, ¿cuál es la probabilidad de que un individuo de 16 genes NO mute ninguno? ((1−pm)^16, 3 decimales)','prob.')+
+  C.num('frac','Si corres <b>'+P.G+'</b> generaciones con <b>'+P.P+'</b> individuos, evalúas como máximo P·G = '+(P.P*P.G)+' soluciones. ¿Qué porcentaje es del total de 2^16? (1 decimal)','%')+
+  C.mcq('m2','Elitismo significa…',['Que solo se cruzan los mejores','Que el mejor individuo pasa sin cambios a la siguiente generación','Que se elimina la mutación en los mejores'])}},
+{ico:'🐞',t:'Parte 3',nm:'Caza de errores',pts:2,items:['bug','b1','b2','b3'],meta:'Este código tiene 3 errores conceptuales (no de sintaxis). Encuéntralos y explica cada uno.',
+ html:function(){return C.bugs('bug',BUG)+C.mcq('b1','Error de la <b>línea 4</b> (torneo):',['Elige al de menor aptitud: la selección favorecería a los peores; debe usar >','Está bien: gana el menor','El torneo debería tener 10 participantes'])+
+  C.mcq('b2','Error de la <b>línea 8</b> (mutar):',['Debería usar el operador %','La mutación solo debería ocurrir una vez','Con random() > pm casi todos los genes (1−pm) se invierten; debe ser random() < pm para mutar con probabilidad pm'])+
+  C.mcq('b3','Error de la <b>línea 13</b> (aptitud):',['Está bien','Suma los valores pero no revisa la capacidad: soluciones que se pasan del peso obtendrían la mejor aptitud (no penaliza lo infactible)','Debería sumar los pesos en lugar de los valores'])}},
+{ico:'🐍',t:'Parte 4',nm:'Reto en Python',pts:4,items:['g0','r2a','r2b','r2c','r2s','cA','cB','cC','cW','cWhy','lib'],meta:'Programa el algoritmo EXACTO que se describe, ejecútalo y captura tus resultados. Si tus números no coinciden, tu código no hace lo mismo que el algoritmo.',
+ html:function(){var I=EX.I;return '<div class="card"><h3>Tu problema (mochila 0/1)</h3><p>Tienes 16 objetos; elige cuáles llevar para <b>maximizar el valor</b> sin pasar de la capacidad <b>'+I.cap+'</b>.</p><table class="t"><tr><th>Objeto</th>'+I.w.map(function(_,i){return '<th>'+i+'</th>'}).join('')+'</tr><tr><td>Peso</td>'+I.w.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr><tr><td>Valor</td>'+I.v.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr></table>'+
+  '<div class="btns"><button class="b nv" id="dpy">⬇ Descargar mi plantilla .py (con mis datos)</button></div>'+
+  '<h3>El algoritmo (síguelo al pie de la letra)</h3><pre>rng = LCG(SEMILLA + 1)\nPoblación inicial: para cada uno de los P individuos, para cada gen i = 0…15:  gen = 1 si rng.random() &lt; 0.5, si no 0\naptitud = suma de valores si peso total &lt;= CAPACIDAD; si se pasa, aptitud = 0\nhistorial[0] = mejor aptitud de la población inicial\npara cada generación (G veces):\n    nueva = [copia del mejor individuo]            # elitismo (el primero con la aptitud máxima); no usa rng\n    mientras len(nueva) &lt; P:\n        p1 = torneo();  p2 = torneo()\n        # torneo: a = rng.randint(P); b = rng.randint(P); gana a si aptitud[a] &gt;= aptitud[b], si no b\n        si rng.random() &lt; pc:  corte = 1 + rng.randint(15);  h1 = p1[:corte] + p2[corte:];  h2 = p2[:corte] + p1[corte:]\n        si no: h1 = copia de p1;  h2 = copia de p2\n        mutar(h1) y luego mutar(h2):  para cada gen, si rng.random() &lt; pm: invertirlo (siempre se muta h2 aunque no se agregue)\n        agregar h1;  si aún hay lugar, agregar h2\n    población = nueva;  historial[g+1] = mejor aptitud de la nueva población\nResultado: historial y el mejor individuo final como cadena de 0 y 1</pre></div>'+
+  '<h3>Paso 1 · Verifica solo la población inicial (P=20, pc=0.8, pm=0.02, G=0)</h3>'+C.num('g0','Mejor aptitud de la generación 0','número entero')+
+  '<h3>Paso 2 · Corrida completa (P=20, pc=0.8, pm=0.02, G=40)</h3>'+C.num('r2a','Mejor aptitud en la generación 10')+C.num('r2b','Mejor aptitud en la generación 20')+C.num('r2c','Mejor aptitud en la generación 40')+C.str('r2s','Mejor individuo final (16 caracteres 0/1)','0101…')+
+  '<h3>Paso 3 · Experimento: ¿qué pasa si cambias los parámetros?</h3><div class="note warn"><b>Antes de correr, predice:</b> ¿cuál dará mejor aptitud final? A) pm=0 (sin mutación) · B) pm=0.3 (mutación enorme) · C) P=6 individuos (población pequeña, pm=0.02). Anótalo y compáralo.</div>'+
+  C.num('cA','Aptitud final de A (P=20, pc=0.8, pm=0, G=40)')+C.num('cB','Aptitud final de B (P=20, pc=0.8, pm=0.3, G=40)')+C.num('cC','Aptitud final de C (P=6, pc=0.8, pm=0.02, G=40)')+
+  C.mcq('cW','¿Qué configuración dio la mejor aptitud final en TU instancia?',['A','B','C'])+
+  C.mcq('cWhy','¿Por qué una mutación enorme (B) o nula (A) suelen funcionar peor que una moderada?',['Porque Python redondea mal','Con mutación nula se pierde diversidad y se estanca; con mutación enorme la búsqueda se vuelve casi aleatoria y destruye las buenas soluciones','Porque el cruce deja de funcionar'])+
+  '<h3>Paso 4 · Reto libre: encuentra una mochila casi óptima</h3><p class="meta">Ajusta P, pc, pm y G (hasta 500 generaciones) hasta obtener una solución con al menos 97 % del valor óptimo. Pega el cromosoma de 16 bits.</p>'+C.str('lib','Tu mejor cromosoma (16 bits)','0101…')+'<div id="libinfo" class="meta"></div>'},
+ bind:function(){g('dpy').onclick=function(){dl('genetico_'+fname()+'.py',tpl(seed),'text/x-python;charset=utf-8')};var inp=g('work').querySelector('[data-id="lib"]');var upd=function(){var s=inp.value.replace(/[^01]/g,'');g('libinfo').textContent=s.length===16?'Valor: '+gaFit(EX.I,s.split('').map(Number))+' (necesitas ≥ '+Math.floor(EX.opt*0.97)+'; si pesa más de '+EX.I.cap+' vale 0)':'Escribe 16 bits.'};inp.addEventListener('input',upd);upd()}},
+{ico:'🎤',t:'Parte 5',nm:'Defensa de tu código',pts:1,items:['d1','d2','d3'],meta:'Esta parte la contestas SIN copiar y pegar: demuestra que entiendes lo que entregas. Tu profesor puede pedirte que lo expliques en voz alta.',
+ html:function(){return ['d1','d2','d3'].map(function(id){return C.txt(id,esc(EX[id].q),EX[id].min)}).join('')+'<div class="card"><button class="b pri" id="rep">⬇ Descargar mi reporte (.txt)</button><p class="meta">Entrega en la plataforma: el reporte + tu archivo <code>genetico_'+fname()+'.py</code>.</p></div>'},
+ bind:function(){g('rep').onclick=function(){dl('reporte_genetico_'+fname()+'.txt',reporte());toast('Reporte descargado')}}}],
+docente:function(s){var P=gaParams(s),I=gaInst(s),r1=gaRun(s,20,0.8,0.02,0),r2=gaRun(s,20,0.8,0.02,40),A=gaRun(s,20,0.8,0,40),B=gaRun(s,20,0.8,0.3,40),Cc=gaRun(s,6,0.8,0.02,40);
+ return '<table class="t"><tr><th>Dato</th><th>Valor esperado</th></tr><tr><td>Gen 0</td><td>'+r1.hist[0]+'</td></tr><tr><td>Corrida 40 gen.</td><td>gen10 '+r2.hist[10]+' · gen20 '+r2.hist[20]+' · gen40 '+r2.hist[40]+' · mejor '+r2.chrom+'</td></tr><tr><td>A / B / C</td><td>'+A.best+' / '+B.best+' / '+Cc.best+'</td></tr><tr><td>Óptimo (programación dinámica)</td><td>'+gaOpt(I)+' (se acepta ≥ '+Math.floor(gaOpt(I)*0.97)+')</td></tr><tr><td>Cruce</td><td>'+P.a+' × '+P.b+' corte '+P.cut+' → '+P.a.slice(0,P.cut)+P.b.slice(P.cut)+' / '+P.b.slice(0,P.cut)+P.a.slice(P.cut)+'</td></tr></table><h3>Preguntas orales sugeridas</h3><ol><li>«Enséñame tu función de torneo: ¿qué pasa si dos individuos tienen la misma aptitud?»</li><li>«Si apago el elitismo, ¿puede bajar la mejor aptitud de una generación a la siguiente? ¿Por qué?»</li><li>«Con pm=0.3, ¿cuántos genes cambian por individuo en promedio? ¿Qué le pasa a la búsqueda?»</li><li>«¿Por qué el punto de corte va de 1 a 15 y no de 0 a 15?»</li></ol>'}};
+
+/* ===== núcleo ===== */
+var KEY='opt_genetico_v1',st={nom:'',mat:'',v:{},fl:{}},seed=0,EX={},cur=0;
+try{var sv=localStorage.getItem(KEY);if(sv)st=Object.assign(st,JSON.parse(sv))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function num(x){return parseFloat(String(x).replace(',','.'))}
+function okItem(id){var e=EX[id],v=st.v[id];if(!e||v===undefined||v==='')return false;
+ if(e.k==='num'){var x=num(v);return isFinite(x)&&Math.abs(x-e.exp)<=e.tol}
+ if(e.k==='str')return norm(v).replace(/ /g,'')===String(e.exp).replace(/ /g,'');
+ if(e.k==='mcq')return +v===e.exp;
+ if(e.k==='set'){var a=(v||[]).slice().sort().join(),b=e.exp.slice().sort().join();return a===b}
+ if(e.k==='txt')return String(v).trim().length>=e.min;
+ if(e.k==='fn')return !!e.fn(v);return false}
+var C={
+ num:function(id,q,ph){var v=st.v[id]===undefined?'':st.v[id];return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><input type="text" inputmode="decimal" data-id="'+id+'" value="'+esc(v)+'" placeholder="'+(ph||'tu respuesta')+'"></div>'},
+ str:function(id,q,ph){var v=st.v[id]===undefined?'':st.v[id];return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><input type="text" data-id="'+id+'" value="'+esc(v)+'" placeholder="'+(ph||'')+'" style="max-width:520px"></div>'},
+ txt:function(id,q,min){var v=st.v[id]||'';return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><textarea data-id="'+id+'" placeholder="Escribe con tus propias palabras (mínimo '+min+' caracteres)">'+esc(v)+'</textarea><small class="meta" data-cnt="'+id+'"></small></div>'},
+ mcq:function(id,q,opts){return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><div class="opts" data-mcq="'+id+'">'+opts.map(function(o,i){return '<button data-k="'+i+'" class="'+(st.v[id]!==undefined&&+st.v[id]===i?'sel':'')+'">'+o+'</button>'}).join('')+'</div></div>'},
+ bugs:function(id,lines){var v=st.v[id]||[];return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">Marca las líneas que contienen un error conceptual (hay exactamente 3):</div><pre class="cd">'+lines.map(function(l,i){return '<label><input type="checkbox" data-bug="'+id+'" value="'+(i+1)+'"'+(v.indexOf(i+1)>=0?' checked':'')+'> '+(i+1<10?' ':'')+(i+1)+'  '+esc(l)+'</label>'}).join('')+'</pre></div>'}};
+function res(i){return T.parts[i].items.map(function(id){return okItem(id)})}
+function done(i){return res(i).every(Boolean)}
+function puntaje(){var s=0,n=0;T.parts.forEach(function(p,i){var r=res(i),k=r.filter(Boolean).length;s+=p.pts*k/r.length;if(k===r.length)n++});return {s:Math.round(s*10)/10,n:n}}
+function resumen(){var p=puntaje();g('sc').textContent=p.s.toFixed(1);g('pb').style.width=(p.n/T.parts.length*100)+'%';g('pt').textContent=p.n+' de '+T.parts.length+' partes';g('win').classList.toggle('on',p.n===T.parts.length)}
+function pintaSteps(){g('steps').innerHTML=T.parts.map(function(m,i){return '<button class="st'+(i===cur?' on':'')+(done(i)?' done':'')+'" data-i="'+i+'">'+m.ico+' '+m.t+(done(i)?' ✅':'')+'<small>'+m.nm+'</small></button>'}).join('');[].forEach.call(g('steps').children,function(b){b.onclick=function(){cur=+b.dataset.i;todo()}})}
+function pintaMision(){var m=T.parts[cur];g('mis').innerHTML='<h2>'+m.ico+' '+m.t+' · '+m.nm+' <small style="font-weight:400;color:#5b6678">('+m.pts+' pts)</small></h2><p class="meta">'+m.meta+'</p>'}
+function marks(){T.parts[cur].items.forEach(function(id){var el=g('work').querySelector('[data-it="'+id+'"]');if(!el)return;var v=st.v[id],has=v!==undefined&&v!==''&&!(v instanceof Array&&!v.length);var ok=okItem(id);el.className='it'+(has?(ok?' ok':(EX[id].k==='txt'?'':' no')):'');el.querySelector('.mk').textContent=has?(ok?'✔':(EX[id].k==='txt'?'':'✖')):'';var c=g('work').querySelector('[data-cnt="'+id+'"]');if(c)c.textContent=String(v||'').trim().length+' / '+EX[id].min+' caracteres'});resumen();pintaSteps()}
+function ligar(){var w=g('work');
+ [].forEach.call(w.querySelectorAll('[data-id]'),function(e){e.oninput=function(){st.v[e.dataset.id]=e.value;save();marks()}});
+ [].forEach.call(w.querySelectorAll('[data-mcq]'),function(d){[].forEach.call(d.querySelectorAll('button'),function(b){b.onclick=function(){st.v[d.dataset.mcq]=+b.dataset.k;save();[].forEach.call(d.querySelectorAll('button'),function(x){x.classList.toggle('sel',x===b)});marks()}})});
+ [].forEach.call(w.querySelectorAll('[data-bug]'),function(c){c.onchange=function(){var id=c.dataset.bug,a=[];[].forEach.call(w.querySelectorAll('[data-bug="'+id+'"]'),function(x){if(x.checked)a.push(+x.value)});st.v[id]=a;save();marks()}});
+ if(T.parts[cur].bind)T.parts[cur].bind();marks()}
+function todo(){pintaSteps();pintaMision();g('work').innerHTML=T.parts[cur].html();ligar();resumen()}
+function dl(name,text,mime){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime||'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function fname(){return norm(st.nom).toUpperCase().replace(/ /g,'_')||'ALUMNO'}
+function reporte(){var p=puntaje(),L=[];L.push('REPORTE · '+T.title,'Alumno: '+st.nom,'Matrícula: '+st.mat,'Semilla personal: '+seed,'Puntaje automático: '+p.s+'/10','');
+ T.parts.forEach(function(m,i){L.push('['+(done(i)?'✔':' ')+'] '+m.t+' · '+m.nm)});L.push('','--- Resultados que reportó el alumno ---');
+ Object.keys(EX).forEach(function(id){if(EX[id].k!=='txt'&&EX[id].k!=='set')L.push(id+' = '+(st.v[id]===undefined?'':st.v[id])+'  '+(okItem(id)?'(correcto)':'(incorrecto)'))});
+ L.push('','--- Defensa escrita ---');Object.keys(EX).forEach(function(id){if(EX[id].k==='txt')L.push(EX[id].q+'\n> '+(st.v[id]||'(sin respuesta)')+'\n')});
+ var body=L.join('\n');L.push('Código de verificación: '+codeOf(st.nom+'|'+st.mat+'|'+seed+'|'+p.s));return L.join('\n')}
+function arranca(){var n=st.nom.trim(),m=st.mat.trim();if(n.length<5||m.length<3){g('app').style.display='none';g('seedmsg').textContent='Escribe tu nombre y tu matrícula para generar tu problema personal.';return}
+ var s=mkSeed(n,m);if(s!==seed){seed=s;EX=T.ex(seed)}g('seedmsg').innerHTML='✔ Tu semilla personal: <b>'+seed+'</b> (se genera sola; si te equivocaste en el nombre, cámbialo y el problema cambia).';g('app').style.display='block';todo()}
+g('nom').value=st.nom;g('mat').value=st.mat;
+g('nom').oninput=function(e){st.nom=e.target.value;save();arranca()};g('mat').oninput=function(e){st.mat=e.target.value;save();arranca()};
+var rs=0;g('rst').onclick=function(){if(!rs){rs=1;g('rst').textContent='¿Seguro? Se borra todo. Clic otra vez';setTimeout(function(){rs=0;g('rst').textContent='↺ Empezar de nuevo (otra persona en esta computadora)'},3000)}else{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+g('cd').textContent='⏳ Fecha de entrega: '+T.due;
+if(location.hash==='#docente'){g('doc').style.display='block';g('docout').innerHTML='<div class="grid2"><div><label class="f">Nombre</label><input type="text" id="dn"></div><div><label class="f">Matrícula</label><input type="text" id="dm"></div></div><div id="dres"></div>';var f=function(){var n=g('dn').value,m=g('dm').value;if(n.trim().length<5||m.trim().length<3){g('dres').innerHTML='';return}var s=mkSeed(n,m);g('dres').innerHTML='<p>Semilla: <b>'+s+'</b></p>'+T.docente(s)};g('dn').oninput=f;g('dm').oninput=f}
+arranca();
+</script></body></html>

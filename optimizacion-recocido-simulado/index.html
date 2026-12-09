@@ -1,0 +1,181 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica: Recocido simulado</title>
+<style>
+*{box-sizing:border-box}:root{--navy:#1b2a4a;--gold:#e8a317;--bg:#f4f6fb;--line:#d9dfea;--ok:#157347;--bad:#b42318;--mut:#5b6678}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1f2937}
+header{background:var(--navy);color:#fff;padding:16px}.w{max-width:1000px;margin:auto}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;border-radius:99px;padding:2px 12px;font-size:.78rem}
+h1{margin:6px 0 2px;font-size:1.45rem}header p{margin:0;color:#cdd6ea}
+.top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}.pill{background:rgba(255,255,255,.12);border-radius:10px;padding:5px 12px;font-size:.9rem}
+.bar{flex:1;min-width:180px}.bar .t{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+main{max-width:1000px;margin:auto;padding:12px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.card h2{margin:0 0 2px;font-size:1.15rem;color:var(--navy)}.card h3{margin:10px 0 2px;font-size:1rem;color:var(--navy)}
+.meta{margin:0 0 8px;color:var(--mut)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.st{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;font:inherit;font-weight:600;color:#1f2937;text-align:left}.st small{display:block;font-weight:400;color:var(--mut);font-size:.72rem}.st.on{border-color:var(--navy);background:var(--navy);color:#fff}.st.on small{color:#cdd6ea}.st.done:not(.on){border-color:var(--ok)}
+ul.chk{list-style:none;padding:0;margin:8px 0}ul.chk li{padding:5px 10px;border-radius:8px;margin:3px 0;background:#f1f4fa;display:flex;gap:8px}ul.chk li.ok{background:#e4f5ea;color:#0f5132}ul.chk li b{width:1.3em;text-align:center}
+button.b{font:inherit;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:#1f2937}button.b.pri{background:var(--gold);border-color:var(--gold);color:var(--navy)}button.b.nv{background:var(--navy);border-color:var(--navy);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+input[type=text],textarea,select,input[type=number]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}textarea{min-height:80px}
+label.f{display:block;font-size:.88rem;color:var(--mut);margin:8px 0 2px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.it{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fafbfe}.it.ok{border-color:#2e8b57;background:#eaf7ef}.it.no{border-color:#e08a8a;background:#fdeeee}.it .q{font-weight:600}.it .mk{float:right;font-weight:700}
+.it input[type=text],.it input[type=number]{max-width:260px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.opts button{font:inherit;padding:6px 12px;border-radius:10px;border:2px solid #9aa8b8;background:#fff;cursor:pointer;text-align:left}.opts button.sel{background:#dbe7ff;border-color:#3b66c4}
+pre{background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:10px;overflow:auto;font-size:.82rem;line-height:1.5;white-space:pre-wrap}pre.cd label{display:block;cursor:pointer}pre.cd label:hover{background:#1e293b}
+code{background:#eef2ff;padding:1px 5px;border-radius:5px}.note{border-left:5px solid #2563eb;background:#eff6ff;padding:8px 12px;border-radius:8px;margin:10px 0}.warn{border-left-color:var(--gold);background:#fffbeb}
+.win{display:none;background:#e4f5ea;border:2px solid var(--ok);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600;color:#0f5132}.win.on{display:block}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}.toast.on{opacity:1}
+canvas{width:100%;max-width:640px;background:#fff;border:1px solid var(--line);border-radius:10px;display:block}
+table.t{border-collapse:collapse;font-size:.88rem;margin:6px 0}table.t td,table.t th{border:1px solid #c9d3df;padding:3px 9px}table.t th{background:#e9edf3}
+#doc{display:none}
+</style></head><body>
+<header><div class="w"><span class="tag">Métodos y Técnicas de Optimización · Metaheurísticas</span><h1>Práctica: Recocido simulado</h1><p>Del concepto al código en Python: temperatura, enfriamiento y escape de mínimos locales</p>
+<div class="top"><div class="pill" id="cd"></div><div class="bar"><div class="t"><i id="pb"></i></div><small id="pt"></small></div><div class="pill">⭐ Puntaje estimado: <b id="sc">0.0</b>/10</div></div></div></header>
+<main>
+<div class="card"><b>Esta práctica es personal:</b> tus datos se generan con tu nombre y matrícula, por eso <b>nadie tiene el mismo problema que tú</b> y tus resultados solo coinciden si tu código sigue exactamente el algoritmo. Puedes usar cualquier ayuda (incluida IA) para programar, pero al final tendrás que <b>explicar con tus propias palabras</b> lo que tu código hace.
+<div class="grid2"><div><label class="f" for="nom">Apellidos y nombre</label><input type="text" id="nom" placeholder="GÓMEZ CONTRERAS ABRAHAM" autocomplete="off"></div><div><label class="f" for="mat">Matrícula (o número de lista)</label><input type="text" id="mat" placeholder="Ej. 2024123" autocomplete="off"></div></div>
+<div id="seedmsg" class="meta"></div></div>
+<div id="app" style="display:none"><div class="steps" id="steps"></div><div class="card" id="mis"></div><div class="win" id="win">🏆 ¡Práctica completa! Descarga tu reporte y entrégalo en la plataforma junto con tu archivo .py.</div><div id="work"></div>
+<p style="text-align:center"><button class="b" id="rst" style="font-size:.85rem">↺ Empezar de nuevo (otra persona en esta computadora)</button></p></div>
+<div class="card" id="doc"><h2>🔎 Panel del docente</h2><p class="meta">Escribe el nombre y matrícula de un alumno para ver los valores correctos y su código de verificación.</p><div id="docout"></div></div>
+</main><div class="toast" id="toast"></div>
+<script>
+var g=function(i){return document.getElementById(i)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function LCG(s){this.s=s>>>0}
+LCG.prototype.random=function(){this.s=(Math.imul(this.s,1664525)+1013904223)>>>0;return this.s/4294967296};
+LCG.prototype.randint=function(n){return Math.floor(this.random()*n)};
+function norm(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function mkSeed(n,m){var s=norm(n)+'|'+norm(m),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return 10000+(h%90000)}
+function codeOf(t){var h=5381;for(var i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36).toUpperCase()}
+function toast(m){var t=g('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2400)}
+/* ===== recocido simulado: motor de referencia ===== */
+function saCities(seed){var r=new LCG(seed),c=[];for(var i=0;i<10;i++){var x=r.randint(100),y=r.randint(100);c.push([x,y])}return c}
+function tourCost(c,t){var s=0;for(var i=0;i<t.length;i++){var a=c[t[i]],b=c[t[(i+1)%t.length]];s+=Math.sqrt((a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1]))}return s}
+function saRun(seed,T0,al,iters){var c=saCities(seed),r=new LCG(seed+1),n=c.length,t=[0,1,2,3,4,5,6,7,8,9],cost=tourCost(c,t),best=cost,Tt=T0,acc=0,a1=0,a2=0;
+ for(var k=0;k<iters;k++){var i=r.randint(n),j=r.randint(n);if(i>j){var x=i;i=j;j=x}
+  if(i===j){Tt*=al;continue}
+  var cand=t.slice(0,i).concat(t.slice(i,j+1).reverse(),t.slice(j+1)),cc=tourCost(c,cand),d=cc-cost,ok=false;if(Math.abs(d)<1e-9){Tt*=al;continue}
+  if(d<0)ok=true;else{var u=r.random();ok=u<Math.exp(-d/Tt)}
+  if(ok){t=cand;cost=cc;acc++;if(k<300)a1++;if(k>=iters-300)a2++;if(cost<best)best=cost}
+  Tt*=al}
+ return {best:best,acc:acc,a1:a1,a2:a2}}
+function heldKarp(c){var n=c.length,D=[],i,j,m;for(i=0;i<n;i++){D.push([]);for(j=0;j<n;j++)D[i].push(Math.hypot(c[i][0]-c[j][0],c[i][1]-c[j][1]))}
+ var N=1<<(n-1),dp=[];for(m=0;m<N;m++){dp.push(new Array(n-1).fill(Infinity))}
+ for(i=0;i<n-1;i++)dp[1<<i][i]=D[0][i+1];
+ for(m=1;m<N;m++)for(i=0;i<n-1;i++){if(!(m&(1<<i))||dp[m][i]===Infinity)continue;for(j=0;j<n-1;j++){if(m&(1<<j))continue;var v=dp[m][i]+D[i+1][j+1],mm=m|(1<<j);if(v<dp[mm][j])dp[mm][j]=v}}
+ var b=Infinity;for(i=0;i<n-1;i++){var v=dp[N-1][i]+D[i+1][0];if(v<b)b=v}return b}
+function f2(x){return (Math.round(x*100)/100).toFixed(2)}
+function saParams(seed){var r=new LCG(seed+7);return {D:6+r.randint(14),T:4+r.randint(17),k:100+10*r.randint(30),T0:20+5*r.randint(9),al:[0.97,0.98,0.99,0.995][r.randint(4)],Tf:[0.5,0.2,0.1,0.05][r.randint(4)],p:[0.2,0.25,0.3,0.35,0.4,0.45][r.randint(6)]}}
+var CFG={A:[1,0.995],B:[60,0.9],C:[60,0.999]};
+/* ===== simulador 1D ===== */
+function land(x){return Math.sin(3*x)+0.6*Math.sin(7*x+1)+0.08*(x-5)*(x-5)}
+var GM=(function(){var b=1e9,bx=0;for(var x=0;x<=10;x+=0.001){var y=land(x);if(y<b){b=y;bx=x}}return {x:bx,y:b}})();
+var SIM={runs:0,streak:0,x:0,Tt:0,run:false,hist:[]};
+function simDraw(){var cv=g('cv');if(!cv)return;var W=cv.width=640,H=cv.height=240,x=cv.getContext('2d');x.clearRect(0,0,W,H);x.strokeStyle='#1b2a4a';x.lineWidth=2;x.beginPath();for(var i=0;i<=640;i++){var X=i/64,Y=H-20-(land(X)+1.8)*45;i?x.lineTo(i,Y):x.moveTo(i,Y)}x.stroke();
+ x.fillStyle='#157347';x.beginPath();x.arc(GM.x*64,H-20-(GM.y+1.8)*45,6,0,7);x.fill();x.fillStyle='#b42318';x.beginPath();x.arc(SIM.x*64,H-20-(land(SIM.x)+1.8)*45,7,0,7);x.fill();x.fillStyle='#334';x.font='13px sans-serif';x.fillText('● verde = mínimo global · ● rojo = tu búsqueda · T = '+SIM.Tt.toFixed(2),8,16)}
+function simGo(){if(SIM.run)return;SIM.run=true;var T0=+g('sT').value,al=+g('sA').value;SIM.x=Math.random()*10;SIM.Tt=T0;var it=0;
+ (function step(){for(var q=0;q<12;q++){var nx=Math.min(10,Math.max(0,SIM.x+(Math.random()-.5)*1.6)),d=land(nx)-land(SIM.x);if(d<0||Math.random()<Math.exp(-d/SIM.Tt))SIM.x=nx;SIM.Tt*=al;it++}
+  simDraw();if(it<2400){requestAnimationFrame(step)}else{SIM.run=false;var okk=Math.abs(land(SIM.x)-GM.y)<0.12;SIM.runs++;SIM.streak=okk?SIM.streak+1:0;SIM.hist.push((okk?'✔':'✖')+' T0='+T0+' α='+al);if(okk&&SIM.streak>=3){st.v.sim3=1;save()}g('slog').innerHTML='<b>Corrida '+SIM.runs+':</b> '+(okk?'¡llegó al mínimo global!':'se quedó en un mínimo local')+' · racha de aciertos: '+SIM.streak+' (necesitas 3 seguidas)<br><small>'+SIM.hist.slice(-6).join(' · ')+'</small>';marks()}})()}
+/* ===== código con errores ===== */
+var BUG=['def recocido(estado, T0, alpha, iteraciones):','    T = T0','    actual = estado','    mejor = estado','    for k in range(iteraciones):','        vecino = mover(actual)','        delta = costo(vecino) - costo(actual)','        if delta < 0 or random() < math.exp(delta / T):','            actual = vecino','        if costo(actual) < costo(mejor):','            mejor = actual','    T = T * alpha','    return actual'];
+function tpl(seed){var c=saCities(seed);return '# Práctica: Recocido simulado (TSP de 10 ciudades)\n# Alumno: '+st.nom.trim()+'  |  Matrícula: '+st.mat.trim()+'\n# Semilla personal: '+seed+'\nimport math\n\nclass LCG:                      # generador de números aleatorios (NO lo cambies)\n    def __init__(self, semilla):\n        self.s = semilla % 2**32\n    def random(self):\n        self.s = (1664525 * self.s + 1013904223) % 2**32\n        return self.s / 2**32\n    def randint(self, n):       # entero en 0..n-1\n        return int(self.random() * n)\n\nSEMILLA = '+seed+'\nCIUDADES = '+JSON.stringify(c).replace(/\],\[/g,'], [')+'\n\ndef costo(tour):\n    total = 0.0\n    for i in range(len(tour)):\n        a = CIUDADES[tour[i]]\n        b = CIUDADES[tour[(i + 1) % len(tour)]]\n        total += math.sqrt((a[0]-b[0])**2 + (a[1]-b[1])**2)\n    return total\n\ndef recocido(T0, alpha, iters):\n    rng = LCG(SEMILLA + 1)\n    tour = list(range(10))\n    # TODO: implementa EXACTAMENTE el algoritmo descrito en la práctica\n    #       (mismo orden de llamadas a rng.randint / rng.random).\n    mejor, aceptadas, acc_ini, acc_fin = 0.0, 0, 0, 0\n    return mejor, aceptadas, acc_ini, acc_fin\n\nif __name__ == "__main__":\n    for nombre, (T0, alpha, it) in {"corrida1": (60, 0.995, 100), "corrida2": (60, 0.995, 3000),\n                                    "A": (1, 0.995, 3000), "B": (60, 0.9, 3000), "C": (60, 0.999, 3000)}.items():\n        m, a, a1, a2 = recocido(T0, alpha, it)\n        print(nombre, "mejor=%.2f" % m, "aceptadas=%d" % a, "ini300=%d" % a1, "fin300=%d" % a2)\n'}
+/* ===== definición de la práctica ===== */
+var T={title:'Recocido simulado: del concepto al código',due:'viernes 11 dic 2026 (ajustable)',
+ex:function(seed){var P=saParams(seed),c=saCities(seed),r1=saRun(seed,60,0.995,100),r2=saRun(seed,60,0.995,3000),A=saRun(seed,1,0.995,3000),B=saRun(seed,60,0.9,3000),Cc=saRun(seed,60,0.999,3000),opt=heldKarp(c);
+ var bs=[['A',A.best],['B',B.best],['C',Cc.best]].sort(function(a,b){return a[1]-b[1]});var win=['A','B','C'].indexOf(bs[0][0]);
+ var E={sim3:{k:'fn',fn:function(v){return +v===1}},
+  pT:{k:'num',exp:-P.D/Math.log(P.p),tol:0.25},
+  pAcc:{k:'num',exp:Math.exp(-P.D/P.T),tol:0.005},
+  Tk:{k:'num',exp:P.T0*Math.pow(P.al,P.k),tol:0.01},
+  kN:{k:'num',exp:Math.ceil(Math.log(P.Tf/P.T0)/Math.log(P.al)),tol:1},
+  m1:{k:'mcq',exp:1},m2:{k:'mcq',exp:2},m3:{k:'mcq',exp:0},
+  bug:{k:'set',exp:[8,12,13]},b1:{k:'mcq',exp:1},b2:{k:'mcq',exp:2},b3:{k:'mcq',exp:0},
+  r1b:{k:'num',exp:r1.best,tol:0.006},r1a:{k:'num',exp:r1.acc,tol:0},
+  r2b:{k:'num',exp:r2.best,tol:0.006},r2a:{k:'num',exp:r2.acc,tol:0},r2i:{k:'num',exp:r2.a1,tol:0},r2f:{k:'num',exp:r2.a2,tol:0},
+  cA:{k:'num',exp:A.best,tol:0.006},cB:{k:'num',exp:B.best,tol:0.006},cC:{k:'num',exp:Cc.best,tol:0.006},cW:{k:'mcq',exp:win},cWhy:{k:'mcq',exp:1},
+  lib:{k:'fn',fn:function(v){var a=String(v).trim().split(/[\s,;-]+/).map(Number);if(a.length!==10)return false;var s=a.slice().sort(function(x,y){return x-y}).join();if(s!=='0,1,2,3,4,5,6,7,8,9')return false;return tourCost(c,a)<=opt*1.03+1e-9}},
+  d1:{k:'txt',min:60,q:'D1. En tu corrida de 3000 iteraciones aceptaste '+r2.a1+' movimientos en las primeras 300 iteraciones y '+r2.a2+' en las últimas 300. Explica por qué cambió y qué papel juega la temperatura.'},
+  d2:{k:'txt',min:60,q:'D2. Tu configuración B (enfriamiento rápido, α=0.9) terminó con costo '+f2(B.best)+' y la C (α=0.999) con '+f2(Cc.best)+'. ¿Qué esperabas antes de correrlas y qué te enseñó el resultado? ¿Qué cambiarías para mejorar?'},
+  d3:{k:'txt',min:60,q:'D3. Copia la línea de TU código donde decides aceptar un movimiento peor y explica qué hace cada símbolo. ¿Por qué se usa exp(−Δ/T)? ¿Qué pasaría si usaras exp(+Δ/T)?'}};
+ E.P=P;E.opt=opt;E.r1=r1;E.r2=r2;E.A=A;E.B=B;E.Cc=Cc;E.c=c;return E},
+parts:[
+{ico:'🧪',t:'Parte 1',nm:'Laboratorio',pts:1.5,items:['sim3','pT','m1'],meta:'Experimenta con el recocido sobre una curva con muchos mínimos locales y responde con tus números.',
+ html:function(){var P=EX.P;return '<div class="card"><b>Simulador:</b> la bolita roja busca el punto más bajo (verde). Ajusta la temperatura inicial y el enfriamiento y ejecuta. <b>Misión: llega 3 veces seguidas al mínimo global.</b><canvas id="cv" width="640" height="240"></canvas><div class="grid2"><div><label class="f">Temperatura inicial T0: <b id="vT">3</b></label><input type="range" id="sT" min="0.1" max="10" step="0.1" value="3"></div><div><label class="f">Factor de enfriamiento α: <b id="vA">0.995</b></label><input type="range" id="sA" min="0.9" max="0.999" step="0.001" value="0.995"></div></div><div class="btns"><button class="b pri" id="go">▶ Ejecutar</button></div><div id="slog" class="meta"></div></div>'+
+  C.num('pT','Con tu diferencia de costo Δ = <b>'+P.D+'</b>, ¿qué temperatura T hace que la probabilidad de aceptar ese empeoramiento sea exactamente <b>'+P.p+'</b>? (Fórmula: p = e<sup>−Δ/T</sup>; resultado con 1 decimal)','T = ?')+
+  C.mcq('m1','Si la temperatura T se acerca a 0, el recocido simulado se parece a…',['Una búsqueda totalmente al azar','Una búsqueda local que solo acepta mejoras (se atora en mínimos locales)','Una búsqueda que acepta todo movimiento'])},
+ bind:function(){var a=g('sT'),b=g('sA');a.oninput=function(){g('vT').textContent=a.value};b.oninput=function(){g('vA').textContent=b.value};g('go').onclick=simGo;SIM.Tt=+a.value;SIM.x=1;simDraw();if(st.v.sim3)g('slog').innerHTML='✔ Misión del simulador cumplida.'}},
+{ico:'🧮',t:'Parte 2',nm:'Cálculos con tus números',pts:1.5,items:['pAcc','Tk','kN','m2'],meta:'Calcula a mano (o con calculadora). Estos números son solo tuyos.',
+ html:function(){var P=EX.P;return C.num('pAcc','Un movimiento empeora el costo en <b>Δ = '+P.D+'</b> y la temperatura actual es <b>T = '+P.T+'</b>. ¿Cuál es la probabilidad de aceptarlo? (3 decimales, ej. 0.123)','p = ?')+
+  C.num('Tk','La temperatura inicial es <b>T0 = '+P.T0+'</b> y el enfriamiento es geométrico con <b>α = '+P.al+'</b> (T ← T·α en cada iteración). ¿Cuánto vale T después de <b>'+P.k+'</b> iteraciones? (2 decimales)','T = ?')+
+  C.num('kN','¿Cuántas iteraciones necesita esa misma temperatura para bajar por debajo de <b>Tf = '+P.Tf+'</b>? (entero; se acepta ±1)','iteraciones = ?')+
+  C.mcq('m2','Un movimiento que MEJORA el costo (Δ < 0)…',['Se acepta solo con probabilidad e^(−Δ/T)','Se rechaza para evitar que el algoritmo sea codicioso','Se acepta siempre'])}},
+{ico:'🐞',t:'Parte 3',nm:'Caza de errores',pts:2,items:['bug','b1','b2','b3'],meta:'Este código tiene 3 errores conceptuales (no de sintaxis). Encuéntralos y explica cada uno.',
+ html:function(){return C.bugs('bug',BUG)+C.mcq('b1','Error de la <b>línea 8</b>: la condición de aceptación…',['Está bien escrita','Usa exp(+Δ/T): con Δ>0 la probabilidad sería mayor que 1 y siempre aceptaría el empeoramiento; debe ser exp(−Δ/T)','Debería comparar con el costo de la mejor solución'])+
+  C.mcq('b2','Error de la <b>línea 12</b> (T = T * alpha):',['Debe ir antes del for','Está bien donde está','Está fuera del ciclo: la temperatura solo baja una vez al terminar y nunca se enfría durante la búsqueda'])+
+  C.mcq('b3','Error de la <b>línea 13</b> (return actual):',['Devuelve la solución actual, no la mejor encontrada: el recocido puede alejarse de lo mejor y terminar en algo peor; debe devolver mejor','Está bien: la solución actual siempre es la mejor','Debería devolver T'])}},
+{ico:'🐍',t:'Parte 4',nm:'Reto en Python',pts:4,items:['r1b','r1a','r2b','r2a','r2i','r2f','cA','cB','cC','cW','cWhy','lib'],meta:'Programa el algoritmo EXACTO que se describe, ejecútalo y captura tus resultados. Si tus números no coinciden, tu código no hace lo mismo que el algoritmo.',
+ html:function(){var P=EX.P;return '<div class="card"><h3>Tu problema</h3><p>Agente viajero con <b>10 ciudades</b> (coordenadas únicas para ti). Encuentra un recorrido cerrado corto.</p><table class="t"><tr><th>Ciudad</th>'+EX.c.map(function(_,i){return '<th>'+i+'</th>'}).join('')+'</tr><tr><td>(x, y)</td>'+EX.c.map(function(p){return '<td>'+p[0]+', '+p[1]+'</td>'}).join('')+'</tr></table>'+
+  '<div class="btns"><button class="b nv" id="dpy">⬇ Descargar mi plantilla .py (con mis datos)</button></div>'+
+  '<h3>El algoritmo (síguelo al pie de la letra)</h3><pre>rng = LCG(SEMILLA + 1);  tour = [0,1,...,9];  T = T0\nmejor = costo(tour)\npara k = 0 … iters-1:\n    i = rng.randint(10);  j = rng.randint(10)          # siempre las dos llamadas\n    si i > j: intercambia i, j\n    si i == j:  T = T*alpha;  continuar                  # no hay movimiento\n    vecino = tour[:i] + tour[i:j+1] invertido + tour[j+1:]   # movimiento 2-opt\n    delta = costo(vecino) - costo(tour)\n    si abs(delta) < 1e-9:  T = T*alpha;  continuar     # mismo recorrido (p. ej. invertir casi todo)\n    si delta < 0:  acepta\n    si no:  u = rng.random();  acepta si u &lt; exp(-delta/T)    # solo se llama random() aquí\n    si acepta: tour = vecino; aceptadas += 1; actualiza mejor\n    T = T * alpha                                        # al final de cada iteración</pre>'+
+  '<p class="meta">Cuenta también cuántas aceptaciones hubo en las iteraciones 0–299 (<code>acc_ini</code>) y en las últimas 300 (<code>acc_fin</code>).</p></div>'+
+  '<h3>Paso 1 · Verifica con 100 iteraciones (T0=60, α=0.995)</h3>'+C.num('r1b','Mejor costo (2 decimales)','p. ej. 312.45')+C.num('r1a','Movimientos aceptados')+
+  '<h3>Paso 2 · Corrida completa de 3000 iteraciones (T0=60, α=0.995)</h3>'+C.num('r2b','Mejor costo')+C.num('r2a','Aceptados en total')+C.num('r2i','Aceptados en las iteraciones 0–299')+C.num('r2f','Aceptados en las últimas 300')+
+  '<h3>Paso 3 · Experimento: ¿qué pasa si cambias la temperatura y el enfriamiento?</h3><div class="note warn"><b>Antes de correr, predice:</b> ¿cuál de estas tres configuraciones crees que dará el mejor costo? A) T0=1, α=0.995 (casi frío) · B) T0=60, α=0.9 (enfriamiento rapidísimo) · C) T0=60, α=0.999 (enfriamiento lento). Anótalo en una hoja y luego compáralo con el resultado.</div>'+
+  C.num('cA','Mejor costo de A (T0=1, α=0.995, 3000 iteraciones)')+C.num('cB','Mejor costo de B (T0=60, α=0.9, 3000 iteraciones)')+C.num('cC','Mejor costo de C (T0=60, α=0.999, 3000 iteraciones)')+
+  C.mcq('cW','¿Qué configuración dio el mejor costo en TU instancia?',['A','B','C'])+
+  C.mcq('cWhy','¿Qué explica mejor que un enfriamiento demasiado rápido (B) o una T0 muy baja (A) suelan dar peores resultados?',['Python es lento y se acaba el tiempo','Con poca exploración el algoritmo se parece a una búsqueda local: se atora en un mínimo local porque casi nunca acepta empeoramientos que le permitirían escapar','El costo del recorrido cambia aleatoriamente'])+
+  '<h3>Paso 4 · Reto libre: encuentra un recorrido casi óptimo</h3><p class="meta">Modifica los parámetros (T0, α, iteraciones; hasta 100 000 iteraciones) hasta obtener un recorrido a menos de 3 % del óptimo. Pega el orden de las ciudades.</p>'+C.str('lib','Tu mejor recorrido (10 números separados por espacio, ej. 0 4 7 2 …)','0 3 5 …')+'<div id="libinfo" class="meta"></div>'},
+ bind:function(){g('dpy').onclick=function(){dl('recocido_'+fname()+'.py',tpl(seed),'text/x-python;charset=utf-8')};var inp=g('work').querySelector('[data-id="lib"]');var upd=function(){var a=inp.value.trim().split(/[\s,;-]+/).map(Number);var ok=a.length===10&&a.slice().sort(function(x,y){return x-y}).join()==='0,1,2,3,4,5,6,7,8,9';g('libinfo').textContent=ok?'Costo de tu recorrido: '+f2(tourCost(EX.c,a))+' · (necesitas ≤ '+f2(EX.opt*1.03)+')':'Escribe una permutación de 0 a 9 sin repetir.'};inp.addEventListener('input',upd);upd()}},
+{ico:'🎤',t:'Parte 5',nm:'Defensa de tu código',pts:1,items:['d1','d2','d3'],meta:'Esta parte la contestas SIN copiar y pegar: demuestra que entiendes lo que entregas. Tu profesor puede pedirte que lo expliques en voz alta.',
+ html:function(){return ['d1','d2','d3'].map(function(id){return C.txt(id,esc(EX[id].q),EX[id].min)}).join('')+'<div class="card"><button class="b pri" id="rep">⬇ Descargar mi reporte (.txt)</button><p class="meta">Entrega en la plataforma: el reporte + tu archivo <code>recocido_'+fname()+'.py</code>.</p></div>'},
+ bind:function(){g('rep').onclick=function(){dl('reporte_recocido_'+fname()+'.txt',reporte());toast('Reporte descargado')}}}],
+docente:function(s){var P=saParams(s),c=saCities(s),r1=saRun(s,60,0.995,100),r2=saRun(s,60,0.995,3000),A=saRun(s,1,0.995,3000),B=saRun(s,60,0.9,3000),Cc=saRun(s,60,0.999,3000);
+ return '<table class="t"><tr><th>Dato</th><th>Valor esperado</th></tr><tr><td>Corrida 100 it.</td><td>mejor '+f2(r1.best)+' · aceptadas '+r1.acc+'</td></tr><tr><td>Corrida 3000 it.</td><td>mejor '+f2(r2.best)+' · aceptadas '+r2.acc+' · ini300 '+r2.a1+' · fin300 '+r2.a2+'</td></tr><tr><td>A / B / C</td><td>'+f2(A.best)+' / '+f2(B.best)+' / '+f2(Cc.best)+'</td></tr><tr><td>Óptimo (exacto)</td><td>'+f2(heldKarp(c))+' (se acepta ≤ '+f2(heldKarp(c)*1.03)+')</td></tr><tr><td>Cálculos</td><td>pT='+(-P.D/Math.log(P.p)).toFixed(2)+' · pAcc='+Math.exp(-P.D/P.T).toFixed(3)+' · Tk='+(P.T0*Math.pow(P.al,P.k)).toFixed(2)+' · kN='+Math.ceil(Math.log(P.Tf/P.T0)/Math.log(P.al))+'</td></tr></table><h3>Preguntas orales sugeridas</h3><ol><li>«Muéstrame la línea donde aceptas un empeoramiento y dime qué valor tiene la probabilidad en la iteración 1 y en la última.»</li><li>«Si cambio α de 0.995 a 0.9, ¿qué número de aceptados esperas en las últimas 300? ¿Por qué?» (esperable: casi 0 aceptaciones de empeoramientos)</li><li>«¿Por qué tu mejor costo puede ser menor que el costo de la solución final?»</li><li>«¿Qué hace el movimiento 2-opt y por qué se invierte el segmento?»</li></ol>'}};
+
+/* ===== núcleo ===== */
+var KEY='opt_recocido_v1',st={nom:'',mat:'',v:{},fl:{}},seed=0,EX={},cur=0;
+try{var sv=localStorage.getItem(KEY);if(sv)st=Object.assign(st,JSON.parse(sv))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function num(x){return parseFloat(String(x).replace(',','.'))}
+function okItem(id){var e=EX[id],v=st.v[id];if(!e||v===undefined||v==='')return false;
+ if(e.k==='num'){var x=num(v);return isFinite(x)&&Math.abs(x-e.exp)<=e.tol}
+ if(e.k==='str')return norm(v).replace(/ /g,'')===String(e.exp).replace(/ /g,'');
+ if(e.k==='mcq')return +v===e.exp;
+ if(e.k==='set'){var a=(v||[]).slice().sort().join(),b=e.exp.slice().sort().join();return a===b}
+ if(e.k==='txt')return String(v).trim().length>=e.min;
+ if(e.k==='fn')return !!e.fn(v);return false}
+var C={
+ num:function(id,q,ph){var v=st.v[id]===undefined?'':st.v[id];return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><input type="text" inputmode="decimal" data-id="'+id+'" value="'+esc(v)+'" placeholder="'+(ph||'tu respuesta')+'"></div>'},
+ str:function(id,q,ph){var v=st.v[id]===undefined?'':st.v[id];return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><input type="text" data-id="'+id+'" value="'+esc(v)+'" placeholder="'+(ph||'')+'" style="max-width:520px"></div>'},
+ txt:function(id,q,min){var v=st.v[id]||'';return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><textarea data-id="'+id+'" placeholder="Escribe con tus propias palabras (mínimo '+min+' caracteres)">'+esc(v)+'</textarea><small class="meta" data-cnt="'+id+'"></small></div>'},
+ mcq:function(id,q,opts){return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><div class="opts" data-mcq="'+id+'">'+opts.map(function(o,i){return '<button data-k="'+i+'" class="'+(st.v[id]!==undefined&&+st.v[id]===i?'sel':'')+'">'+o+'</button>'}).join('')+'</div></div>'},
+ bugs:function(id,lines){var v=st.v[id]||[];return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">Marca las líneas que contienen un error conceptual (hay exactamente 3):</div><pre class="cd">'+lines.map(function(l,i){return '<label><input type="checkbox" data-bug="'+id+'" value="'+(i+1)+'"'+(v.indexOf(i+1)>=0?' checked':'')+'> '+(i+1<10?' ':'')+(i+1)+'  '+esc(l)+'</label>'}).join('')+'</pre></div>'}};
+function res(i){return T.parts[i].items.map(function(id){return okItem(id)})}
+function done(i){return res(i).every(Boolean)}
+function puntaje(){var s=0,n=0;T.parts.forEach(function(p,i){var r=res(i),k=r.filter(Boolean).length;s+=p.pts*k/r.length;if(k===r.length)n++});return {s:Math.round(s*10)/10,n:n}}
+function resumen(){var p=puntaje();g('sc').textContent=p.s.toFixed(1);g('pb').style.width=(p.n/T.parts.length*100)+'%';g('pt').textContent=p.n+' de '+T.parts.length+' partes';g('win').classList.toggle('on',p.n===T.parts.length)}
+function pintaSteps(){g('steps').innerHTML=T.parts.map(function(m,i){return '<button class="st'+(i===cur?' on':'')+(done(i)?' done':'')+'" data-i="'+i+'">'+m.ico+' '+m.t+(done(i)?' ✅':'')+'<small>'+m.nm+'</small></button>'}).join('');[].forEach.call(g('steps').children,function(b){b.onclick=function(){cur=+b.dataset.i;todo()}})}
+function pintaMision(){var m=T.parts[cur];g('mis').innerHTML='<h2>'+m.ico+' '+m.t+' · '+m.nm+' <small style="font-weight:400;color:#5b6678">('+m.pts+' pts)</small></h2><p class="meta">'+m.meta+'</p>'}
+function marks(){T.parts[cur].items.forEach(function(id){var el=g('work').querySelector('[data-it="'+id+'"]');if(!el)return;var v=st.v[id],has=v!==undefined&&v!==''&&!(v instanceof Array&&!v.length);var ok=okItem(id);el.className='it'+(has?(ok?' ok':(EX[id].k==='txt'?'':' no')):'');el.querySelector('.mk').textContent=has?(ok?'✔':(EX[id].k==='txt'?'':'✖')):'';var c=g('work').querySelector('[data-cnt="'+id+'"]');if(c)c.textContent=String(v||'').trim().length+' / '+EX[id].min+' caracteres'});resumen();pintaSteps()}
+function ligar(){var w=g('work');
+ [].forEach.call(w.querySelectorAll('[data-id]'),function(e){e.oninput=function(){st.v[e.dataset.id]=e.value;save();marks()}});
+ [].forEach.call(w.querySelectorAll('[data-mcq]'),function(d){[].forEach.call(d.querySelectorAll('button'),function(b){b.onclick=function(){st.v[d.dataset.mcq]=+b.dataset.k;save();[].forEach.call(d.querySelectorAll('button'),function(x){x.classList.toggle('sel',x===b)});marks()}})});
+ [].forEach.call(w.querySelectorAll('[data-bug]'),function(c){c.onchange=function(){var id=c.dataset.bug,a=[];[].forEach.call(w.querySelectorAll('[data-bug="'+id+'"]'),function(x){if(x.checked)a.push(+x.value)});st.v[id]=a;save();marks()}});
+ if(T.parts[cur].bind)T.parts[cur].bind();marks()}
+function todo(){pintaSteps();pintaMision();g('work').innerHTML=T.parts[cur].html();ligar();resumen()}
+function dl(name,text,mime){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime||'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function fname(){return norm(st.nom).toUpperCase().replace(/ /g,'_')||'ALUMNO'}
+function reporte(){var p=puntaje(),L=[];L.push('REPORTE · '+T.title,'Alumno: '+st.nom,'Matrícula: '+st.mat,'Semilla personal: '+seed,'Puntaje automático: '+p.s+'/10','');
+ T.parts.forEach(function(m,i){L.push('['+(done(i)?'✔':' ')+'] '+m.t+' · '+m.nm)});L.push('','--- Resultados que reportó el alumno ---');
+ Object.keys(EX).forEach(function(id){if(EX[id].k!=='txt'&&EX[id].k!=='set')L.push(id+' = '+(st.v[id]===undefined?'':st.v[id])+'  '+(okItem(id)?'(correcto)':'(incorrecto)'))});
+ L.push('','--- Defensa escrita ---');Object.keys(EX).forEach(function(id){if(EX[id].k==='txt')L.push(EX[id].q+'\n> '+(st.v[id]||'(sin respuesta)')+'\n')});
+ var body=L.join('\n');L.push('Código de verificación: '+codeOf(st.nom+'|'+st.mat+'|'+seed+'|'+p.s));return L.join('\n')}
+function arranca(){var n=st.nom.trim(),m=st.mat.trim();if(n.length<5||m.length<3){g('app').style.display='none';g('seedmsg').textContent='Escribe tu nombre y tu matrícula para generar tu problema personal.';return}
+ var s=mkSeed(n,m);if(s!==seed){seed=s;EX=T.ex(seed)}g('seedmsg').innerHTML='✔ Tu semilla personal: <b>'+seed+'</b> (se genera sola; si te equivocaste en el nombre, cámbialo y el problema cambia).';g('app').style.display='block';todo()}
+g('nom').value=st.nom;g('mat').value=st.mat;
+g('nom').oninput=function(e){st.nom=e.target.value;save();arranca()};g('mat').oninput=function(e){st.mat=e.target.value;save();arranca()};
+var rs=0;g('rst').onclick=function(){if(!rs){rs=1;g('rst').textContent='¿Seguro? Se borra todo. Clic otra vez';setTimeout(function(){rs=0;g('rst').textContent='↺ Empezar de nuevo (otra persona en esta computadora)'},3000)}else{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+g('cd').textContent='⏳ Fecha de entrega: '+T.due;
+if(location.hash==='#docente'){g('doc').style.display='block';g('docout').innerHTML='<div class="grid2"><div><label class="f">Nombre</label><input type="text" id="dn"></div><div><label class="f">Matrícula</label><input type="text" id="dm"></div></div><div id="dres"></div>';var f=function(){var n=g('dn').value,m=g('dm').value;if(n.trim().length<5||m.trim().length<3){g('dres').innerHTML='';return}var s=mkSeed(n,m);g('dres').innerHTML='<p>Semilla: <b>'+s+'</b></p>'+T.docente(s)};g('dn').oninput=f;g('dm').oninput=f}
+arranca();
+</script></body></html>
