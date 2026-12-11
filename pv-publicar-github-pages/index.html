@@ -1,0 +1,151 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica: Publica tu proyecto en GitHub Pages</title>
+<style>
+*{box-sizing:border-box}:root{--navy:#1b2a4a;--gold:#e8a317;--bg:#f4f6fb;--line:#d9dfea;--ok:#157347;--bad:#b42318;--mut:#5b6678}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1f2937}
+header{background:var(--navy);color:#fff;padding:16px}.w{max-width:1000px;margin:auto}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;border-radius:99px;padding:2px 12px;font-size:.78rem}
+h1{margin:6px 0 2px;font-size:1.45rem}header p{margin:0;color:#cdd6ea}
+.top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}.pill{background:rgba(255,255,255,.12);border-radius:10px;padding:5px 12px;font-size:.9rem}
+.bar{flex:1;min-width:180px}.bar .t{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+main{max-width:1000px;margin:auto;padding:12px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.card h2{margin:0 0 2px;font-size:1.15rem;color:var(--navy)}.card h3{margin:10px 0 2px;font-size:1rem;color:var(--navy)}
+.meta{margin:0 0 8px;color:var(--mut)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.st{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;font:inherit;font-weight:600;color:#1f2937;text-align:left}.st small{display:block;font-weight:400;color:var(--mut);font-size:.72rem}.st.on{border-color:var(--navy);background:var(--navy);color:#fff}.st.on small{color:#cdd6ea}.st.done:not(.on){border-color:var(--ok)}
+ul.chk{list-style:none;padding:0;margin:8px 0}ul.chk li{padding:5px 10px;border-radius:8px;margin:3px 0;background:#f1f4fa;display:flex;gap:8px}ul.chk li.ok{background:#e4f5ea;color:#0f5132}ul.chk li b{width:1.3em;text-align:center}
+button.b{font:inherit;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:#1f2937}button.b.pri{background:var(--gold);border-color:var(--gold);color:var(--navy)}button.b.nv{background:var(--navy);border-color:var(--navy);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+input[type=text],textarea,select,input[type=number]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}textarea{min-height:80px}
+label.f{display:block;font-size:.88rem;color:var(--mut);margin:8px 0 2px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.it{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fafbfe}.it.ok{border-color:#2e8b57;background:#eaf7ef}.it.no{border-color:#e08a8a;background:#fdeeee}.it .q{font-weight:600}.it .mk{float:right;font-weight:700}
+.it input[type=text],.it input[type=number]{max-width:260px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.opts button{font:inherit;padding:6px 12px;border-radius:10px;border:2px solid #9aa8b8;background:#fff;cursor:pointer;text-align:left}.opts button.sel{background:#dbe7ff;border-color:#3b66c4}
+pre{background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:10px;overflow:auto;font-size:.82rem;line-height:1.5;white-space:pre-wrap}pre.cd label{display:block;cursor:pointer}pre.cd label:hover{background:#1e293b}
+code{background:#eef2ff;padding:1px 5px;border-radius:5px}.note{border-left:5px solid #2563eb;background:#eff6ff;padding:8px 12px;border-radius:8px;margin:10px 0}.warn{border-left-color:var(--gold);background:#fffbeb}
+.win{display:none;background:#e4f5ea;border:2px solid var(--ok);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600;color:#0f5132}.win.on{display:block}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}.toast.on{opacity:1}
+canvas{width:100%;max-width:640px;background:#fff;border:1px solid var(--line);border-radius:10px;display:block}
+table.t{border-collapse:collapse;font-size:.88rem;margin:6px 0}table.t td,table.t th{border:1px solid #c9d3df;padding:3px 9px}table.t th{background:#e9edf3}
+#doc{display:none}
+</style></head><body>
+<header><div class="w"><span class="tag">Programación Visual · BT_COMP_5 · Proyecto</span><h1>Práctica: Publica tu proyecto en GitHub Pages</h1><p>Sube tu página a internet, compruébalo y aprende a actualizarla</p>
+<div class="top"><div class="pill" id="cd"></div><div class="bar"><div class="t"><i id="pb"></i></div><small id="pt"></small></div><div class="pill">⭐ Puntaje estimado: <b id="sc">0.0</b>/10</div></div></div></header>
+<main>
+<div class="card"><b>Esta práctica es personal:</b> con tu nombre y matrícula se genera <b>tu código</b>; tu página publicada debe llevarlo para comprobar que es tuya. Necesitas tu archivo <code>index.html</code> (por ejemplo tu pantalla principal).
+<div class="grid2"><div><label class="f" for="nom">Apellidos y nombre</label><input type="text" id="nom" placeholder="GÓMEZ CONTRERAS ABRAHAM" autocomplete="off"></div><div><label class="f" for="mat">Matrícula (o número de lista)</label><input type="text" id="mat" placeholder="Ej. 2024123" autocomplete="off"></div></div>
+<div id="seedmsg" class="meta"></div></div>
+<div id="app" style="display:none"><div class="steps" id="steps"></div><div class="card" id="mis"></div><div class="win" id="win">🏆 ¡Práctica completa! Descarga tu reporte y entrégalo en la plataforma junto con tu archivo .py.</div><div id="work"></div>
+<p style="text-align:center"><button class="b" id="rst" style="font-size:.85rem">↺ Empezar de nuevo (otra persona en esta computadora)</button></p></div>
+<div class="card" id="doc"><h2>🔎 Panel del docente</h2><p class="meta">Escribe el nombre y matrícula de un alumno para ver los valores correctos y su código de verificación.</p><div id="docout"></div></div>
+</main><div class="toast" id="toast"></div>
+<script>
+var g=function(i){return document.getElementById(i)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function LCG(s){this.s=s>>>0}
+LCG.prototype.random=function(){this.s=(Math.imul(this.s,1664525)+1013904223)>>>0;return this.s/4294967296};
+LCG.prototype.randint=function(n){return Math.floor(this.random()*n)};
+function norm(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function mkSeed(n,m){var s=norm(n)+'|'+norm(m),h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return 10000+(h%90000)}
+function codeOf(t){var h=5381;for(var i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36).toUpperCase()}
+function toast(m){var t=g('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2400)}
+function myCode(){return 'PV'+codeOf(norm(st.nom)+'|'+norm(st.mat)+'|pages').slice(0,6)}
+function myCode2(){return 'V2'+codeOf(norm(st.nom)+'|'+norm(st.mat)+'|upd').slice(0,5)}
+function parseUrl(u){var m=/^https:\/\/([a-z0-9][a-z0-9-]*)\.github\.io\/([A-Za-z0-9._-]+)\/?$/.exec(String(u||'').trim());return m?{user:m[1],repo:m[2]}:null}
+function snippet(){return '<meta name="alumno" content="'+myCode()+'">'}
+function starter(){return '<!DOCTYPE html>\n<html lang="es">\n<head>\n  <meta charset="UTF-8">\n  '+snippet()+'\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mi proyecto · '+st.nom.trim()+'</title>\n  <style>\n    body{font-family:system-ui,Arial,sans-serif;margin:0;background:#eef2ff;color:#1f2937}\n    header{background:#1b2a4a;color:#fff;padding:24px;text-align:center}\n    main{max-width:720px;margin:24px auto;padding:0 16px}\n    footer{text-align:center;color:#5b6678;padding:20px}\n  </style>\n</head>\n<body>\n  <header><h1>Mi proyecto de Programación Visual</h1></header>\n  <main>\n    <p>Esta es mi página publicada en GitHub Pages. Aquí irá mi pantalla principal.</p>\n  </main>\n  <footer>Publicado por '+st.nom.trim()+' · '+myCode()+'</footer>\n</body>\n</html>\n'}
+function vf(){return st.v.vf||{}}
+function vrow(id,txt){return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+txt+'</div></div>'}
+var QZ=[
+{q:'¿Qué hace GitHub Pages?',o:['Compila programas en Python','Publica en internet las páginas web (HTML, CSS, JS) de tu repositorio','Guarda tus contraseñas'],a:1},
+{q:'¿Por qué el archivo principal debe llamarse <code>index.html</code>?',o:['Porque es el nombre que el servidor abre por defecto cuando alguien entra a la dirección de tu sitio','Porque GitHub no acepta otros nombres de archivo','Porque así se ve más bonito'],a:0},
+{q:'Cambiaste tu página en tu computadora pero en internet sigue igual. ¿Qué falta?',o:['Reiniciar la computadora','Subir el archivo actualizado al repositorio (commit) y esperar 1–2 minutos a que Pages se actualice','Cambiar el nombre del repositorio'],a:1},
+{q:'Para que cualquiera pueda ver tu página con la cuenta gratuita, el repositorio debe ser…',o:['Privado','Público','Da igual'],a:1},
+{q:'En tu página las imágenes se ven en tu computadora pero no en internet. La causa más común es…',o:['Usar rutas de tu computadora (como C:\\Users\\…) en lugar de rutas relativas dentro del repositorio (como <code>img/logo.png</code>)','Que GitHub bloquea las imágenes','Que el navegador es viejo'],a:0}];
+var T={title:'Publica tu proyecto en GitHub Pages',due:'viernes 18 dic 2026 (ajustable)',
+ex:function(seed){var E={snip:{k:'fn',fn:function(v){return +v===1}},
+ s1:{k:'fn',fn:function(v){return +v===1}},s2:{k:'fn',fn:function(v){return +v===1}},s3:{k:'fn',fn:function(v){return +v===1}},s4:{k:'fn',fn:function(v){return +v===1}},s5:{k:'fn',fn:function(v){return +v===1}},
+ url:{k:'fn',fn:function(v){return !!parseUrl(v)}},v_load:{k:'fn',fn:function(v){return +v===1}},v_code:{k:'fn',fn:function(v){return +v===1}},v_title:{k:'fn',fn:function(v){return +v===1}},v_view:{k:'fn',fn:function(v){return +v===1}},v_rel:{k:'fn',fn:function(v){return +v===1}},
+ upd:{k:'fn',fn:function(v){return +v===1}},updq:{k:'mcq',exp:1},
+ who:{k:'fn',fn:function(v){var p=parseUrl(st.v.url);return !!p&&norm(v)===norm(p.user)}},repo:{k:'fn',fn:function(v){var p=parseUrl(st.v.url);return !!p&&norm(v)===norm(p.repo)}}};
+ QZ.forEach(function(q,i){E['z'+i]={k:'mcq',exp:q.a}});return E},
+parts:[
+{ico:'🧰',t:'Parte 1',nm:'Prepara tu página',pts:1,items:['snip'],meta:'Tu página llevará una «marca» con tu código personal. Así sabremos que la publicaste tú.',
+ html:function(){return '<div class="card"><p>Tu código personal: <b style="font-size:1.3rem;letter-spacing:2px">'+myCode()+'</b></p><p>Usa tu <code>index.html</code> (por ejemplo el de tu pantalla principal o tu login). Si no tienes uno listo, descarga la plantilla.</p><p><b>Pega esta línea dentro del <code>&lt;head&gt;</code> de tu archivo:</b></p><pre>'+esc(snippet())+'</pre><div class="btns"><button class="b pri" id="cps">📋 Copiar la línea</button><button class="b nv" id="dls">⬇ Descargar plantilla index.html con mi código</button></div><div class="note warn"><b>Importante:</b> el archivo debe llamarse exactamente <code>index.html</code> (todo en minúsculas) y tus imágenes deben ir en una carpeta junto a él, con rutas como <code>img/logo.png</code>.</div></div>'+
+  '<div class="it" data-it="snip"><span class="mk"></span><div class="q">Cuando hayas pegado la línea (o descargado la plantilla) se marcará solo.</div></div>'},
+ bind:function(){g('cps').onclick=function(){var t=snippet(),f=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(f);else f();st.v.snip=1;save();toast('Línea copiada');marks()};
+  g('dls').onclick=function(){dl('index.html',starter(),'text/html;charset=utf-8');st.v.snip=1;save();marks()}}},
+{ico:'🪜',t:'Parte 2',nm:'Pasos en GitHub',pts:1,items:['s1','s2','s3','s4','s5'],meta:'Sigue los pasos en otra pestaña de tu navegador y marca cada uno cuando lo termines.',
+ html:function(){var S=[['s1','Crea tu cuenta en <b>github.com</b> (Sign up). Usa un nombre de usuario sencillo, en minúsculas y sin acentos; será parte de tu dirección.'],['s2','Crea un repositorio nuevo: botón verde <b>New</b> → nombre <code>pv-proyecto</code> (o el que quieras, sin espacios) → marca <b>Public</b> → <b>Create repository</b>.'],['s3','En tu repositorio pulsa <b>Add file → Upload files</b>, arrastra tu <code>index.html</code> (y tu carpeta de imágenes si tienes) y pulsa <b>Commit changes</b>.'],['s4','Ve a <b>Settings → Pages</b>. En «Build and deployment» elige <b>Deploy from a branch</b>, rama <b>main</b>, carpeta <b>/ (root)</b> y pulsa <b>Save</b>.'],['s5','Espera 1–2 minutos y recarga la página de Settings → Pages: aparecerá <b>«Your site is live at …»</b> con tu dirección. Cópiala.']];
+  return '<div class="card"><p class="meta">Tu dirección tendrá esta forma: <code>https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/</code></p>'+S.map(function(x,i){return '<div class="it" data-it="'+x[0]+'"><span class="mk"></span><div class="q">Paso '+(i+1)+'. '+x[1]+'</div><button class="b sm" data-tog="'+x[0]+'">'+(+st.v[x[0]]===1?'✔ Hecho':'Ya lo hice')+'</button></div>'}).join('')+'</div>'},
+ bind:function(){[].forEach.call(g('work').querySelectorAll('[data-tog]'),function(b){b.onclick=function(){var id=b.dataset.tog;st.v[id]=+st.v[id]===1?0:1;save();b.textContent=+st.v[id]===1?'✔ Hecho':'Ya lo hice';marks()}})}},
+{ico:'🌐',t:'Parte 3',nm:'Publica y verifica',pts:4,items:['url','v_load','v_code','v_title','v_view','v_rel','who','repo'],meta:'Pega tu dirección y la página revisará que tu sitio esté realmente publicado y sea tuyo.',
+ html:function(){var u=st.v.url||'';return '<div class="card"><label class="f">Tu dirección de GitHub Pages</label><input type="text" id="urlin" value="'+esc(u)+'" placeholder="https://tu-usuario.github.io/pv-proyecto/" autocomplete="off"><div class="btns"><button class="b pri" id="vb">🔎 Verificar mi página</button></div><div id="vmsg" class="meta"></div></div>'+
+  vrow('url','La dirección tiene el formato correcto (<code>https://usuario.github.io/repositorio/</code>)')+vrow('v_load','La página <b>carga</b> en internet (no da error 404)')+vrow('v_code','Contiene <b>tu código personal</b> '+myCode()+' (es tu página)')+vrow('v_title','Tiene un <code>&lt;title&gt;</code> propio (no «Document» ni vacío)')+vrow('v_view','Es adaptable a celular (<code>meta viewport</code>)')+vrow('v_rel','No usa rutas de tu computadora (<code>C:\\…</code> o <code>file:///</code>)')+
+  '<h3>Entiende tu dirección</h3>'+'<div class="it" data-it="who"><span class="mk"></span><div class="q">En tu dirección, ¿cuál es tu <b>nombre de usuario</b> de GitHub?</div><input type="text" data-id="who" value="'+esc(st.v.who||'')+'" placeholder="usuario"></div>'+'<div class="it" data-it="repo"><span class="mk"></span><div class="q">¿Cuál es el <b>nombre del repositorio</b>?</div><input type="text" data-id="repo" value="'+esc(st.v.repo||'')+'" placeholder="repositorio"></div>'+
+  '<div id="prev"></div>'},
+ bind:function(){var inp=g('urlin');inp.oninput=function(){st.v.url=inp.value.trim();save();marks()};g('vb').onclick=function(){verifica(1)}}},
+{ico:'🔄',t:'Parte 4',nm:'Actualiza tu sitio',pts:2,items:['updq','upd'],meta:'Un sitio vivo se actualiza. Haz un cambio, súbelo y comprueba que se vea en internet.',
+ html:function(){var c2=myCode2();return '<div class="card"><p>Tu código de actualización: <b style="font-size:1.2rem;letter-spacing:2px">'+c2+'</b></p><p>1) En tu <code>index.html</code> agrega este comentario antes de <code>&lt;/body&gt;</code>:</p><pre>'+esc('<!-- ACTUALIZADO '+c2+' -->')+'</pre><p>2) En GitHub abre <code>index.html</code> → ícono del lápiz (<b>Edit</b>) → pega el comentario → <b>Commit changes</b>. (O sube el archivo nuevo con <b>Upload files</b>; GitHub lo reemplaza.)</p><p>3) Espera 1–2 minutos y pulsa verificar.</p><div class="btns"><button class="b pri" id="vb2">🔎 Verificar actualización</button></div><div id="vmsg" class="meta"></div></div>'+
+  C.mcq('updq','Cuando guardas un cambio en GitHub (Commit changes), ¿qué ocurre con tu sitio?',['Nada; hay que borrar el repositorio y crear otro','GitHub Pages lo vuelve a publicar solo, en 1–2 minutos','Se publica al instante y no hay que esperar nunca'])+vrow('upd','Tu página publicada contiene el código de actualización '+c2)},
+ bind:function(){g('vb2').onclick=function(){verifica(2)}}},
+{ico:'🧠',t:'Parte 5',nm:'Comprueba lo que aprendiste',pts:2,items:['z0','z1','z2','z3','z4'],meta:'Cinco preguntas sobre lo que acabas de hacer.',
+ html:function(){return QZ.map(function(q,i){return C.mcq('z'+i,(i+1)+'. '+q.q,q.o)}).join('')+'<div class="card"><button class="b pri" id="rep">⬇ Descargar mi constancia (.txt)</button><p class="meta">Entrega en la plataforma: la constancia y la <b>dirección de tu página</b> (puedes pegarla en el comentario de la entrega).</p></div>'},
+ bind:function(){g('rep').onclick=function(){dl('constancia_pages_'+fname()+'.txt',reporte()+'\n\nMi página: '+(st.v.url||'')+'\nCódigo: '+myCode()+'\nCódigo de actualización: '+myCode2());toast('Constancia descargada')}}}],
+docente:function(s){return '<p>Abre la página del alumno y busca en el código fuente su <code>meta name="alumno"</code>. El código depende de nombre y matrícula tal como se escriben (sin acentos ni mayúsculas).</p>'}};
+function verifica(n){var u=(st.v.url||'').trim(),m=g('vmsg');if(!parseUrl(u)){m.textContent='⚠ Escribe tu dirección completa, por ejemplo https://usuario.github.io/pv-proyecto/ (en la Parte 3).';return}
+ m.textContent='Buscando tu página…';var fin=u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now();
+ fetch(fin,{cache:'no-store'}).then(function(r){if(!r.ok){var e=new Error('http');e.st=r.status;throw e}return r.text()}).then(function(t){
+  var lo=t.toLowerCase(),tm=/<title[^>]*>([^<]*)<\/title>/i.exec(t);
+  st.v.v_load=1;st.v.v_code=t.indexOf(myCode())>=0?1:0;st.v.v_title=(tm&&tm[1].trim().length>2&&!/^document$/i.test(tm[1].trim()))?1:0;st.v.v_view=/<meta[^>]+name=["']viewport["']/i.test(t)?1:0;st.v.v_rel=(/file:\/\/\//i.test(t)||/(src|href)=["'][A-Za-z]:[\\\/]/i.test(t))?0:1;
+  if(n===2)st.v.upd=t.indexOf(myCode2())>=0?1:0;
+  save();var ok=st.v.v_code;m.innerHTML=ok?'✔ Encontré tu página y es tuya.'+(n===2?(st.v.upd?' ✔ La actualización ya está publicada.':' ⚠ Aún no veo tu código de actualización: espera 1–2 minutos y vuelve a verificar.'):''):'⚠ Tu página carga, pero no encuentro tu código <b>'+myCode()+'</b>. Revisa que pegaste la línea <code>meta</code> en el <code>head</code> y que subiste ese archivo.';
+  if(n===1&&g('prev'))g('prev').innerHTML='<div class="card"><b>Vista previa de tu sitio publicado</b><iframe src="'+esc(u)+'" style="width:100%;height:380px;border:1px solid #d9dfea;border-radius:10px;margin-top:6px" loading="lazy"></iframe></div>';marks()}).catch(function(e){
+  st.v.v_load=0;if(n===2)st.v.upd=0;save();m.innerHTML=e&&e.st===404?'✖ GitHub respondió <b>404</b>: revisa que Pages esté activado (Settings → Pages), que el archivo se llame <code>index.html</code> y espera 1–2 minutos.':'✖ No pude abrir esa dirección. Revisa que esté bien escrita y que el repositorio sea <b>público</b>.';marks()})}
+
+/* ===== núcleo ===== */
+var KEY='pv_pages_v1',st={nom:'',mat:'',v:{},fl:{}},seed=0,EX={},cur=0;
+try{var sv=localStorage.getItem(KEY);if(sv)st=Object.assign(st,JSON.parse(sv))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function num(x){return parseFloat(String(x).replace(',','.'))}
+function okItem(id){var e=EX[id],v=st.v[id];if(!e||v===undefined||v==='')return false;
+ if(e.k==='num'){var x=num(v);return isFinite(x)&&Math.abs(x-e.exp)<=e.tol}
+ if(e.k==='str')return norm(v).replace(/ /g,'')===String(e.exp).replace(/ /g,'');
+ if(e.k==='mcq')return +v===e.exp;
+ if(e.k==='set'){var a=(v||[]).slice().sort().join(),b=e.exp.slice().sort().join();return a===b}
+ if(e.k==='txt')return String(v).trim().length>=e.min;
+ if(e.k==='fn')return !!e.fn(v);return false}
+var C={
+ num:function(id,q,ph){var v=st.v[id]===undefined?'':st.v[id];return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><input type="text" inputmode="decimal" data-id="'+id+'" value="'+esc(v)+'" placeholder="'+(ph||'tu respuesta')+'"></div>'},
+ str:function(id,q,ph){var v=st.v[id]===undefined?'':st.v[id];return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><input type="text" data-id="'+id+'" value="'+esc(v)+'" placeholder="'+(ph||'')+'" style="max-width:520px"></div>'},
+ txt:function(id,q,min){var v=st.v[id]||'';return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><textarea data-id="'+id+'" placeholder="Escribe con tus propias palabras (mínimo '+min+' caracteres)">'+esc(v)+'</textarea><small class="meta" data-cnt="'+id+'"></small></div>'},
+ mcq:function(id,q,opts){return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">'+q+'</div><div class="opts" data-mcq="'+id+'">'+opts.map(function(o,i){return '<button data-k="'+i+'" class="'+(st.v[id]!==undefined&&+st.v[id]===i?'sel':'')+'">'+o+'</button>'}).join('')+'</div></div>'},
+ bugs:function(id,lines){var v=st.v[id]||[];return '<div class="it" data-it="'+id+'"><span class="mk"></span><div class="q">Marca las líneas que contienen un error conceptual (hay exactamente 3):</div><pre class="cd">'+lines.map(function(l,i){return '<label><input type="checkbox" data-bug="'+id+'" value="'+(i+1)+'"'+(v.indexOf(i+1)>=0?' checked':'')+'> '+(i+1<10?' ':'')+(i+1)+'  '+esc(l)+'</label>'}).join('')+'</pre></div>'}};
+function res(i){return T.parts[i].items.map(function(id){return okItem(id)})}
+function done(i){return res(i).every(Boolean)}
+function puntaje(){var s=0,n=0;T.parts.forEach(function(p,i){var r=res(i),k=r.filter(Boolean).length;s+=p.pts*k/r.length;if(k===r.length)n++});return {s:Math.round(s*10)/10,n:n}}
+function resumen(){var p=puntaje();g('sc').textContent=p.s.toFixed(1);g('pb').style.width=(p.n/T.parts.length*100)+'%';g('pt').textContent=p.n+' de '+T.parts.length+' partes';g('win').classList.toggle('on',p.n===T.parts.length)}
+function pintaSteps(){g('steps').innerHTML=T.parts.map(function(m,i){return '<button class="st'+(i===cur?' on':'')+(done(i)?' done':'')+'" data-i="'+i+'">'+m.ico+' '+m.t+(done(i)?' ✅':'')+'<small>'+m.nm+'</small></button>'}).join('');[].forEach.call(g('steps').children,function(b){b.onclick=function(){cur=+b.dataset.i;todo()}})}
+function pintaMision(){var m=T.parts[cur];g('mis').innerHTML='<h2>'+m.ico+' '+m.t+' · '+m.nm+' <small style="font-weight:400;color:#5b6678">('+m.pts+' pts)</small></h2><p class="meta">'+m.meta+'</p>'}
+function marks(){T.parts[cur].items.forEach(function(id){var el=g('work').querySelector('[data-it="'+id+'"]');if(!el)return;var v=st.v[id],has=v!==undefined&&v!==''&&!(v instanceof Array&&!v.length);var ok=okItem(id);el.className='it'+(has?(ok?' ok':(EX[id].k==='txt'?'':' no')):'');el.querySelector('.mk').textContent=has?(ok?'✔':(EX[id].k==='txt'?'':'✖')):'';var c=g('work').querySelector('[data-cnt="'+id+'"]');if(c)c.textContent=String(v||'').trim().length+' / '+EX[id].min+' caracteres'});resumen();pintaSteps()}
+function ligar(){var w=g('work');
+ [].forEach.call(w.querySelectorAll('[data-id]'),function(e){e.oninput=function(){st.v[e.dataset.id]=e.value;save();marks()}});
+ [].forEach.call(w.querySelectorAll('[data-mcq]'),function(d){[].forEach.call(d.querySelectorAll('button'),function(b){b.onclick=function(){st.v[d.dataset.mcq]=+b.dataset.k;save();[].forEach.call(d.querySelectorAll('button'),function(x){x.classList.toggle('sel',x===b)});marks()}})});
+ [].forEach.call(w.querySelectorAll('[data-bug]'),function(c){c.onchange=function(){var id=c.dataset.bug,a=[];[].forEach.call(w.querySelectorAll('[data-bug="'+id+'"]'),function(x){if(x.checked)a.push(+x.value)});st.v[id]=a;save();marks()}});
+ if(T.parts[cur].bind)T.parts[cur].bind();marks()}
+function todo(){pintaSteps();pintaMision();g('work').innerHTML=T.parts[cur].html();ligar();resumen()}
+function dl(name,text,mime){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime||'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function fname(){return norm(st.nom).toUpperCase().replace(/ /g,'_')||'ALUMNO'}
+function reporte(){var p=puntaje(),L=[];L.push('REPORTE · '+T.title,'Alumno: '+st.nom,'Matrícula: '+st.mat,'Semilla personal: '+seed,'Puntaje automático: '+p.s+'/10','');
+ T.parts.forEach(function(m,i){L.push('['+(done(i)?'✔':' ')+'] '+m.t+' · '+m.nm)});L.push('','--- Resultados que reportó el alumno ---');
+ Object.keys(EX).forEach(function(id){if(EX[id].k!=='txt'&&EX[id].k!=='set')L.push(id+' = '+(st.v[id]===undefined?'':st.v[id])+'  '+(okItem(id)?'(correcto)':'(incorrecto)'))});
+ L.push('','--- Defensa escrita ---');Object.keys(EX).forEach(function(id){if(EX[id].k==='txt')L.push(EX[id].q+'\n> '+(st.v[id]||'(sin respuesta)')+'\n')});
+ var body=L.join('\n');L.push('Código de verificación: '+codeOf(st.nom+'|'+st.mat+'|'+seed+'|'+p.s));return L.join('\n')}
+function arranca(){var n=st.nom.trim(),m=st.mat.trim();if(n.length<5||m.length<3){g('app').style.display='none';g('seedmsg').textContent='Escribe tu nombre y tu matrícula para generar tu problema personal.';return}
+ var s=mkSeed(n,m);if(s!==seed){seed=s;EX=T.ex(seed)}g('seedmsg').innerHTML='✔ Tu semilla personal: <b>'+seed+'</b> (se genera sola; si te equivocaste en el nombre, cámbialo y el problema cambia).';g('app').style.display='block';todo()}
+g('nom').value=st.nom;g('mat').value=st.mat;
+g('nom').oninput=function(e){st.nom=e.target.value;save();arranca()};g('mat').oninput=function(e){st.mat=e.target.value;save();arranca()};
+var rs=0;g('rst').onclick=function(){if(!rs){rs=1;g('rst').textContent='¿Seguro? Se borra todo. Clic otra vez';setTimeout(function(){rs=0;g('rst').textContent='↺ Empezar de nuevo (otra persona en esta computadora)'},3000)}else{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+g('cd').textContent='⏳ Fecha de entrega: '+T.due;
+if(location.hash==='#docente'){g('doc').style.display='block';g('docout').innerHTML='<div class="grid2"><div><label class="f">Nombre</label><input type="text" id="dn"></div><div><label class="f">Matrícula</label><input type="text" id="dm"></div></div><div id="dres"></div>';var f=function(){var n=g('dn').value,m=g('dm').value;if(n.trim().length<5||m.trim().length<3){g('dres').innerHTML='';return}var s=mkSeed(n,m);g('dres').innerHTML='<p>Semilla: <b>'+s+'</b></p>'+T.docente(s)};g('dn').oninput=f;g('dm').oninput=f}
+arranca();
+</script></body></html>
