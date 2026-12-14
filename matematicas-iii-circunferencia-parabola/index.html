@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matemáticas III: Circunferencia (casos especiales) y parábola</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif;background:#f4f6fb;color:#1f2937}
+header{background:linear-gradient(135deg,#1b2a4a,#2457d6 65%,#e8a317);color:#fff;padding:22px 16px 18px}
+.w{max-width:920px;margin:auto}
+.tag{display:inline-block;background:#e8a317;color:#1b2a4a;font-weight:800;border-radius:99px;padding:2px 12px;font-size:.8rem}
+h1{margin:8px 0 4px;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2}header p{margin:2px 0;color:#dbe4f3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:rgba(255,255,255,.16);border-radius:20px;padding:4px 12px;font-size:.9rem}
+main{max-width:920px;margin:auto;padding:8px 16px 40px}
+.card{background:#fff;border:1px solid #d9dfea;border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h2{margin:0 0 8px;color:#1b2a4a;font-size:1.2rem}
+.aviso{background:#fff8e6;border:2px solid #e8a317}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid #d9dfea;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef1f8}
+.f{background:#eef2ff;border:2px solid #c7d2fe;border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:700;text-align:center;font-size:1.1rem}
+code{background:#eef1f8;border-radius:4px;padding:0 4px}
+.ok{color:#157347;font-weight:700}.no{color:#b42318;font-weight:700}
+.q{margin:10px 0}.q p{margin:0 0 4px;font-weight:700}.q button{font:inherit;margin:3px 6px 3px 0;padding:6px 12px;border-radius:10px;border:2px solid #9aa8b8;background:#fff;cursor:pointer}
+.q button.ok{background:#d6f3e0;border-color:#157347}.q button.no{background:#ffd9dd;border-color:#b42318}
+ul.ck{list-style:none;padding:0}ul.ck li{padding:6px 10px;margin:4px 0;background:#f1f4fa;border-radius:8px}
+ul.ck label{display:flex;gap:8px;cursor:pointer}ul.ck input{width:20px;height:20px;flex:none}
+.foot{color:#5b6678;font-size:.85rem;text-align:center;margin-top:18px}
+</style></head><body>
+<header><div class="w"><span class="tag">Matemáticas III · Semana 14 al 18 de diciembre</span><h1>⭕ Circunferencia: casos especiales · Introducción a la parábola</h1><p>Libro de texto: hasta la página 97 · Tarea: 103 a 111 · Parábola: 118 a 143</p><div class="chips"><span class="chip">📖 Hasta la pág. 97</span><span class="chip">🏠 Tarea: 103 a 111</span><span class="chip">➰ Parábola: 118 a 143</span><span class="chip">📤 Evidencia: PDF con fotos</span></div></div></header>
+<main>
+<div class="card aviso"><h2>📌 Aviso: páginas del libro</h2>
+<table><tr><th>Sesión</th><th>Tema</th><th>Páginas</th></tr>
+<tr><td>Martes 15</td><td>Casos especiales de la circunferencia y cierre del tema</td><td>Concluir en clase <b>hasta la página 97</b></td></tr>
+<tr><td>Tarea</td><td>Ejercicios de la circunferencia</td><td><b>103 a 111</b></td></tr>
+<tr><td>Miércoles 16</td><td>Introducción a la parábola: definición y elementos</td><td>Inicio del tema, <b>páginas 118 a 143</b> (esta semana: temas introductorios)</td></tr></table>
+<p>Grupos: Turismo (BT_TUR_3) y Comunicación (BT_COMN_3).</p></div>
+<div class="card"><h2>⭕ Casos especiales de la circunferencia</h2>
+<p>Al pasar la ecuación general <code>x² + y² + Dx + Ey + F = 0</code> a la forma ordinaria <code>(x − h)² + (y − k)² = r²</code> (completando el trinomio cuadrado perfecto), revisa el valor de <b>r²</b>:</p>
+<table><tr><th>Si…</th><th>La ecuación representa…</th></tr><tr><td>r² &gt; 0</td><td>una <b>circunferencia</b> con centro (h, k) y radio r</td></tr><tr><td>r² = 0</td><td>un <b>punto</b>: el centro (h, k)</td></tr><tr><td>r² &lt; 0</td><td><b>ningún lugar geométrico</b> (no hay gráfica)</td></tr></table>
+<p><b>Atajo:</b> centro (−D/2, −E/2) y r² = (D² + E² − 4F) / 4.</p>
+<p><b>Ejemplo:</b> x² + y² − 4x + 6y + 13 = 0 → (x − 2)² + (y + 3)² = 0 → es solo el <b>punto (2, −3)</b>.</p></div>
+<div class="card"><h2>➰ La parábola (introducción)</h2>
+<p>Una <b>parábola</b> es el conjunto de puntos del plano que están a la <b>misma distancia</b> de un punto fijo llamado <b>foco</b> y de una recta fija llamada <b>directriz</b>.</p>
+<table><tr><th>Elemento</th><th>Qué es</th></tr><tr><td>Vértice (V)</td><td>Punto de la parábola más cercano a la directriz; está a la mitad entre el foco y la directriz.</td></tr><tr><td>Foco (F)</td><td>Punto fijo; está a una distancia <b>p</b> del vértice.</td></tr><tr><td>Directriz</td><td>Recta fija, a distancia p del vértice del lado opuesto al foco.</td></tr><tr><td>Eje</td><td>Recta que pasa por el foco y el vértice; es eje de simetría.</td></tr><tr><td>Lado recto</td><td>Cuerda que pasa por el foco, perpendicular al eje; mide <b>|4p|</b>.</td></tr></table>
+<div class="f">Vértice en el origen: y² = 4px (horizontal) · x² = 4py (vertical)</div></div>
+<div class="card"><h2>🎮 Comprueba que entendiste</h2><div class="q" data-a="2" data-x="r² no puede ser negativo."><p>1. Si al completar trinomios obtienes (x − 1)² + (y − 4)² = −9, la ecuación representa…</p><button>una circunferencia de radio 3</button><button>un punto</button><button>ningún lugar geométrico</button><div class="r"></div></div><div class="q" data-a="0" data-x="(x + 1)² + (y − 4)² = 0"><p>2. x² + y² + 2x − 8y + 17 = 0 representa…</p><button>el punto (−1, 4)</button><button>una circunferencia de radio 17</button><button>nada</button><div class="r"></div></div><div class="q" data-a="1" data-x=""><p>3. En una parábola, cada punto está a la misma distancia de…</p><button>el centro y el radio</button><button>el foco y la directriz</button><button>los dos focos</button><div class="r"></div></div><div class="q" data-a="1" data-x="4p = 8 → p = 2; el foco está en (2, 0)."><p>4. En y² = 8x, el valor de p es…</p><button>8</button><button>2</button><button>4</button><div class="r"></div></div><div class="q" data-a="0" data-x="|4p| = 12"><p>5. El lado recto de x² = 12y mide…</p><button>12</button><button>3</button><button>6</button><div class="r"></div></div></div>
+<div class="card aviso"><h2>📤 Entrega de evidencia</h2>
+<p>Toma <b>fotos claras</b> de la tarea (páginas <b>103 a 111</b>) resuelta, júntalas en un solo <b>PDF</b> y súbelo a esta actividad con el nombre:</p>
+<div class="f">Circunferencia_APELLIDO_NOMBRE.pdf</div>
+<p>Puedes crear el PDF con la app de escáner del celular (Google Drive › Escanear, Microsoft Lens) o pegando las fotos en Word y usando <b>Archivo › Guardar como › PDF</b>.</p><ul class="ck"><li><label><input type="checkbox"><span>Concluí las actividades hasta la página 97</span></label></li><li><label><input type="checkbox"><span>Resolví la tarea de las páginas 103 a 111</span></label></li><li><label><input type="checkbox"><span>Escribí el procedimiento completo (no solo el resultado)</span></label></li><li><label><input type="checkbox"><span>Las fotos se leen bien y están en orden</span></label></li><li><label><input type="checkbox"><span>Subí Circunferencia_APELLIDO_NOMBRE.pdf</span></label></li></ul></div>
+<p class="foot">Prof. Abraham Gómez Contreras · CECUM</p>
+</main>
+<script>
+document.querySelectorAll('.q').forEach(function(q){var a=+q.dataset.a;q.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){q.querySelectorAll('button').forEach(function(x){x.className=''});b.className=(i===a?'ok':'no');q.querySelector('.r').innerHTML=i===a?'<span class="ok">✔ ¡Correcto! '+(q.dataset.x||'')+'</span>':'<span class="no">✖ Revisa tus notas e inténtalo otra vez</span>'}})});
+document.querySelectorAll('ul.ck input').forEach(function(c,i){var k=location.pathname+'#ck'+i;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}c.onchange=function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}}});
+</script>
+</body></html>

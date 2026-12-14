@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller 3.3 y 3.4: Prototipos, usabilidad y pruebas de Edu-Share</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif;background:#f4f6fb;color:#1f2937}
+header{background:linear-gradient(135deg,#1b2a4a,#2457d6 65%,#e8a317);color:#fff;padding:22px 16px 18px}
+.w{max-width:920px;margin:auto}
+.tag{display:inline-block;background:#e8a317;color:#1b2a4a;font-weight:800;border-radius:99px;padding:2px 12px;font-size:.8rem}
+h1{margin:8px 0 4px;font-size:clamp(1.4rem,4vw,2rem);line-height:1.2}header p{margin:2px 0;color:#dbe4f3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:rgba(255,255,255,.16);border-radius:20px;padding:4px 12px;font-size:.9rem}
+main{max-width:920px;margin:auto;padding:8px 16px 40px}
+.card{background:#fff;border:1px solid #d9dfea;border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h2{margin:0 0 8px;color:#1b2a4a;font-size:1.2rem}
+.aviso{background:#fff8e6;border:2px solid #e8a317}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid #d9dfea;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef1f8}
+.f{background:#eef2ff;border:2px solid #c7d2fe;border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:700;text-align:center;font-size:1.1rem}
+code{background:#eef1f8;border-radius:4px;padding:0 4px}
+.ok{color:#157347;font-weight:700}.no{color:#b42318;font-weight:700}
+.q{margin:10px 0}.q p{margin:0 0 4px;font-weight:700}.q button{font:inherit;margin:3px 6px 3px 0;padding:6px 12px;border-radius:10px;border:2px solid #9aa8b8;background:#fff;cursor:pointer}
+.q button.ok{background:#d6f3e0;border-color:#157347}.q button.no{background:#ffd9dd;border-color:#b42318}
+ul.ck{list-style:none;padding:0}ul.ck li{padding:6px 10px;margin:4px 0;background:#f1f4fa;border-radius:8px}
+ul.ck label{display:flex;gap:8px;cursor:pointer}ul.ck input{width:20px;height:20px;flex:none}
+.foot{color:#5b6678;font-size:.85rem;text-align:center;margin-top:18px}
+</style></head><body>
+<header><div class="w"><span class="tag">Análisis y Diseño de Sistemas · BT_COMP_5 · Semana 14 al 18 de diciembre</span><h1>🧪 Taller 3.3 y 3.4: Prototipos, usabilidad y pruebas de Edu-Share</h1><p>Unidad 3. Diseño, pruebas y documentación del sistema</p><div class="chips"><span class="chip">🖼️ Prototipos en draw.io o Figma</span><span class="chip">📊 Casos de prueba en Excel</span><span class="chip">📘 Documento en Word</span><span class="chip">📤 Evidencia: .pdf, .xlsx y .docx</span></div></div></header>
+<main>
+<div class="card aviso"><h2>📌 Esta semana</h2>
+<table><tr><th>Sesión</th><th>Punto</th><th>Producto</th></tr>
+<tr><td>Miércoles 16</td><td><b>3.3 Diseño de interfaces:</b> prototipos y evaluación de usabilidad</td><td>Prototipos de las pantallas <b>Publicar</b> y <b>Catálogo</b> de Edu-Share + evaluación con heurísticas</td></tr>
+<tr><td>Jueves 17</td><td><b>3.4 Pruebas y validación</b></td><td>Tabla de <b>casos de prueba</b> del formulario y del catálogo</td></tr></table>
+<p><small>El viernes 18 no hay clase por la posada de fin de año.</small></p></div>
+<div class="card"><h2>3.3 · Prototipos de pantallas (miércoles)</h2>
+<ol><li>Dibuja primero en papel un <b>boceto de baja fidelidad</b> de las pantallas <b>Publicar artículo</b> y <b>Catálogo</b> (cajas, textos y botones).</li>
+<li>Pásalo a <b>alta fidelidad</b> en <b>draw.io</b> (app.diagrams.net, plantilla <i>Wireframes</i>) o en <b>Figma</b>: usa los mismos campos que el programa de Programación Visual (título, categoría, tipo donación/intercambio, descripción, botón Publicar; tabla del catálogo y filtros).</li>
+<li>Exporta tus dos pantallas a <b>PDF</b> (draw.io: <i>Archivo › Exportar como › PDF</i>; Figma: <i>Export › PDF</i>).</li>
+<li>Intercambia tu prototipo con otro equipo y evalúenlo con las <b>10 heurísticas de Nielsen</b>; anoten el problema encontrado y la mejora propuesta.</li></ol>
+<table><tr><th>#</th><th>Heurística</th><th>Pregunta guía</th></tr>
+<tr><td>1</td><td>Visibilidad del estado</td><td>¿El usuario sabe si su artículo se publicó?</td></tr>
+<tr><td>2</td><td>Lenguaje del usuario</td><td>¿Los textos usan palabras de un estudiante?</td></tr>
+<tr><td>3</td><td>Control y libertad</td><td>¿Puede cancelar o deshacer?</td></tr>
+<tr><td>4</td><td>Consistencia</td><td>¿Botones y colores iguales en ambas pantallas?</td></tr>
+<tr><td>5</td><td>Prevención de errores</td><td>¿Se evita publicar con campos vacíos?</td></tr>
+<tr><td>6</td><td>Reconocer antes que recordar</td><td>¿Las opciones están a la vista (listas, filtros)?</td></tr>
+<tr><td>7</td><td>Flexibilidad</td><td>¿Hay atajos (Enter, filtros rápidos)?</td></tr>
+<tr><td>8</td><td>Diseño minimalista</td><td>¿Sobra información?</td></tr>
+<tr><td>9</td><td>Ayuda con los errores</td><td>¿El mensaje dice qué corregir?</td></tr>
+<tr><td>10</td><td>Ayuda y documentación</td><td>¿Hay instrucciones breves?</td></tr></table></div>
+<div class="card"><h2>3.4 · Casos de prueba (jueves)</h2>
+<p>En <b>Excel</b> crea el libro <b>CasosPrueba_EduShare_APELLIDO.xlsx</b> con estas columnas y <b>al menos 8 casos</b> (4 del formulario y 4 del catálogo), incluyendo casos válidos e inválidos:</p>
+<table><tr><th>ID</th><th>Funcionalidad</th><th>Caso</th><th>Datos de entrada</th><th>Resultado esperado</th><th>Resultado obtenido</th><th>Estado</th></tr>
+<tr><td>CP-01</td><td>Publicar</td><td>Título vacío</td><td>Título: (vacío)</td><td>Mensaje «El título es obligatorio» y no se guarda</td><td>…</td><td>Pasa / Falla</td></tr>
+<tr><td>CP-02</td><td>Catálogo</td><td>Filtrar por «Donación»</td><td>Filtro tipo = Donación</td><td>Solo se ven artículos en donación</td><td>…</td><td>Pasa / Falla</td></tr></table>
+<p>Ejecuta tus casos en el programa Edu-Share de Programación Visual, llena «Resultado obtenido» y usa <b>CONTAR.SI</b> para calcular cuántos casos pasan y cuántos fallan. Aplica formato condicional: verde para <i>Pasa</i> y rojo para <i>Falla</i>.</p></div>
+<div class="card"><h2>🎮 Comprueba que entendiste</h2><div class="q" data-a="1" data-x=""><p>1. Un prototipo de baja fidelidad es…</p><button>el programa terminado</button><button>un boceto simple de cajas y textos</button><button>la base de datos</button><div class="r"></div></div><div class="q" data-a="0" data-x=""><p>2. «El usuario no sabe si su artículo se publicó» viola la heurística de…</p><button>Visibilidad del estado del sistema</button><button>Diseño minimalista</button><button>Flexibilidad</button><div class="r"></div></div><div class="q" data-a="1" data-x=""><p>3. Un caso de prueba debe indicar…</p><button>solo el nombre del programador</button><button>datos de entrada y resultado esperado</button><button>el color de la pantalla</button><div class="r"></div></div><div class="q" data-a="1" data-x="También hay que probar lo que NO debe permitirse."><p>4. Probar a publicar con el título vacío es un caso…</p><button>válido</button><button>inválido (de error)</button><button>innecesario</button><div class="r"></div></div></div>
+<div class="card aviso"><h2>📤 Entrega de evidencia (3 archivos)</h2>
+<table><tr><th>Archivo</th><th>Contenido</th></tr>
+<tr><td><b>Prototipos_EduShare_APELLIDO.pdf</b></td><td>Pantallas Publicar y Catálogo en alta fidelidad (exportadas de draw.io o Figma)</td></tr>
+<tr><td><b>CasosPrueba_EduShare_APELLIDO.xlsx</b></td><td>Mínimo 8 casos de prueba, resumen con CONTAR.SI y formato condicional</td></tr>
+<tr><td><b>Diseno_EduShare_APELLIDO.docx</b></td><td>Tu documento de diseño con los puntos 3.3 (prototipos y tabla de heurísticas con mejoras) y 3.4 (resumen de pruebas) agregados</td></tr></table>
+<p><b>Rúbrica (10 puntos):</b> prototipos de baja y alta fidelidad (3) · evaluación con heurísticas y mejoras (2) · casos de prueba completos y ejecutados (3) · CONTAR.SI y formato condicional (1) · documento actualizado y nombres congruentes con clases y tablas (1).</p><ul class="ck"><li><label><input type="checkbox"><span>Hice los bocetos en papel</span></label></li><li><label><input type="checkbox"><span>Hice las pantallas en draw.io o Figma y las exporté a PDF</span></label></li><li><label><input type="checkbox"><span>Evalué un prototipo con las 10 heurísticas</span></label></li><li><label><input type="checkbox"><span>Llené 8 casos de prueba y los ejecuté en Edu-Share</span></label></li><li><label><input type="checkbox"><span>Agregué 3.3 y 3.4 a mi documento de Word</span></label></li><li><label><input type="checkbox"><span>Subí los 3 archivos (.pdf, .xlsx y .docx)</span></label></li></ul></div>
+<p class="foot">Prof. Abraham Gómez Contreras · CECUM</p>
+</main>
+<script>
+document.querySelectorAll('.q').forEach(function(q){var a=+q.dataset.a;q.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){q.querySelectorAll('button').forEach(function(x){x.className=''});b.className=(i===a?'ok':'no');q.querySelector('.r').innerHTML=i===a?'<span class="ok">✔ ¡Correcto! '+(q.dataset.x||'')+'</span>':'<span class="no">✖ Revisa tus notas e inténtalo otra vez</span>'}})});
+document.querySelectorAll('ul.ck input').forEach(function(c,i){var k=location.pathname+'#ck'+i;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}c.onchange=function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}}});
+</script>
+</body></html>
